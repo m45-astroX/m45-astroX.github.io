@@ -1,707 +1,970 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="ja">
 
+<!-- HEAD -->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#0b1020">
+	<meta name="description" content="作品アーカイブ">
 
+	<title>画廊 | 青木悠馬</title>
 
-	<!-- *** HEAD *** -->
-	<head>
-	
-		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<title>Y.Aoki's Portfolio</title>
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta name="description" content="近畿大学で天の川銀河の観測研究をしています"/>
-		<meta name="keywords" content="近畿大学, 近大, 青木悠馬, 青木, 悠馬, Aoki, Yuma, 宇宙, 物理学, 天文, X線, X-ray astronomy, astrophysics, astronomy"/>
-		<meta name="author" content="Yuma Aoki"/>
-		
-		<!-- Icon -->
-		<link rel="shortcut icon" href="images/icon/icon_v1.png">
+	<link rel="stylesheet" href="assets/style.css">
+</head>
 
-		<!-- Fonts -->
-		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:300,400" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/earlyaccess/nicomoji.css" rel="stylesheet">
-		<link href="themify-icons.css" rel="stylesheet">
+<!-- BODY -->
+<body>
 
-		<!-- Adobe fonts -->
-		<script>
-			(function(d) {
-			var config = {
-			kitId: 'czu6afb',
-			scriptTimeout: 3000,
-			async: true
-			},
-			h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
-			})
-			(document);
-		</script>
+	<a class="skip-link" href="#main">本文へ移動</a>
 
-		<!-- Animate.css -->
-		<link rel="stylesheet" href="css/animate.css">
-		<!-- Icomoon Icon Fonts-->
-		<link rel="stylesheet" href="css/icomoon.css">
-		<!-- Bootstrap  -->
-		<link rel="stylesheet" href="css/bootstrap.css">
-		<!-- Magnific Popup -->
-		<link rel="stylesheet" href="css/magnific-popup.css">
-		<!-- Owl Carousel  -->
-		<link rel="stylesheet" href="css/owl.carousel.min.css">
-		<link rel="stylesheet" href="css/owl.theme.default.min.css">
-		<!-- Flexslider  -->
-		<link rel="stylesheet" href="css/flexslider.css">
-		<!-- Pricing -->
-		<link rel="stylesheet" href="css/pricing.css">
-		<!-- Theme style  -->
-		<link rel="stylesheet" href="css/style.css">
-		<!-- Modernizr JS -->
-		<script src="js/modernizr-2.6.2.min.js"></script>
-		<!-- FOR IE9 below -->
-		<!--[if lt IE 9]>
-		<script src="js/respond.min.js"></script>
-		<![endif]-->
+	<!-- HEADER -->
+	<header class="header" data-header>
 
-	</head>
+		<a class="site-name" href="index.html">Yuma Aoki</a>
 
+		<!-- Hamburger Menu -->
+		<button class="menu" type="button"
+			aria-expanded="false"
+			aria-controls="navigation"
+			data-menu>
+			<span></span>
+			<span></span>
+			<span></span>
+			<b>メニュー</b>
+		</button>
 
+		<!-- Navigation -->
+		<nav id="navigation" class="navigation"
+			aria-label="メインナビゲーション"
+			data-navigation>
 
-	<!-- *** BEGIN OF PAGE *** -->
-	<body>
-	<div id="page">
+			<a href="index.html">Home</a>
+			<a href="research.html">研究成果</a>
+			<a href="profile.html">自己紹介</a>
+			<a href="astrophotography.html">天体写真</a>
+			<a href="gallery.html" aria-current="page">画廊</a>
+			<a href="contact.html">Contact</a>
+			<a href="index_en.html">English</a>
 
+		</nav>
 
-	
-	<!-- *** Waiting *** -->
-	<!-- 
-	<div id="waiting"><h1>Loading...<h1></div>
-	-->
+	</header>
 
+	<!-- MAIN -->
+	<main id="main">
 
-	<!-- *** Top *** -->
-	<nav class="fh5co-nav" role="navigation">
-		<div class="top-menu">
-			<div class="container">
-				<div class="row">
+		<!-- Hero -->
+		<section class="hero inner-hero">
 
-					<div class="col-xs-6">
-						<h1><a href="index.html">Yuma Aoki's Portfolio</a></h1>
-					</div>
-					
-					<div class="col-xs-6 text-right menu-1">
-					<ul>
-						<span class="buruburu">
-						<li class="active"><a href="index.html">Home</a></li>
-						<li class="active"><a href="research.html">研究成果</a></li>
-						<li class="active"><a href="profile.html">自己紹介</a></li>
-						<li class="active"><a href="astrophotography.html">天体写真</a></li>
-						<li class="active"><a href="gallery.html">画廊</a></li>
-						<li class="active"><a href="contact.html">Contact</a></li>
-				  		<li class="active"><a href="gallery_en.html">English</a></li>		
-					</span>
-					</ul>
-					</div>
+			<canvas class="nightscape"
+				data-nightscape
+				aria-hidden="true">
+			</canvas>
+
+			<div class="hero-inner wrap">
+				<!--<span class="eyebrow">Gallery</span>-->
+				<h1>画廊</h1>
+				<p>作品アーカイブ</p>
+			</div>
+
+		</section>
+
+		<!-- GALLERY -->
+		<section class="section sub-section">
+
+			<div class="wrap">
+
+				<!-- Section Title -->
+				<div class="section-head">
+					<h2>作品一覧</h2>
+					<!--<p>Selected works</p>-->
+				</div>
+
+				<!-- Category Filter -->
+				<div class="filter" aria-label="作品分類">
+
+					<button type="button" data-filter="all"
+						aria-pressed="true">すべて</button>
+
+                    <button type="button" data-filter="ねこ"
+						aria-pressed="false">ねこ</button>
+
+					<button type="button" data-filter="風景"
+						aria-pressed="false">風景</button>
+
+					<button type="button" data-filter="都市風景"
+						aria-pressed="false">都市風景</button>
+
+					<button type="button" data-filter="その他"
+						aria-pressed="false">その他</button>
 
 				</div>
-			</div>
-		</div>
-	</nav>
-	
 
+				<!-- Photograph Grid -->
+				<div class="work-grid">
 
-	<!-- *** 表紙 *** -->
-	<aside id="fh5co-hero-rem">
-		<div class="container-hero-photo2 animate-box">
-			<h1>画廊</h1>
-		</div>
-	</aside>
+                    <!-- cat_2.jpg -->
+					<article class="work-card" data-category="ねこ">
 
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/cat_2.jpg"
+							data-title=""
+							aria-label="猫を拡大">
 
-	<!-- cat1 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			
-			<div class="col-md-6 animate-box">
-				<h2>ねこ1</h2>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 24-105mm F4</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/cat_2.jpg">
-			</div>
-		</div>
-	</div>
+							<img src="./images/snaps/cat_2.jpg"
+								alt="ねこ1"
+								loading="lazy"
+								data-original-image>
 
-	<!-- cat2 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>ねこ2</h2>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 24-105mm F4</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/cat_1.jpg">
-			</div>
-		</div>
-	</div>
+							<span class="image-empty">画像未収録</span>
 
-	<!-- cat3 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>ねこ3</h2>
-				<p>カメラ : Canon EOS 100D</p>
-				<p>レンズ : Canon EF-S 55-250mm f/4-5.6</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/cat_3.jpg">
-			</div>
-		</div>
-	</div>
+						</button>
 
-	<!-- cat4 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>ねこ4</h2>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 24-105mm F4</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/cat_4.jpg">
-			</div>
-		</div>
-	</div>
+						<div class="work-caption">
+							<h3>ねこ1</h3>
+						</div>
 
-	<!-- cat5 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>ねこ5</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200mm F2.8</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/cat_5.jpg">
-			</div>
-		</div>
-	</div>
+					</article>
 
-	<!-- nemophila -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>ネモフィラ</h2>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 24-105mm F4</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/nemophila.jpg">
-			</div>
-		</div>
-	</div>
+                    <!-- silhouette.jpg -->
+					<article class="work-card" data-category="その他">
 
-	<!-- 桜1 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>桜1</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200mm F2.8</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/sakura_1.jpg">
-			</div>
-		</div>
-	</div>
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/silhouette.jpg"
+							data-title=""
+							aria-label="シルエットを拡大">
 
-	<!-- 桜2 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>桜2</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200mm F2.8</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/sakura_2.jpg">
-			</div>
-		</div>
-	</div>
+							<img src="./images/snaps/silhouette.jpg"
+								alt="夕焼けとシルエット"
+								loading="lazy"
+								data-original-image>
 
-	<!-- 桜3 
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>桜3</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200mm F2.8</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/sakura_3.jpg">
-			</div>
-		</div>
-	</div>
-	-->
+							<span class="image-empty">画像未収録</span>
 
-	<!-- 桜3 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>桜3</h2>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 24-105mm F4</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/sakura_4.jpg">
-			</div>
-		</div>
-	</div>
+						</button>
 
-	<!-- 菜の花 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>菜の花</h2>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 24-105mm F4</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/nanohana.jpg">
-			</div>
-		</div>
-	</div>
+						<div class="work-caption">
+							<h3>夕焼けとシルエット</h3>
+						</div>
 
-	<!-- 紫陽花1 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>紫陽花1</h2>
-				<p>カメラ : Canon EOS 100D</p>
-				<p>レンズ : Canon EF-S 18-55mm f/3.5-5.6</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/ajisai.jpg">
-			</div>
-		</div>
-	</div>
+					</article>
 
-	<!-- 紫陽花2 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>紫陽花2</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200mm F2.8</p>
-				<p>編集ツール : Adobe Lightroom/Photoshop</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/ajisai-2.jpg">
-			</div>
-		</div>
-	</div>
+                    <!-- cosmos.jpg -->
+					<article class="work-card" data-category="風景">
 
-	<!-- 紫陽花3 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>紫陽花3</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200mm F2.8</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/ajisai-3.jpg">
-			</div>
-		</div>
-	</div>
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/cosmos.jpg"
+							data-title=""
+							aria-label="コスモスを拡大">
 
-	<!-- 紫陽花4 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>紫陽花4</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200mm F2.8</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/ajisai-4.jpg">
-			</div>
-		</div>
-	</div>
+							<img src="./images/snaps/cosmos.jpg"
+								alt="コスモス"
+								loading="lazy"
+								data-original-image>
 
-	<!-- ひまわり -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>向日葵1</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 150-600mm F5-6.3</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/himawari_1.jpg">
-			</div>
-		</div>
-	</div>
+							<span class="image-empty">画像未収録</span>
 
-	<!-- ひまわり2 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>向日葵2</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 150-600mm F5-6.3</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/himawari.jpg">
-			</div>
-		</div>
-	</div>
+						</button>
 
-	<!-- スイカ -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>スイカ</h2>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 24-105mm F4</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/suika.jpg">
-			</div>
-		</div>
-	</div>
+						<div class="work-caption">
+							<h3>コスモス</h3>
+						</div>
 
-	<!-- 美瑛町 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>クリスマスツリーの木</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 24-105mm F4</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/biei_1.jpg">
-			</div>
-		</div>
-	</div>
+					</article>
 
-	<!-- 日本水仙 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>日本水仙</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 150-600mm F5-6.3</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/suisen.jpg">
-			</div>
-		</div>
-	</div>
+					<!-- ============================== -->
+					<!-- 風景 -->
+					<!-- ============================== -->
 
-	<!-- 梅 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>梅</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 150-600mm F5-6.3</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/ume.jpg">
-			</div>
-		</div>
-	</div>
+					<!-- biei_1.jpg -->
+					<article class="work-card" data-category="風景">
 
-	<!-- コスモス -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>コスモス</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 150-600mm F5-6.3</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/cosmos.jpg">
-			</div>
-		</div>
-	</div>
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/biei_1.jpg"
+							data-title=""
+							aria-label="美瑛を拡大">
 
-	<!-- kiyosu -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>桜&amp;清洲城</h2>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 24-105mm F4</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/kiyosu.jpg">
-			</div>
-		</div>
-	</div>
+							<img src="./images/snaps/biei_1.jpg"
+								alt="美瑛"
+								loading="lazy"
+								data-original-image>
 
-	<!-- 東京タワー -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>東京タワー</h2>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 24-105mm F4</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/tokyo_tower.jpg">
-			</div>
-		</div>
-	</div>
+							<span class="image-empty">画像未収録</span>
 
-	<!-- 東京タワー マンション1 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>マンションと東京タワー1</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 150-600mm F5-6.3</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/tokyotower_1.jpg">
-			</div>
-		</div>
-	</div>
+						</button>
 
-	<!-- 東京タワー マンション1 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>マンションと東京タワー2</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 150-600mm F5-6.3</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/tokyotower_2.jpg">
-			</div>
-		</div>
-	</div>
+						<div class="work-caption">
+							<h3>クリスマスツリーの木</h3>
+						</div>
 
-	<!-- 東京スカイツリー -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>東京スカイツリー</h2>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 24-105mm F4</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/tokyo_skytree.jpg">
-			</div>
-		</div>
-	</div>
+					</article>
 
-	<!-- 千里川土手 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>伊丹空港1</h2>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 70-200 F2.8</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/itami.jpg">
-			</div>
-		</div>
-	</div>
+					<!-- himawari_1.jpg -->
+					<article class="work-card" data-category="風景">
 
-	<!-- 千里川土手2 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>伊丹空港2</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200 F2.8</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/itami_2.jpg">
-			</div>
-		</div>
-	</div>
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/himawari_1.jpg"
+							data-title=""
+							aria-label="向日葵を拡大">
 
-	<!-- blueimpulse -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>ブルーインパルス1</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200 F2.8</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/blueimpulse.jpg">
-			</div>
-		</div>
-	</div>
+							<img src="./images/snaps/himawari_1.jpg"
+								alt="向日葵1"
+								loading="lazy"
+								data-original-image>
 
-	<!-- blueimpulse -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>ブルーインパルス2</h2>
-				<p>カメラ : Nikon D7500</p>
-				<p>レンズ : Sigma 150-600mm F5-6.3</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/blueimpulse4.jpg">
-			</div>
-		</div>
-	</div>
+							<span class="image-empty">画像未収録</span>
 
-	<!-- blueimpulse2 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>通天閣と<br>ブルーインパルス</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 24-105mm F4</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/blueimpulse2.jpg">
-			</div>
-		</div>
-	</div>
+						</button>
 
-	<!-- blueimpulse3 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>平城宮跡朱雀門と<br>ブルーインパルス</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 14-24mm F2.8</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/blueimpulse3.jpg">
-			</div>
-		</div>
-	</div>
+						<div class="work-caption">
+							<h3>向日葵1</h3>
+						</div>
 
-	<!-- シルエット　-->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>花と夕焼け</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 14-24mm F2.8</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/sunset.jpg">
-			</div>
-		</div>
-	</div>
+					</article>
 
-	<!-- シルエット　-->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>夕焼けとシルエット</h2>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 100-400mm F5-6.3</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/silhouette.jpg">
-			</div>
-		</div>
-	</div>
+					<!-- himawari.jpg -->
+					<article class="work-card" data-category="風景">
 
-	<!-- 花火　-->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>万博花火</h2>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200mm F2.8</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/snaps/fireworks.jpg">
-			</div>
-		</div>
-	</div>
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/himawari.jpg"
+							data-title=""
+							aria-label="向日葵を拡大">
 
-	<!-- *** フッター *** -->
-	<footer id="fh5co-footer" role="contentinfo" style="background-image: url(images/img_bg_4.jpg);">
-		<div class="overlay"></div>
-		<div class="container">
-			<div class="row copyright">
-				<div class="col-md-12 text-center">
-					<p>
-						&copy; 2025 Yuma Aoki All Rights Reserved.
-					</p>
+							<img src="./images/snaps/himawari.jpg"
+								alt="向日葵2"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>向日葵2</h3>
+						</div>
+
+					</article>
+
+					<!-- nanohana.jpg -->
+					<article class="work-card" data-category="風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/nanohana.jpg"
+							data-title=""
+							aria-label="菜の花を拡大">
+
+							<img src="./images/snaps/nanohana.jpg"
+								alt="菜の花"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>菜の花</h3>
+
+						</div>
+
+					</article>
+
+					<!-- nemophila.jpg -->
+					<article class="work-card" data-category="風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/nemophila.jpg"
+							data-title=""
+							aria-label="ネモフィラを拡大">
+
+							<img src="./images/snaps/nemophila.jpg"
+								alt="ネモフィラ"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>ネモフィラ</h3>
+
+						</div>
+
+					</article>
+
+					<!-- sunset.jpg -->
+					<article class="work-card" data-category="風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/sunset.jpg"
+							data-title=""
+							aria-label="夕暮れを拡大">
+
+							<img src="./images/snaps/sunset.jpg"
+								alt="夕暮れ"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>夕焼けと花</h3>
+						</div>
+
+					</article>
+
+					<!-- ============================== -->
+					<!-- 都市風景 -->
+					<!-- ============================== -->
+
+					<!-- itami_2.jpg -->
+					<article class="work-card" data-category="都市風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/itami_2.jpg"
+							data-title=""
+							aria-label="伊丹を拡大">
+
+							<img src="./images/snaps/itami_2.jpg"
+								alt="伊丹"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>伊丹空港1</h3>
+						</div>
+
+					</article>
+
+					<!-- itami.jpg -->
+					<article class="work-card" data-category="都市風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/itami.jpg"
+							data-title=""
+							aria-label="伊丹を拡大">
+
+							<img src="./images/snaps/itami.jpg"
+								alt="伊丹"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>伊丹空港2</h3>
+						</div>
+
+					</article>
+
+					<!-- kiyosu.jpg -->
+					<article class="work-card" data-category="風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/kiyosu.jpg"
+							data-title=""
+							aria-label="清洲を拡大">
+
+							<img src="./images/snaps/kiyosu.jpg"
+								alt="清洲"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>清洲城</h3>
+						</div>
+
+					</article>
+
+					<!-- tokyo_skytree.jpg -->
+					<article class="work-card" data-category="都市風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/tokyo_skytree.jpg"
+							data-title=""
+							aria-label="東京スカイツリーを拡大">
+
+							<img src="./images/snaps/tokyo_skytree.jpg"
+								alt="東京スカイツリー"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>東京スカイツリー</h3>
+						</div>
+
+					</article>
+
+					<!-- tokyo_tower.jpg -->
+					<article class="work-card" data-category="都市風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/tokyo_tower.jpg"
+							data-title=""
+							aria-label="東京タワーを拡大">
+
+							<img src="./images/snaps/tokyo_tower.jpg"
+								alt="東京タワー"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>東京タワー</h3>
+						</div>
+
+					</article>
+
+					<!-- tokyotower_1.jpg -->
+					<article class="work-card" data-category="都市風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/tokyotower_1.jpg"
+							data-title=""
+							aria-label="東京タワーを拡大">
+
+							<img src="./images/snaps/tokyotower_1.jpg"
+								alt="東京タワー"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>東京タワーとマンション1</h3>
+						</div>
+
+					</article>
+
+					<!-- tokyotower_2.jpg -->
+					<article class="work-card" data-category="都市風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/tokyotower_2.jpg"
+							data-title=""
+							aria-label="東京タワーを拡大">
+
+							<img src="./images/snaps/tokyotower_2.jpg"
+								alt="東京タワー"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>東京タワーとマンション2</h3>
+						</div>
+
+					</article>
+
+					<!-- ajisai-2.jpg -->
+					<article class="work-card" data-category="風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/ajisai-2.jpg"
+							data-title=""
+							aria-label="紫陽花を拡大">
+
+							<img src="./images/snaps/ajisai-2.jpg"
+								alt="紫陽花"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>紫陽花1</h3>
+						</div>
+
+					</article>
+
+					<!-- ajisai-3.jpg -->
+					<article class="work-card" data-category="風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/ajisai-3.jpg"
+							data-title=""
+							aria-label="紫陽花を拡大">
+
+							<img src="./images/snaps/ajisai-3.jpg"
+								alt="紫陽花"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>紫陽花2</h3>
+						</div>
+
+					</article>
+
+					<!-- ajisai-4.jpg -->
+					<article class="work-card" data-category="風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/ajisai-4.jpg"
+							data-title=""
+							aria-label="紫陽花を拡大">
+
+							<img src="./images/snaps/ajisai-4.jpg"
+								alt="紫陽花"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>紫陽花3</h3>
+						</div>
+
+					</article>
+
+					<!-- ajisai.jpg -->
+					<article class="work-card" data-category="風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/ajisai.jpg"
+							data-title=""
+							aria-label="紫陽花を拡大">
+
+							<img src="./images/snaps/ajisai.jpg"
+								alt="紫陽花"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>紫陽花4</h3>
+						</div>
+
+					</article>
+
+					<!-- blueimpulse2.jpg -->
+					<article class="work-card" data-category="その他">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/blueimpulse2.jpg"
+							data-title=""
+							aria-label="ブルーインパルスを拡大">
+
+							<img src="./images/snaps/blueimpulse2.jpg"
+								alt="ブルーインパルス"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>通天閣とブルーインパルス</h3>
+						</div>
+
+					</article>
+
+					<!-- blueimpulse3.jpg -->
+					<article class="work-card" data-category="その他">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/blueimpulse3.jpg"
+							data-title=""
+							aria-label="ブルーインパルスを拡大">
+
+							<img src="./images/snaps/blueimpulse3.jpg"
+								alt="ブルーインパルス"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>平城宮跡朱雀門とブルーインパルス</h3>
+						</div>
+
+					</article>
+
+                    <!-- blueimpulse.jpg -->
+					<article class="work-card" data-category="その他">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/blueimpulse.jpg"
+							data-title=""
+							aria-label="ブルーインパルスを拡大">
+
+							<img src="./images/snaps/blueimpulse.jpg"
+								alt="ブルーインパルス"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>ブルーインパルス1</h3>
+						</div>
+
+					</article>
+
+					<!-- blueimpulse4.jpg -->
+					<article class="work-card" data-category="その他">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/blueimpulse4.jpg"
+							data-title=""
+							aria-label="ブルーインパルスを拡大">
+
+							<img src="./images/snaps/blueimpulse4.jpg"
+								alt="ブルーインパルス"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>ブルーインパルス2</h3>
+						</div>
+
+					</article>
+
+					<!-- cat_1.jpg -->
+					<article class="work-card" data-category="ねこ">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/cat_1.jpg"
+							data-title=""
+							aria-label="猫を拡大">
+
+							<img src="./images/snaps/cat_1.jpg"
+								alt="猫"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>ねこ2</h3>
+						</div>
+
+					</article>
+
+					<!-- cat_3.jpg -->
+					<article class="work-card" data-category="ねこ">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/cat_3.jpg"
+							data-title=""
+							aria-label="猫を拡大">
+
+							<img src="./images/snaps/cat_3.jpg"
+								alt="猫"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>ねこ3</h3>
+						</div>
+
+					</article>
+
+					<!-- cat_4.jpg -->
+					<article class="work-card" data-category="ねこ">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/cat_4.jpg"
+							data-title=""
+							aria-label="猫を拡大">
+
+							<img src="./images/snaps/cat_4.jpg"
+								alt="猫"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>ねこ4</h3>
+						</div>
+
+					</article>
+
+					<!-- cat_5.jpg -->
+					<article class="work-card" data-category="ねこ">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/cat_5.jpg"
+							data-title=""
+							aria-label="猫を拡大">
+
+							<img src="./images/snaps/cat_5.jpg"
+								alt="猫"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>ねこ5</h3>
+						</div>
+
+					</article>
+
+					<!-- fireworks.jpg -->
+					<article class="work-card" data-category="その他">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/fireworks.jpg"
+							data-title=""
+							aria-label="花火を拡大">
+
+							<img src="./images/snaps/fireworks.jpg"
+								alt="花火"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>万博花火</h3>
+						</div>
+
+					</article>
+
+					<!-- sakura_1.jpg -->
+					<article class="work-card" data-category="風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/sakura_1.jpg"
+							data-title=""
+							aria-label="桜を拡大">
+
+							<img src="./images/snaps/sakura_1.jpg"
+								alt="桜"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>桜1</h3>
+						</div>
+
+					</article>
+
+					<!-- sakura_2.jpg -->
+					<article class="work-card" data-category="風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/sakura_2.jpg"
+							data-title=""
+							aria-label="桜を拡大">
+
+							<img src="./images/snaps/sakura_2.jpg"
+								alt="桜"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>桜2</h3>
+						</div>
+
+					</article>
+
+					<!-- sakura_4.jpg -->
+					<article class="work-card" data-category="風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/sakura_4.jpg"
+							data-title=""
+							aria-label="桜を拡大">
+
+							<img src="./images/snaps/sakura_4.jpg"
+								alt="桜"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>桜3</h3>
+						</div>
+
+					</article>
+
+					<!-- suika.jpg -->
+					<article class="work-card" data-category="その他">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/suika.jpg"
+							data-title=""
+							aria-label="スイカを拡大">
+
+							<img src="./images/snaps/suika.jpg"
+								alt="スイカ"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>スイカ</h3>
+						</div>
+
+					</article>
+
+					<!-- suisen.jpg -->
+					<article class="work-card" data-category="風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/suisen.jpg"
+							data-title=""
+							aria-label="水仙を拡大">
+
+							<img src="./images/snaps/suisen.jpg"
+								alt="水仙"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>日本水仙</h3>
+						</div>
+
+					</article>
+
+					<!-- ume.jpg -->
+					<article class="work-card" data-category="風景">
+
+						<button class="work-image" type="button"
+							data-photo="./images/snaps/ume.jpg"
+							data-title=""
+							aria-label="梅を拡大">
+
+							<img src="./images/snaps/ume.jpg"
+								alt="梅"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>梅</h3>
+						</div>
+
+					</article>
+
 				</div>
+				<!-- End of Photograph Grid -->
+
 			</div>
+			<!-- End of Wrap -->
+
+		</section>
+
+
+		<!-- Photo Dialog -->
+		<dialog class="photo-dialog" data-dialog>
+
+			<button type="button" data-close aria-label="閉じる">
+				×
+			</button>
+
+			<img alt="" data-dialog-image>
+
+			<p data-dialog-title></p>
+
+		</dialog>
+
+	</main>
+
+
+	<!-- FOOTER -->
+	<footer class="footer">
+
+		<div class="wrap footer-inner">
+
+			<p>Yuma Aoki's Portfolio</p>
+
+			<a href="mailto:messier.aoki@kindai.ac.jp">
+				messier.aoki@kindai.ac.jp
+			</a>
+
+			<p>© 2026 Yuma Aoki</p>
+
 		</div>
+
 	</footer>
 
 
-	
-	</div>
+	<!-- JavaScript -->
+	<script src="assets/script.js"></script>
 
-	<div class="gototop js-top">
-		<a href="#" class="js-gotop"><i class="icon-arrow-up"></i></a>
-	</div>
-	
-	<!-- jQuery -->
-	<script src="js/jquery.min.js"></script>
-	<!-- jQuery Easing -->
-	<script src="js/jquery.easing.1.3.js"></script>
-	<!-- Bootstrap -->
-	<script src="js/bootstrap.min.js"></script>
-	<!-- Waypoints -->
-	<script src="js/jquery.waypoints.min.js"></script>
-	<!-- Stellar Parallax -->
-	<script src="js/jquery.stellar.min.js"></script>
-	<!-- Carousel -->
-	<script src="js/owl.carousel.min.js"></script>
-	<!-- Flexslider -->
-	<script src="js/jquery.flexslider-min.js"></script>
-	<!-- countTo -->
-	<script src="js/jquery.countTo.js"></script>
-	<!-- Magnific Popup -->
-	<script src="js/jquery.magnific-popup.min.js"></script>
-	<script src="js/magnific-popup-options.js"></script>
-	<!-- Count Down -->
-	<script src="js/simplyCountdown.js"></script>
-	<!-- Main -->
-	<script src="js/main.js"></script>
-
-	</body>
+</body>
 
 </html>

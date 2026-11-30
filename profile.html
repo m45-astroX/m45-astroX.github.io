@@ -1,517 +1,274 @@
-<!DOCTYPE HTML>
+
+<!doctype html>
 <html lang="ja">
 
+<!-- HEAD -->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#0b1020">
+	<meta name="description" content="X-ray astronomy / Astrophotography">
 
-	<!-- *** HEAD *** -->
-	<head>
-	
-		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<title>Y.Aoki's Portfolio</title>
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta name="description" content="近畿大学で天の川銀河の観測研究をしています"/>
-		<meta name="keywords" content="近畿大学, 近大, 青木悠馬, 青木, 悠馬, Aoki, Yuma, 宇宙, 物理学, 天文, X線, X-ray astronomy, astrophysics, astronomy"/>
-		<meta name="author" content="Yuma Aoki"/>
-		
-		<!-- Icon -->
-		<link rel="shortcut icon" href="images/icon/icon_v1.png">
+	<title>自己紹介 | 青木悠馬</title>
 
-		<!-- Fonts -->
-		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:300,400" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/earlyaccess/nicomoji.css" rel="stylesheet">
-		<link href="themify-icons.css" rel="stylesheet">
-
-		<!-- Adobe fonts -->
-		<script>
-			(function(d) {
-			var config = {
-			kitId: 'czu6afb',
-			scriptTimeout: 3000,
-			async: true
-			},
-			h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
-			})
-			(document);
-		</script>
-
-		<!-- Animate.css -->
-		<link rel="stylesheet" href="css/animate.css">
-		<!-- Icomoon Icon Fonts-->
-		<link rel="stylesheet" href="css/icomoon.css">
-		<!-- Bootstrap  -->
-		<link rel="stylesheet" href="css/bootstrap.css">
-		<!-- Magnific Popup -->
-		<link rel="stylesheet" href="css/magnific-popup.css">
-		<!-- Owl Carousel  -->
-		<link rel="stylesheet" href="css/owl.carousel.min.css">
-		<link rel="stylesheet" href="css/owl.theme.default.min.css">
-		<!-- Flexslider  -->
-		<link rel="stylesheet" href="css/flexslider.css">
-		<!-- Pricing -->
-		<link rel="stylesheet" href="css/pricing.css">
-		<!-- Theme style  -->
-		<link rel="stylesheet" href="css/style.css">
-		<!-- Modernizr JS -->
-		<script src="js/modernizr-2.6.2.min.js"></script>
-		<!-- FOR IE9 below -->
-		<!--[if lt IE 9]>
-		<script src="js/respond.min.js"></script>
-		<![endif]-->
-
-	</head>
+	<link rel="stylesheet" href="assets/style.css">
+</head>
 
 
-	<!-- *** BEGIN OF PAGE *** -->
-	<body>
-	<div id="page">
+<!-- BODY -->
+<body>
+
+	<a class="skip-link" href="#main">本文へ移動</a>
 
 
-	<!-- *** Waiting *** -->
-	<!-- 
-	<div id="waiting"><h1>Loading...<h1></div>
-	-->
+	<!-- HEADER -->
+	<header class="header" data-header>
+
+		<a class="site-name" href="index.html">Yuma Aoki</a>
+
+		<!-- Hamburger Menu -->
+		<button class="menu" type="button"
+			aria-expanded="false"
+			aria-controls="navigation"
+			data-menu>
+
+			<span></span>
+			<span></span>
+			<span></span>
+			<b>メニュー</b>
+
+		</button>
+
+		<!-- Navigation -->
+		<nav id="navigation" class="navigation"
+			aria-label="メインナビゲーション"
+			data-navigation>
+
+			<a href="index.html">Home</a>
+			<a href="research.html">研究成果</a>
+			<a href="profile.html" aria-current="page">自己紹介</a>
+			<a href="astrophotography.html">天体写真</a>
+			<a href="gallery.html">画廊</a>
+			<a href="contact.html">Contact</a>
+			<a href="index_en.html">English</a>
+
+		</nav>
+
+	</header>
 
 
-	<!-- *** Top *** -->
-	<nav class="fh5co-nav" role="navigation">
-		<div class="top-menu">
-			<div class="container">
-				<div class="row">
+	<!-- MAIN -->
+	<main id="main">
 
-					<div class="col-xs-6">
-						<h1><a href="index.html">Yuma Aoki's Portfolio</a></h1>
-					</div>
-					
-					<div class="col-xs-6 text-right menu-1">
-					<ul>
-						<span class="buruburu">
-						<li class="active"><a href="index.html">Home</a></li>
-						<li class="active"><a href="research.html">研究成果</a></li>
-						<li class="active"><a href="profile.html">自己紹介</a></li>
-						<li class="active"><a href="astrophotography.html">天体写真</a></li>
-						<li class="active"><a href="gallery.html">画廊</a></li>
-						<li class="active"><a href="contact.html">Contact</a></li>
-				  		<li class="active"><a href="profile_en.html">English</a></li>		
-					</span>
-					</ul>
-					</div>
+		<!-- Hero -->
+		<section class="hero inner-hero">
 
-				</div>
+			<canvas class="nightscape"
+				data-nightscape
+				aria-hidden="true">
+			</canvas>
+
+			<div class="hero-inner wrap">
+				<!--<span class="eyebrow">Profile</span>-->
+				<h1>自己紹介</h1>
 			</div>
-		</div>
-	</nav>
 
+		</section>
 
+		<section class="section sub-section">
 
+			<div class="wrap editorial">
 
-	<!-- *** 表紙 *** -->
-	<aside id="fh5co-hero-rem">
-		<div class="container-hero-profile animate-box">
-			<h1>自己紹介</h1>
-		</div>
-	</aside>
-
-
-
-	<!-- *** profileTop *** -->
-	<div id="fh5-profile">
-		<div class="container">
-			<div class="row">
-				<div class="profile">
-					<div class="col-md-4 col-md-offset-4 text-center animate-box">
-                    <img src="./images/icon/mypic.jpg" width="70%" alt="">
-                	</div>
-					
-					<div class="overview col-sm-6 text-center animate-box">
-						<h2>青木悠馬（Yuma Aoki）</h2>
-						<h3>所属 : 近畿大学大学院（D3）</h3>
-						<h3>出身地 : 大阪府</h3>
-						<h3>趣味 : 天体観測, 写真撮影, 他</h3>
-						<h3>派閥 : Nikon党 ねこ派
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-
-
-	<!-- *** 学歴 *** -->
-	<div id="fh5-profile">
-		<div class="container">
-
-			<div class="row animate-box">
-				<div class="background col-md-6 col-md-offset-3 text-center">
-					<h2>経歴</h2>
-				</div>
-			</div>
-			
-			<div class="background row animate-box">
-				
-				<h3>2024.04</h3>
-				<h4>近畿大学大学院 総合理工学研究科 理学専攻 博士後期課程 入学（在学中, D3）</h4>
-				
-				<h3>2024.03</h3>
-				<h4>近畿大学大学院 総合理工学研究科 理学専攻 博士前期課程 修了</h4>
-				<h4>修士論文題目『<a href="https://www.phys.kindai.ac.jp/laboratory/nobukawa/thesis.html" target="_blank">XRISM搭載CCD検出器におけるイベントパターンの違いによる波高値差の原因究明とその補正</a>』</h4>
-
-				<h3>2022.03</h3>
-				<h4>近畿大学 理工学部 理学科 卒業</h4>
-				<h4>卒業論文題目『<a href="https://www.phys.kindai.ac.jp/laboratory/nobukawa/thesis.html" target="_blank">X線分光撮像衛星XRISM搭載CCD素子におけるGoffsetのシミュレーション</a>』</h4>
-
-			</div>
-			
-		</div>
-	</div>
-
-
-
-	<!-- *** 受賞歴 *** -->
-	<div id="fh5-profile">
-		<div class="container">
-
-			<div class="background row animate-box">
-				<div class="col-md-6 col-md-offset-3 text-center">
-					<h2>受賞</h2>
-				</div>
-			</div>
-			
-			<div class="background row animate-box">
-				
-				<h3>2026.08</h3>
-				<h4>Outstanding Research Presentation Award（JSPS core-to-core program for XRISM）</h4>
-
-				<h3>2025.08</h3>
-				<h4>近畿大学大学院サイエンスネットワーク2025 第13回 院生サミット 優秀口頭発表賞（近畿大学）</h4>
-
-				<h3>2024.03</h3>
-				<h4>近畿大学大学院部長賞 総代（近畿大学大学院総合理工学研究科）</h4>
-				<p>近畿大学の公式Instagramにしれっと写り込んでいます。投稿は<a href="https://www.instagram.com/kindaiuniversity/p/C4xNSKTBDIg/?img_index=1" target="_blank">こちら</a>。</p>
-
-				<h3>2024.03</h3>
-				<h4>近畿大学大学院 令和6年度博士後期課程スタートアップ研究会 1位（近畿大学）</h4>
-
-				<h3>2023.06</h3>
-				<h4>OUTSTANDING CONTRIBUTION AWARD for students（JAXA/XRISMチーム）</h4>
-				<p>近畿大学理工学部のホームページに掲載されました。詳細は<a href="https://www.phys.kindai.ac.jp/news/2024_01_31_5782.html" target="_blank">こちら</a>。</p>
-				
-				<h3>2023.02</h3>
-				<h4>近畿大学大学院 総合理工マスターズ 2023 優秀ポスター賞（近畿大学）</h4>
-
-				<h3>2022.10</h3>
-				<h4>OUTSTANDING CONTRIBUTION AWARD for groups（JAXA/XRISMチーム）</h4>
-
-				<h3>2022.08</h3>
-				<h4>2022年度第52回天文・天体物理若手夏の学校 観測機器分科会 オーラルアワード 3位（2022年度天文・天体物理若手夏の学校事務局）</h4>
-
-			</div>
-			
-		</div>
-	</div>
-
-
-
-	<!-- *** 資格 *** -->
-	<!--
-	<div id="fh5-profile">
-		<div class="container">
-
-			<div class="row animate-box">
-				<div class="col-md-6 col-md-offset-3 text-center">
-					<h2>資格</h2>
-				</div>
-			</div>
-			
-			<div class="row animate-box text-center">
-				
-				<h3>基本情報技術者</h3>
-				<h3>第3級アマチュア無線技士</h3>
-				<h3>普通自動車免許</h3>
-				<h3>星空宇宙天文検定 1級</h3>
-				<h3>天文宇宙検定 準1級</h3>
-				
-			</div>
-			
-		</div>
-	</div>
-	-->
-
-
-	<!-- *** 所属研究室 *** -->
-	<div id="fh5-profile">
-		<div class="container">
-
-			<div class="row animate-box">
-				<div class="background col-md-6 col-md-offset-3 text-center">
-					<h2>所属研究室</h2>
-				</div>
-			</div>
-			
-			<div class="background row animate-box text-center">
-				
-				<h3>高エネルギー天体物理学研究室<br>（<a href="https://www.phys.kindai.ac.jp/laboratory/nobukawa/" target="_blank">信川研</a>）</h3>
-				<!--<h3>素粒子実験研究室<br>（<a href="https://www.phys.kindai.ac.jp/laboratory/kato/" target="_blank">加藤研</a>）</h3>-->
-				
-			</div>
-			
-		</div>
-	</div>
-
-
-
-	<!-- *** 所属学会/研究会 *** -->
-	<div id="fh5-profile">
-		<div class="container">
-
-			<div class="row animate-box">
-				<div class="background  col-md-6 col-md-offset-3 text-center">
-					<h2>所属学会/研究会</h2>
-				</div>
-			</div>
-			
-			<div class="background row animate-box text-center">
-				
-				<h3>日本天文学会</h3>
-				<h3>高エネルギー宇宙物理連絡会</h3>
-								
-			</div>
-			
-		</div>
-	</div>
-
-
-
-	<!-- *** 推し天体/資格 *** -->
-	<div id="fh5-profile">
-		<div class="container">
-			<div class="row">
-
-				<div class="profile col-sm-6 animate-box">
-					<div class="detail text-center">
-						<h2>推し天体</h2>
-					</div>
-					<div class="detail">
-						<h3>&#9670; アンドロメダ座ガンマ星</h3>
-						<h3>&#9670; プレアデス星団（すばる）</h3>
-						<h3>&#9670; かみのけ座24番星</h3>
-						<h3>他多数</h3>
-					</div>
-					
+				<div class="editorial-heading">
+					<h2>青木悠馬</h2>
+					<p>Yuma Aoki</p>
 				</div>
 
-				<div class="profile col-sm-6 animate-box">
-					<div class="detail text-center">
-						<h2>資格等</h2>
-					</div>
-					<div class="detail">
-					<h3>&#9670; 基本情報技術者</h3> <!--（2022年6月）-->
-					<h3>&#9670; 第3級アマチュア無線技士</h3> <!--（2022年6月）-->
-					<h3>&#9670; 星空宇宙天文検定 1級</h3> <!--（2019年）-->
-					<h3>&#9670; 天文宇宙検定 準1級</h3> <!--（2021年）-->
-					<h3>他</h3>
-					</div>
-				</div>
-				
-			</div>
-		</div>
-	</div>
+				<div class="editorial-body">
 
-	<!-- *** 言語/ツール *** -->
-	<div id="fh5-profile">
-		<div class="container">
-			<div class="row">
-
-				<div class="profile col-sm-6 animate-box">
-					<div class="detail text-center">
-						<h2>使用言語</h2>
-					</div>
-					<div class="detail">
-						<h3>&#9670; Python</h3>
-						<h3>&#9670; C/C++</h3>
-						<h3>&#9670; Bash/csh</h3>
-						<h3>他</h3>
-					</div>
-					
-				</div>
-
-				<div class="profile col-sm-6 animate-box">
-					<div class="detail text-center">
-						<h2>使用ツール</h2>
-					</div>
-					<div class="detail">
-					<h3>&#9670; Adobe Photoshop/Lightroom</h3>
-					<h3>&#9670; Stella Image 10</h3>
-					<h3>&#9670; RC Astro</h3>
-					<h3>他</h3>
-					</div>
-				</div>
-				
-			</div>
-		</div>
-	</div>
-
-	<div id="fh5-profile">
-		<div class="container">
-			<div class="row">
-
-				<div class="profile col-sm-6 animate-box">
-					<div class="detail text-center">
-						<h2>主要機材</h2>
-					</div>
-					<div class="detail">
-						<h3>カメラ</h3>
-						<h3>&#9670; Nikon D780</h3>
-						<h3>&#9670; Nikon D7500</h3>
-						<h3>&#9670; Nikon D5500</h3>
-						<!--<h3>&#9670; ZWO ASI 2600MM Pro</h3>-->
-						<h3>&#9670; ZWO ASI 120MM Mini</h3>
-						<h3>レンズ</h3>
-						<h3>&#9670; Sigma 14-24mm F2.8</h3>
-						<h3>&#9670; Sigma 24-105mm F4</h3>
-						<h3>&#9670; Sigma 70-200mm F2.8</h3>
-						<h3>&#9670; Sigma 150-600mm F5-6.3</h3>
-						<h3>望遠鏡</h3>
-						<h3>&#9670; Celestron C8</h3>
-						<h3>&#9670; Skywatcher BKP200</h3>
-						<h3>&#9670; Vixen ED80Sf</h3>
-						<!--<h3>&#9670; William Optics ULTRA-CAT 76</h3>-->
-						<h3>赤道儀</h3>
-						<!--<h3>&#9670; ZWO AM7</h3>-->
-						<h3>&#9670; Skywatcher HEQ5R PRO</h3>
-						<h3>&#9670; Skywatcher EQ5</h3>
-						<h3>&#9670; Kenko Skymemo S</h3>
-						<h3>他</h3>
-					</div>
-
-				</div>
-
-				
-			</div>
-		</div>
-	</div>
-
-	<div id="fh5-profile">
-		<div class="container">
-
-			<div class="row animate-box">
-				<div class="background  col-md-6 col-md-offset-3 text-center">
-					<h2>Tier表</h2>
-				</div>
-			</div>
-			
-			<div class="background row animate-box text-center">
-				
-				<h3><a href="object_tier.html">天体Tier表へのリンク</a></h3>
-				
-			</div>
-
-			<div class="background row animate-box text-center">
-				
-				<h3><a href="cocktail_tier.html">カクテルTier表へのリンク</a></h3>
-				
-			</div>
-
-			<div class="background row animate-box text-center">
-				
-				<h3><a href="liquor_tier.html">酒瓶Tier表へのリンク</a></h3>
-				
-			</div>
-			
-		</div>
-	</div>
-
-	<div id="fh5-profile">
-		<div class="container">
-
-			<div class="row animate-box">
-				<div class="background  col-md-6 col-md-offset-3 text-center">
-					<h2>メニュー表</h2>
-				</div>
-			</div>
-
-			<div class="background row animate-box text-center">
-				
-				<h3><a href="menu.html">カクテルメニュー（研究室メンバー用）</a></h3>
-					
-			</div>
-
-			<div class="background row animate-box text-center">
-				
-				<h3><a href="menu_mocktail.html">モクテルメニュー（研究室メンバー用）</a></h3>
-					
-			</div>
-			
-		</div>
-	</div>
-
-	<!-- *** SNS *** -->
-	<!--
-	<div id="fh5-profile">
-		<div class="container">
-			<div class="row">
-
-				<div class="profile col-sm-6 animate-box">
-					<div class="detail text-center">
-						<h2>SNS</h2>
-					</div>
-					<div class="detail">
-						<h3>&#9670; <a href="https://github.com/m45-astroX" target="_blank">GitHub</a></h3>
-						<h3>&#9670; <a href="https://www.instagram.com/merope101/" target="_blank">Instagram</a></h3>
-					</div>
-				</div>
-				
-			</div>
-		</div>
-	</div>
-	-->
-
-	<!-- *** フッター *** -->
-	<footer id="fh5co-footer" role="contentinfo" style="background-image: url(images/img_bg_4.jpg);">
-		<div class="overlay"></div>
-		<div class="container">
-			<div class="row copyright">
-				<div class="col-md-12 text-center">
-					<p>
-						&copy; 2025 Yuma Aoki All Rights Reserved.
+					<p class="lead">
+						X線で銀河中心を観測しています。
 					</p>
+
+					<p>
+						出身 : 大阪府堺市
+					</p>
+
 				</div>
+
 			</div>
+
+		</section>
+
+		<section class="section sub-section paper">
+
+			<div class="wrap editorial">
+
+				<div class="editorial-heading">
+					<h2>主要機材</h2>
+				</div>
+
+				<div class="editorial-body">
+
+					<dl class="fact-list">
+
+						<div>
+							<dt>カメラ</dt>
+							<dd>Nikon D780<br>
+                                Nikon D7500<br>
+                                Nikon D5500<br>
+                                ZWO ASI2600MM Pro<br>
+                                ZWO ASI120MM Mini
+                            </dd>
+
+						</div>
+
+						<div>
+							<dt>レンズ</dt>
+							<dd>
+                                Sigma 14-24mm F2.8<br>
+                                Sigma 24-104mm F4<br>
+                                Sigma 70-200mm F2.8<br>
+                                Sigma 150-600mm F5-6.3
+                            </dd>
+						</div>
+
+						<div>
+							<dt>望遠鏡</dt>
+							<dd>
+                                Celestron C8<br>
+                                Skywatcher BKP200<br>
+                                Vixen ED80Sf<br>
+                                William Optics ULTRA-CAT 76
+                            </dd>
+						</div>
+
+                        <div>
+							<dt>赤道儀</dt>
+							<dd>
+                                ZWO AM7<br>
+                                Skywatcher HEQ5R Pro<br>
+                                Skywatcher EQ5<br>
+                                Kenko Skymemo S
+                            </dd>
+						</div>
+
+					</dl>
+
+				</div>
+
+			</div>
+
+		</section>
+
+		<section class="section sub-section">
+
+			<div class="wrap editorial">
+
+				<div class="editorial-heading">
+					<h2>趣味</h2>
+				</div>
+
+				<div class="editorial-body">
+
+					<p>天体観測</p>
+                    <p>写真撮影（Nikon党）</p>
+                    <p>カクテル（飲んだり作ったり。<a href="cocktail_tier.html">Tier表はこちら</a>）</p>
+                    <p>スノーボード</p>
+
+				</div>
+
+			</div>
+
+		</section>
+
+        <section class="section sub-section paper">
+
+			<div class="wrap editorial">
+
+				<div class="editorial-heading">
+					<h2>資格等</h2>
+				</div>
+                
+				<div class="editorial-body">
+
+                    <p>基本情報技術者</p>
+                    <p>ITパスポート</p>
+                    <p>第三級アマチュア無線技士</p>
+                    <p>普通自動車免許</p>
+                    <p>星空宇宙天文検定 1級</p>
+                    <p>天文宇宙検定 準1級</p>
+
+				</div>
+
+			</div>
+
+		</section>
+
+        <section class="section sub-section">
+
+			<div class="wrap editorial">
+
+				<div class="editorial-heading">
+					<h2>推し天体</h2>
+				</div>
+
+				<div class="editorial-body">
+
+					<p>すばる（M45）</p>
+                    <p>アンドロメダ座ガンマ星</p>
+                    <p>かみのけ座24番星</p>
+
+				</div>
+
+			</div>
+
+		</section>
+
+        <section class="section sub-section paper">
+
+			<div class="wrap editorial">
+
+				<div class="editorial-heading">
+					<h2>使用ツール</h2>
+				</div>
+
+				<div class="editorial-body">
+
+					<p>Adobe Lightroom/Photoshop</p>
+                    <p>Stella Image 10</p>
+                    <p>RC Astro</p>
+
+				</div>
+
+			</div>
+
+		</section>
+
+	</main>
+
+
+	<!-- FOOTER -->
+	<footer class="footer">
+
+		<div class="wrap footer-inner">
+
+			<p>Yuma Aoki's Portfolio</p>
+
+			<a href="mailto:messier.aoki@kindai.ac.jp">
+				messier.aoki@kindai.ac.jp
+			</a>
+
+			<p>© 2026 Yuma Aoki</p>
+
 		</div>
+
 	</footer>
-	
 
 
-	</div>
+	<!-- JavaScript -->
+	<script src="assets/script.js"></script>
 
-	<div class="gototop js-top">
-		<a href="#" class="js-gotop"><i class="icon-arrow-up"></i></a>
-	</div>
-	
-	<!-- jQuery -->
-	<script src="js/jquery.min.js"></script>
-	<!-- jQuery Easing -->
-	<script src="js/jquery.easing.1.3.js"></script>
-	<!-- Bootstrap -->
-	<script src="js/bootstrap.min.js"></script>
-	<!-- Waypoints -->
-	<script src="js/jquery.waypoints.min.js"></script>
-	<!-- Stellar Parallax -->
-	<script src="js/jquery.stellar.min.js"></script>
-	<!-- Carousel -->
-	<script src="js/owl.carousel.min.js"></script>
-	<!-- Flexslider -->
-	<script src="js/jquery.flexslider-min.js"></script>
-	<!-- countTo -->
-	<script src="js/jquery.countTo.js"></script>
-	<!-- Magnific Popup -->
-	<script src="js/jquery.magnific-popup.min.js"></script>
-	<script src="js/magnific-popup-options.js"></script>
-	<!-- Count Down -->
-	<script src="js/simplyCountdown.js"></script>
-	<!-- Main -->
-	<script src="js/main.js"></script>
-	
-	</body>
+</body>
 
 </html>

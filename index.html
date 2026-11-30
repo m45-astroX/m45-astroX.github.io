@@ -1,297 +1,92 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="青木悠馬のポートフォリオサイト。">
+  <meta name="theme-color" content="#0b1020">
+  <title>青木悠馬 | X線天文学・天体写真</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="header" data-header><a class="site-name" href="index.html">Yuma Aoki</a><button class="menu" type="button" aria-expanded="false" aria-controls="navigation" data-menu><span></span><span></span><span></span><b>メニュー</b></button><nav id="navigation" class="navigation" aria-label="メインナビゲーション" data-navigation><a href="index.html" aria-current="page">Home</a><a href="research.html">研究成果</a><a href="profile.html">自己紹介</a><a href="astrophotography.html">天体写真</a><a href="gallery.html">画廊</a><a href="contact.html">Contact</a><a href="index_en.html">English</a></nav></header>
+  <main id="main">
+    <section id="top" class="hero">
+      <canvas class="nightscape" data-nightscape aria-hidden="true"></canvas>
+      <div class="hero-inner wrap">
+        <h1>Yuma Aoki's<br>Portfolio</h1>
+        <!--<p>X-ray Astronomy / Astrophotography</p>-->
+      </div>
+    </section>
+    <section id="research" class="section research">
+      <div class="wrap split-heading">
+        <h2>研究</h2>
+        <div>
+          <p class="lead">X線分光撮像衛星XRISMを用いて、銀河系の中心領域を研究しています。また、XRISM搭載CCD検出器Xtendの校正にも取り組んでいます。</p>
+          <p></p>
+          <a class="plain-link" href="research.html">研究成果を見る</a>
+        </div>
+      </div>
+      <div class="wrap topics">
+        <article><h3>XRISM/Xtendの校正</h3><p>信号値のずれを補正し、科学データの信頼性向上に貢献しています。</p></article>
+        <article><h3>銀河系中心の観測研究</h3><p>XRISM/Resolveによる精密X線分光観測を行っています。</p></article>
+        <article><h3>超高層大気観測装置の開発</h3><p>高度100 km付近の大気を観測する検出器を開発しています。</p></article>
+      </div>
+    </section>
 
-	<!-- *** HEAD *** -->
-	<head>
-	
-		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<title>Y.Aoki's Portfolio</title>
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta name="description" content="近畿大学で天の川銀河の観測研究をしています"/>
-		<meta name="keywords" content="近畿大学, 近大, 青木悠馬, 青木, 悠馬, Aoki, Yuma, 宇宙, 物理学, 天文, X線, X-ray astronomy, astrophysics, astronomy"/>
-		<meta name="author" content="Yuma Aoki"/>
-		
-		<!-- Icon -->
-		<link rel="shortcut icon" href="images/icon/icon_v1.png">
+    <section id="about" class="section about">
+      <div class="wrap about-grid">
+        <h2>自己紹介</h2>
+        <div class="about-text">
+          <!--<p class="lead">X線で銀河系の中心を観測し、可視光で星空を撮影しています。</p>-->
+          <p>XRISMを用いた銀河系中心領域の観測研究と、CCD検出器の校正に取り組んでいます。趣味は天体観測と写真撮影。Nikon党、ねこ派。</p>
+          <a class="plain-link" href="profile.html">プロフィールの詳細</a>
+        </div>
+      </div>
+    </section>
 
-		<!-- Fonts -->
-		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:300,400" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/earlyaccess/nicomoji.css" rel="stylesheet">
-		<link href="themify-icons.css" rel="stylesheet">
-
-		<!-- Adobe fonts -->
-		<script>
-			(function(d) {
-			var config = {
-			kitId: 'czu6afb',
-			scriptTimeout: 3000,
-			async: true
-			},
-			h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
-			})
-			(document);
-		</script>
-
-		<!-- Animate.css -->
-		<link rel="stylesheet" href="css/animate.css">
-		<!-- Icomoon Icon Fonts-->
-		<link rel="stylesheet" href="css/icomoon.css">
-		<!-- Bootstrap  -->
-		<link rel="stylesheet" href="css/bootstrap.css">
-		<!-- Magnific Popup -->
-		<link rel="stylesheet" href="css/magnific-popup.css">
-		<!-- Owl Carousel  -->
-		<link rel="stylesheet" href="css/owl.carousel.min.css">
-		<link rel="stylesheet" href="css/owl.theme.default.min.css">
-		<!-- Flexslider  -->
-		<link rel="stylesheet" href="css/flexslider.css">
-		<!-- Pricing -->
-		<link rel="stylesheet" href="css/pricing.css">
-		<!-- Theme style  -->
-		<link rel="stylesheet" href="css/style.css">
-		<!-- Modernizr JS -->
-		<script src="js/modernizr-2.6.2.min.js"></script>
-		<!-- FOR IE9 below -->
-		<!--[if lt IE 9]>
-		<script src="js/respond.min.js"></script>
-		<![endif]-->
-
-	</head>
-
-
-
-	<!-- *** BEGIN OF PAGE *** -->
-	<body>
-	<div id="page">
-
-	
-	
-	<!-- *** Waiting *** -->
-	<!-- 
-	<div id="waiting"><h1>Loading...<h1></div>
-	-->
-
-
-	<!-- *** Top *** -->
-	<nav class="fh5co-nav" role="navigation">
-		<div class="top-menu">
-			<div class="container">
-				<div class="row">
-
-					<div class="col-xs-6">
-						<h1><a href="index.html">Yuma Aoki's Portfolio</a></h1>
-					</div>
-					
-					<div class="col-xs-6 text-right menu-1">
-					<ul>
-						<span class="buruburu">
-						<li class="active"><a href="index.html">Home</a></li>
-						<li class="active"><a href="research.html">研究成果</a></li>
-						<li class="active"><a href="profile.html">自己紹介</a></li>
-						<li class="active"><a href="astrophotography.html">天体写真</a></li>
-						<li class="active"><a href="gallery.html">画廊</a></li>
-						<li class="active"><a href="contact.html">Contact</a></li>
-				  		<li class="active"><a href="index_en.html">English</a></li>	
-					</span>
-					</ul>
-					</div>
-
-				</div>
-			</div>
-		</div>
-	</nav>
-
-	
-
-
-	<!-- *** 表紙 *** -->
-	<aside id="fh5co-hero">
-		<div class="flexslider">
-			<ul class="slides">
-
-		   	<li style="background-image: url(images/bg/moon_cloud.jpg);">
-		   		<div class="container">
-
-				<div class="slider-text-2">
-					<h1>Yuma Aoki's portfolio</h1>
-				</div>
-
-		   		</div>
-		   	</li>
-			
-		   	<li style="background-image: url(images/bg/pixel2022_gaus.jpg);">
-				<div class="container">
-				<div class="slider-text-2">
-					<h2>天の川銀河の観測研究・観測装置の開発をしています</h2>
-					<p><a class="btn btn-primary" href="research.html">
-					研究成果はこちら
-					</a></p>
-				</div>
-				</div>
-		   	</li>
-
-		   	<li style="background-image: url(images/bg/mw_and_iPhone.jpg);">
-				<div class="container">
-				<div class="slider-text-2">
-					<h2>関西で天体写真を撮影しています</h2>
-					<p><a class="btn btn-primary" href="astrophotography.html">
-					ちょっと見てみる
-					</a></p>
-				</div>
-				</div>
-		   	</li>
-			
-		  	</ul>
-	  	</div>
-	</aside>
-
-
-
-	<!-- *** 研究内容 *** -->
-	<div id="fh5co-research-overview">
-		<div class="container">
-
-			<div class="row">
-				<div class="content-title text-center animate-box">
-					<h2>研究内容</h2>
-				</div>
-			</div>
-
-			<div class="row">
-				<div class="content-detail col-md-4 col-sm-6 text-center animate-box">
-					<img src="./images/icon/satellite.svg" width="100" height="150" alt="">
-					<h3>X線天文衛星の開発</h3>
-					<p>2023年に打ち上げられた<a href="https://www.xrism.jaxa.jp/" target="_blank">X線天文衛星XRISM</a>の開発・校正に参加しています。</p>
-				</div>
-				<div class="content-detail col-md-4 col-sm-6 text-center animate-box">
-					<img src="./images/icon/galaxy.svg" width="100" height="150" alt="">
-					<h3>天の川銀河の観測研究</h3>
-					<p>X線天文衛星を用いて天の川銀河の観測研究をしています。</p>
-				</div>
-				<div class="content-detail col-md-4 col-sm-6 text-center animate-box">
-					<img src="./images/icon/build.svg" width="100" height="150" alt="">
-					<h3>ISS搭載検出器の開発</h3>
-					<p><a href="https://www.nasa.gov/international-space-station/" target="_blank">国際宇宙ステーション</a>に搭載する大気観測用X線検出器の開発に参加しています。</p>
-				</div>
-			</div>
-		</div>
-	</div>
-
-
-	
-	<!-- *** ニュース *** -->
-	<div id="fh5co-blog">
-		<div class="container">
-
-			<div class="row">
-				<div class="content-title col-md-6 col-md-offset-3 text-center animate-box">
-					<h2>ニュース</h2>
-				</div>
-			</div>
-			
-			<div class="row">
-				<div class="content-detail animate-box">
-
-					<h3>2026.09.09</h3>
-					<p>天文学会2026年秋季年会で口頭発表しました。</p>
-
-					<h3>2026.08.29</h3>
-					<p>近畿大学院生サミットでポスター発表しました。</p>
-
-					<h3>2026.08.25</h3>
-					<p>XRISM Science Workshop for Young Researchers 2026 (XRISM衛星に関する国際会議) で口頭発表しました。</p>
-					
-					<h3>2026.08.17</h3>
-					<p>銀河系中心研究会2026で口頭発表しました。</p>
-					
-					<h3>2026.08.16</h3>
-					<p>大阪府立堺東高校地学部夏合宿にて講演を行いました。</p>
-
-					<h3>2026.02.25</h3>
-					<p>近畿大学総合理工マスターズで口頭発表しました。</p>
-
-					<h3>2025.10.21</h3>
-					<p>XRISM International Conference 2025 (XRISM衛星に関する国際会議) でポスター発表しました。</p>
-
-					<h3>2025.09.09</h3>
-					<p>天文学会2025年秋季年会で口頭発表しました。</p>
-
-					<h3>2025.09.03</h3>
-					<p>銀河系中心研究会2025で口頭発表しました。</p>
-
-					<h3>2025.08.28</h3>
-					<p>近畿大学大学院サイエンスネットワーク第13回院生サミットで口頭発表しました。口頭発表賞を受賞しました。</p>
-
-					<h3>2025.08.01</h3>
-					<p>ICPEAC2025(光子, 電子, 原子などの衝突に関する国際会議)でポスター発表しました。</p>
-
-					<h3>2025.07.25</h3>
-					<p>ISIAC2025(イオンと原子の衝突に関する国際会議)でポスター発表しました。</p>
-
-					<h3>2025.05.15</h3>
-					<p>IACHEC2025(X線天文衛星の校正に関する国際学会)で口頭発表しました。</p>
-					
-					<h3>2025.04.01</h3>
-					<p>JST次世代研究者挑戦的研究プログラム(SPRING)に採択されました。</p>
-
-					<h3><a href="news.html">過去のニュースはこちら</a></h3>
-					
-				</div>
-			</div>
-			
-		</div>
-	</div>
-
-
-
-	<!-- *** フッター *** -->
-	<footer id="fh5co-footer" role="contentinfo" style="background-image: url(images/img_bg_4.jpg);">
-		<div class="overlay"></div>
-		<div class="container">
-			<div class="row copyright">
-				<div class="col-md-12 text-center">
-					<p>
-						&copy; 2025 Yuma Aoki All Rights Reserved.
-					</p>
-				</div>
-			</div>
-		</div>
-	</footer>
-
-
-	
-	</div>
-
-	<div class="gototop js-top">
-		<a href="#" class="js-gotop"><i class="icon-arrow-up"></i></a>
-	</div>
-	
-	<!-- jQuery -->
-	<script src="js/jquery.min.js"></script>
-	<!-- jQuery Easing -->
-	<script src="js/jquery.easing.1.3.js"></script>
-	<!-- Bootstrap -->
-	<script src="js/bootstrap.min.js"></script>
-	<!-- Waypoints -->
-	<script src="js/jquery.waypoints.min.js"></script>
-	<!-- Stellar Parallax -->
-	<script src="js/jquery.stellar.min.js"></script>
-	<!-- Carousel -->
-	<script src="js/owl.carousel.min.js"></script>
-	<!-- Flexslider -->
-	<script src="js/jquery.flexslider-min.js"></script>
-	<!-- countTo -->
-	<script src="js/jquery.countTo.js"></script>
-	<!-- Magnific Popup -->
-	<script src="js/jquery.magnific-popup.min.js"></script>
-	<script src="js/magnific-popup-options.js"></script>
-	<!-- Count Down -->
-	<script src="js/simplyCountdown.js"></script>
-	<!-- Main -->
-	<script src="js/main.js"></script>
-
-	</body>
-
+    <section id="photography" class="section photography">
+      <div class="wrap section-head">
+        <h2>天体写真</h2>
+        <!--<p>関西を中心に撮影しています。</p>-->
+      </div>
+      <div class="wrap photo-grid">
+        <a class="photo-card large" href="astrophotography.html">
+          <img class="sample" src="./images/astrograph/onigajoh.jpg" alt="鬼ヶ城と天の川">
+          <h3>鬼ヶ城と天の川</h3><p></p>
+        </a>
+        <a class="photo-card" href="astrophotography.html">
+          <img class="sample" src="./images/astrograph/M42_.jpg" alt="M42">
+          <h3>オリオン大星雲</h3><p></p>
+        </a>
+        <a class="photo-card" href="astrophotography.html">
+          <img class="sample" src="./images/astrograph/Moon_large.jpg" alt="月">
+          <h3>月</h3><p></p>
+        </a>
+      </div>
+      <div class="wrap more"><a class="plain-link" href="astrophotography.html">ギャラリーはこちら</a></div>
+    </section>
+    
+    <section id="news" class="section news">
+      <div class="wrap news-grid">
+        <h2>最近の活動</h2>
+        <div class="news-list">
+          <a href="research.html"><time datetime="2026-09-09">2026.09.09</time><span>日本天文学会2026年秋季年会で口頭発表しました。</span></a>
+          <a href="research.html"><time datetime="2026-08-29">2026.08.29</time><span>近畿大学院生サミットでポスター発表しました。</span></a>
+          <a href="research.html"><time datetime="2026-08-25">2026.08.25</time><span>XRISM Science Workshop for Young Researchers 2026で口頭発表しました。</span></a>
+          <a class="plain-link" href="news.html">過去の活動を見る</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>Yuma Aoki's Portfolio</p>
+      <a href="mailto:messier.aoki@kindai.ac.jp">messier.aoki@kindai.ac.jp</a>
+      <p>© 2026 Yuma Aoki</p>
+    </div>
+  </footer>
+  <script src="assets/script.js"></script>
+</body>
 </html>

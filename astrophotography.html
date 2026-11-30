@@ -1,1284 +1,1492 @@
-<!DOCTYPE HTML>
+
+<!doctype html>
 <html lang="ja">
 
+<!-- HEAD -->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#0b1020">
+	<meta name="description" content="関西を中心に撮影しています。">
+
+	<title>天体写真 | 青木悠馬</title>
+
+	<link rel="stylesheet" href="assets/style.css">
+</head>
+
+<!-- BODY -->
+<body>
+
+	<a class="skip-link" href="#main">本文へ移動</a>
+
+	<!-- HEADER -->
+	<header class="header" data-header>
+
+		<a class="site-name" href="index.html">Yuma Aoki</a>
+
+		<!-- Hamburger Menu -->
+		<button class="menu" type="button"
+			aria-expanded="false"
+			aria-controls="navigation"
+			data-menu>
+			<span></span>
+			<span></span>
+			<span></span>
+			<b>メニュー</b>
+		</button>
+
+		<!-- Navigation -->
+		<nav id="navigation" class="navigation"
+			aria-label="メインナビゲーション"
+			data-navigation>
+
+			<a href="index.html">Home</a>
+			<a href="research.html">研究成果</a>
+			<a href="profile.html">自己紹介</a>
+			<a href="astrophotography.html" aria-current="page">天体写真</a>
+			<a href="gallery.html">画廊</a>
+			<a href="contact.html">Contact</a>
+			<a href="index_en.html">English</a>
+
+		</nav>
+
+	</header>
+
+	<!-- MAIN -->
+	<main id="main">
+
+		<!-- Hero -->
+		<section class="hero inner-hero">
+
+			<canvas class="nightscape"
+				data-nightscape
+				aria-hidden="true">
+			</canvas>
+
+			<div class="hero-inner wrap">
+				<!--<span class="eyebrow">Astrophotography</span>-->
+				<h1>天体写真</h1>
+				<p>趣味で撮影した天体写真を掲載しています。</p>
+			</div>
+
+		</section>
+
+		<!-- Astrophotography -->
+		<section class="section sub-section">
+
+			<div class="wrap">
+
+				<!-- Section Title -->
+				<div class="section-head">
+					<h2>撮影作品</h2>
+					<!--<p>Photographs</p>-->
+				</div>
+
+				<!-- Category Filter -->
+				<div class="filter" aria-label="作品分類">
+
+					<button type="button" data-filter="all"
+						aria-pressed="true">すべて</button>
+                    
+					<button type="button" data-filter="星景"
+						aria-pressed="false">星景</button>
+
+                    <button type="button" data-filter="星野"
+						aria-pressed="false">星野</button>
+
+					<button type="button" data-filter="太陽系"
+						aria-pressed="false">太陽系</button>
+
+					<button type="button" data-filter="メシエ天体"
+						aria-pressed="false">メシエ天体</button>
+
+					<button type="button" data-filter="NGC天体"
+						aria-pressed="false">NGC天体</button>
+                    
+                    <button type="button" data-filter="IC天体"
+						aria-pressed="false">IC天体</button>
+                    
+				</div>
+
+                <!--
+				<p class="preview-note">
+					プレビュー：元サイトの画像ファイルを配置すると表示されます。
+				</p>
+                -->
+
+				<!-- Photograph Grid -->
+				<div class="work-grid">
+
+					<!-- ============================== -->
+					<!-- 星景写真 / Night Landscapes     -->
+					<!-- ============================== -->
+
+					<!-- 大台ヶ原の星空 -->
+					<article class="work-card" data-category="星景">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/Ohdai_snap.jpg"
+							data-title="日出ヶ岳展望台1"
+							aria-label="拡大">
+
+							<img src="images/astrograph/Ohdai_snap.jpg"
+								alt="日出ヶ岳展望台1"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>日出ヶ岳展望台1</h3>
+							<p>星景</p>
+						</div>
+
+					</article>
+
+                    <!-- 日出ヶ岳2 -->
+					<article class="work-card" data-category="星景">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/ohdai.jpg"
+							data-title="日出ヶ岳展望台2"
+							aria-label="拡大">
+
+							<img src="images/astrograph/ohdai.jpg"
+								alt="日出ヶ岳展望台2"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>日出ヶ岳展望台2</h3>
+							<p>星景</p>
+						</div>
+
+					</article>
 
 
-	<!-- *** HEAD *** -->
-	<head>
-	
-		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<title>Y.Aoki's Portfolio</title>
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta name="description" content="近畿大学で天の川銀河の観測研究をしています"/>
-		<meta name="keywords" content="近畿大学, 近大, 青木悠馬, 青木, 悠馬, Aoki, Yuma, 宇宙, 物理学, 天文, X線, X-ray astronomy, astrophysics, astronomy"/>
-		<meta name="author" content="Yuma Aoki"/>
-		
-		<!-- Icon -->
-		<link rel="shortcut icon" href="images/icon/icon_v1.png">
+					<!-- 正木峠 -->
+					<article class="work-card" data-category="星景">
 
-		<!-- Fonts -->
-		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:300,400" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/earlyaccess/nicomoji.css" rel="stylesheet">
-		<link href="themify-icons.css" rel="stylesheet">
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/Ohdai_snap_3.jpg"
+							data-title="正木峠"
+							aria-label="拡大">
 
-		<!-- Adobe fonts -->
-		<script>
-			(function(d) {
-			var config = {
-			kitId: 'czu6afb',
-			scriptTimeout: 3000,
-			async: true
-			},
-			h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
-			})
-			(document);
-		</script>
+							<img src="images/astrograph/Ohdai_snap_3.jpg"
+								alt="正木峠"
+								loading="lazy"
+								data-original-image>
 
-		<!-- Animate.css -->
-		<link rel="stylesheet" href="css/animate.css">
-		<!-- Icomoon Icon Fonts-->
-		<link rel="stylesheet" href="css/icomoon.css">
-		<!-- Bootstrap  -->
-		<link rel="stylesheet" href="css/bootstrap.css">
-		<!-- Magnific Popup -->
-		<link rel="stylesheet" href="css/magnific-popup.css">
-		<!-- Owl Carousel  -->
-		<link rel="stylesheet" href="css/owl.carousel.min.css">
-		<link rel="stylesheet" href="css/owl.theme.default.min.css">
-		<!-- Flexslider  -->
-		<link rel="stylesheet" href="css/flexslider.css">
-		<!-- Pricing -->
-		<link rel="stylesheet" href="css/pricing.css">
-		<!-- Theme style  -->
-		<link rel="stylesheet" href="css/style.css">
-		<!-- Modernizr JS -->
-		<script src="js/modernizr-2.6.2.min.js"></script>
-		<!-- FOR IE9 below -->
-		<!--[if lt IE 9]>
-		<script src="js/respond.min.js"></script>
-		<![endif]-->
+							<span class="image-empty">画像未収録</span>
 
-	</head>
+						</button>
+
+						<div class="work-caption">
+							<h3>正木峠</h3>
+							<p>星景</p>
+						</div>
+
+					</article>
+
+					<!-- 生石 -->
+					<article class="work-card" data-category="星景">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/oishi.jpg"
+							data-title="生石高原"
+							aria-label="拡大">
+
+							<img src="images/astrograph/oishi.jpg"
+								alt="生石高原"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>生石高原</h3>
+							<p>星景</p>
+						</div>
+
+					</article>
+
+					<!-- あらぎ島 -->
+					<article class="work-card" data-category="星景">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/aragi.jpg"
+							data-title="あらぎ島"
+							aria-label="あらぎ島を拡大">
+
+							<img src="images/astrograph/aragi.jpg"
+								alt="あらぎ島"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>あらぎ島</h3>
+							<p>星景</p>
+						</div>
+
+					</article>
 
 
+					<!-- 大斎原 -->
+					<article class="work-card" data-category="星景">
 
-	<!-- *** BEGIN OF PAGE *** -->
-	<body>
-	<div id="page">
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/Ohyunohara.jpg"
+							data-title="大斎原"
+							aria-label="拡大">
+
+							<img src="images/astrograph/Ohyunohara.jpg"
+								alt="大斎原"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>大斎原</h3>
+							<p>星景</p>
+						</div>
+
+					</article>
 
 
-	
-	<!-- *** Waiting *** -->
-	<!-- 
-	<div id="waiting"><h1>Loading...<h1></div>
-	-->
+					<!-- 紫金山・アトラス彗星 -->
+					<article class="work-card" data-category="星景">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/C_2023A3_osaka.jpg"
+							data-title="大阪難波の夜景と紫金山・アトラス彗星"
+							aria-label="拡大">
+
+							<img src="images/astrograph/C_2023A3_osaka.jpg"
+								alt="大阪難波の夜景と紫金山・アトラス彗星"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>大阪難波の夜景と紫金山・アトラス彗星</h3>
+							<p>星景</p>
+						</div>
+
+					</article>
+
+                    <!-- 東の空 -->
+					<article class="work-card" data-category="星景">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/East_TL.jpg"
+							data-title="東の空"
+							aria-label="拡大">
+
+							<img src="images/astrograph/East_TL.jpg"
+								alt="東の空"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>東の空</h3>
+							<p>星景</p>
+						</div>
+
+					</article>
+
+                    <!-- 北天 -->
+					<article class="work-card" data-category="星景">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/timelapse.jpg"
+							data-title="北天"
+							aria-label="拡大">
+
+							<img src="images/astrograph/timelapse.jpg"
+								alt="北天"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>北天</h3>
+							<p>星景</p>
+						</div>
+
+					</article>
 
 
-	<!-- *** Top *** -->
-	<nav class="fh5co-nav" role="navigation">
-		<div class="top-menu">
-			<div class="container">
-				<div class="row">
+                    <!-- ============================== -->
+					<!-- 星野                            -->
+					<!-- ============================== -->
 
-					<div class="col-xs-6">
-						<h1><a href="index.html">Yuma Aoki's Portfolio</a></h1>
-					</div>
-					
-					<div class="col-xs-6 text-right menu-1">
-					<ul>
-						<span class="buruburu">
-						<li class="active"><a href="index.html">Home</a></li>
-						<li class="active"><a href="research.html">研究成果</a></li>
-						<li class="active"><a href="profile.html">自己紹介</a></li>
-						<li class="active"><a href="astrophotography.html">天体写真</a></li>
-						<li class="active"><a href="gallery.html">画廊</a></li>
-						<li class="active"><a href="contact.html">Contact</a></li>
-						<li class="active"><a href="astrophotography_en.html">English</a></li>		
-					</span>
-					</ul>
-					</div>
+                    <article class="work-card" data-category="星野">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/IC405.JPG"
+							data-title="シュガースプーン星列周辺"
+							aria-label="拡大">
+
+							<img src="images/astrograph/IC405.JPG"
+								alt="シュガースプーン星列周辺"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>シュガースプーン星列周辺</h3>
+							<p>星野</p>
+						</div>
+
+					</article>
+
+                    <article class="work-card" data-category="星野">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/poniatowski.jpg"
+							data-title="ポニアトフスキーの牛座"
+							aria-label="拡大">
+
+							<img src="images/astrograph/poniatowski.jpg"
+								alt="ポニアトフスキーの牛座"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>ポニアトフスキーの牛座</h3>
+							<p>星野</p>
+						</div>
+
+					</article>
+
+					<!-- ============================== -->
+					<!-- 太陽系 / Solar System           -->
+					<!-- ============================== -->
+
+					<!-- 月・木星・金星 -->
+					<article class="work-card" data-category="太陽系">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/Moon_jupiter_venus.jpg"
+							data-title="月・木星・金星"
+							aria-label="拡大">
+
+							<img src="images/astrograph/Moon_jupiter_venus.jpg"
+								alt="月・木星・金星"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>月・木星・金星</h3>
+							<p>太陽系</p>
+						</div>
+
+					</article>
+
+
+					<!-- 太陽 -->
+					<article class="work-card" data-category="太陽系">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/sun.jpg"
+							data-title="太陽"
+							aria-label="拡大">
+
+							<img src="images/astrograph/sun.jpg"
+								alt="太陽"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>太陽</h3>
+							<p>太陽系</p>
+						</div>
+
+					</article>
+
+
+					<!-- 地球照 -->
+					<article class="work-card" data-category="太陽系">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/earthshine_.jpg"
+							data-title="地球照"
+							aria-label="拡大">
+
+							<img src="images/astrograph/earthshine_.jpg"
+								alt="地球照"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>地球照</h3>
+							<p>太陽系</p>
+						</div>
+
+					</article>
+
+
+					<!-- 月 -->
+					<article class="work-card" data-category="太陽系">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/Moon_large.jpg"
+							data-title="月1"
+							aria-label="拡大">
+
+							<img src="images/astrograph/Moon_large.jpg"
+								alt="月1"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>月1</h3>
+							<p>太陽系</p>
+						</div>
+
+					</article>
+
+
+					<!-- 月2 -->
+					<article class="work-card" data-category="太陽系">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/moon2.jpg"
+							data-title="月2"
+							aria-label="月を拡大">
+
+							<img src="images/astrograph/moon2.jpg"
+								alt="月2"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>月2</h3>
+							<p>太陽系</p>
+						</div>
+
+					</article>
+
+
+					<!-- 月暈 -->
+					<article class="work-card" data-category="太陽系">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/Moon_halo.jpg"
+							data-title="月暈"
+							aria-label="月暈を拡大">
+
+							<img src="images/astrograph/Moon_halo.jpg"
+								alt="月暈"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>月暈</h3>
+							<p>太陽系</p>
+						</div>
+
+					</article>
+
+
+					<!-- 月食 -->
+					<article class="work-card" data-category="太陽系">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/MoonEclipse.jpg"
+							data-title="月食"
+							aria-label="拡大">
+
+							<img src="images/astrograph/MoonEclipse.jpg"
+								alt="月食"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>月食</h3>
+							<p>太陽系</p>
+						</div>
+
+					</article>
+
+
+					<!-- 木星 -->
+					<article class="work-card" data-category="太陽系">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/jupiter.jpg"
+							data-title="木星"
+							aria-label="拡大">
+
+							<img src="images/astrograph/jupiter.jpg"
+								alt="木星"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>木星</h3>
+							<p>太陽系</p>
+						</div>
+
+					</article>
+
+
+					<!-- 土星 -->
+					<article class="work-card" data-category="太陽系">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/saturn.jpg"
+							data-title="土星"
+							aria-label="拡大">
+
+							<img src="images/astrograph/saturn.jpg"
+								alt="土星"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>土星</h3>
+							<p>太陽系</p>
+						</div>
+
+					</article>
+
+                    <!-- レモン -->
+					<article class="work-card" data-category="太陽系">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/C_2025A6_Lemmon.jpg"
+							data-title="レモン彗星"
+							aria-label="拡大">
+
+							<img src="images/astrograph/C_2025A6_Lemmon.jpg"
+								alt="レモン彗星"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>レモン彗星</h3>
+							<p>太陽系</p>
+						</div>
+
+					</article>
+
+                    <!-- 10P -->
+					<article class="work-card" data-category="太陽系">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/10P.jpg"
+							data-title="テンペル第二彗星（10P）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/10P.jpg"
+								alt="テンペル第二彗星（10P）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>テンペル第二彗星（10P）</h3>
+							<p>太陽系</p>
+						</div>
+
+					</article>
+
+                    <!-- 220P -->
+					<article class="work-card" data-category="太陽系">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/220P.jpg"
+							data-title="マックノート彗星（220P）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/220P.jpg"
+								alt="マックノート彗星（220P）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>マックノート彗星（220P）</h3>
+							<p>太陽系</p>
+						</div>
+
+					</article>
+
+
+					<!-- ============================== -->
+					<!-- メシエ天体                       -->
+					<!-- ============================== -->
+
+                    <!-- M1 -->
+					<article class="work-card" data-category="メシエ天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/M1.jpg"
+							data-title="かに星雲（M1）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/M1.jpg"
+								alt="かに星雲（M1）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>かに星雲（M1）</h3>
+							<p>メシエ天体</p>
+						</div>
+
+					</article>
+
+                    <!-- M8/20 -->
+					<article class="work-card" data-category="メシエ天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/M8andM20.jpg"
+							data-title="干潟星雲/三裂星雲（M8/M20）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/M8andM20.jpg"
+								alt="干潟星雲/三裂星雲（M8/M20）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>干潟星雲/三裂星雲（M8/M20）</h3>
+							<p>メシエ天体</p>
+						</div>
+
+					</article>
+
+                    <!-- M15 -->
+					<article class="work-card" data-category="メシエ天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/M15.jpg"
+							data-title="M15"
+							aria-label="拡大">
+
+							<img src="images/astrograph/M15.jpg"
+								alt="M15"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>M15</h3>
+							<p>メシエ天体</p>
+						</div>
+
+					</article>
+
+                    <!-- M16 -->
+					<article class="work-card" data-category="メシエ天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/M16.jpg"
+							data-title="わし星雲中心付近（M16）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/M16.jpg"
+								alt="わし星雲中心付近（M16）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+                            
+						</button>
+
+						<div class="work-caption">
+							<h3>わし星雲中心付近（M16）</h3>
+							<p>メシエ天体</p>
+						</div>
+
+					</article>
+
+                    <!-- M31 -->
+					<article class="work-card" data-category="メシエ天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/M31.jpg"
+							data-title="アンドロメダ銀河（M31）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/M31.jpg"
+								alt="アンドロメダ銀河（M31）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+                            
+						</button>
+
+						<div class="work-caption">
+							<h3>アンドロメダ銀河（M31）</h3>
+							<p>メシエ天体</p>
+						</div>
+
+					</article>
+
+                    <!-- M33 -->
+					<article class="work-card" data-category="メシエ天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/M33.jpg"
+							data-title="さんかく座銀河（M33）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/M33.jpg"
+								alt="さんかく座銀河（M33）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+                            
+						</button>
+
+						<div class="work-caption">
+							<h3>さんかく座銀河（M33）</h3>
+							<p>メシエ天体</p>
+						</div>
+
+					</article>
+
+                    <!-- M42 -->
+					<article class="work-card" data-category="メシエ天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/M42_.jpg"
+							data-title="オリオン大星雲（M42）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/M42_.jpg"
+								alt="オリオン大星雲（M42）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+                            
+						</button>
+
+						<div class="work-caption">
+							<h3>オリオン大星雲（M42）</h3>
+							<p>メシエ天体</p>
+						</div>
+
+					</article>
+
+					<!-- プレアデス星団 (M45) -->
+					<article class="work-card" data-category="メシエ天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/M45__.jpg"
+							data-title="プレアデス星団（M45）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/M45__.jpg"
+								alt="プレアデス星団（M45）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>プレアデス星団（M45）</h3>
+							<p>メシエ天体</p>
+						</div>
+
+					</article>
+
+					<!-- 子持ち銀河 (M51) -->
+					<article class="work-card" data-category="メシエ天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/M51.jpg"
+							data-title="子持ち銀河（M51）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/M51.jpg"
+								alt="子持ち銀河（M51）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>子持ち銀河（M51）</h3>
+							<p>メシエ天体</p>
+						</div>
+
+					</article>
+
+                    <!-- M57 -->
+					<article class="work-card" data-category="メシエ天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/M57.jpg"
+							data-title="環状星雲（M57）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/M57.jpg"
+								alt="環状星雲（M57）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>環状星雲（M57）</h3>
+							<p>メシエ天体</p>
+						</div>
+
+					</article>
+
+                    <!-- M76 -->
+					<article class="work-card" data-category="メシエ天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/M76.jpg"
+							data-title="小亜鈴状星雲（M76）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/M76.jpg"
+								alt="小亜鈴状星雲（M76）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>小亜鈴状星雲（M76）</h3>
+							<p>メシエ天体</p>
+						</div>
+
+					</article>
+
+                    <!-- M78 -->
+					<article class="work-card" data-category="メシエ天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/M78.jpg"
+							data-title="ウルトラの星（M78）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/M78.jpg"
+								alt="ウルトラの星（M78）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>ウルトラの星（M78）</h3>
+							<p>メシエ天体</p>
+						</div>
+
+					</article>
+
+                    <!-- M97 -->
+					<article class="work-card" data-category="メシエ天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/M97.jpg"
+							data-title="ふくろう星雲（M97）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/M97.jpg"
+								alt="ふくろう星雲（M97）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>ふくろう星雲（M97）</h3>
+							<p>メシエ天体</p>
+						</div>
+
+					</article>
+
+                    <!-- M101 -->
+					<article class="work-card" data-category="メシエ天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/M101.jpg"
+							data-title="回転花火銀河（M101）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/M101.jpg"
+								alt="回転花火銀河（M101）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>回転花火銀河（M101）</h3>
+							<p>メシエ天体</p>
+						</div>
+
+					</article>
+
+                    <!-- M104 -->
+					<article class="work-card" data-category="メシエ天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/M104.jpg"
+							data-title="ソンブレロ銀河（M104）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/M104.jpg"
+								alt="ソンブレロ銀河（M104）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>ソンブレロ銀河（M104）</h3>
+							<p>メシエ天体</p>
+						</div>
+
+					</article>
+
+                    <!-- N253 -->
+					<article class="work-card" data-category="NGC天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/NGC253.jpg"
+							data-title="シルバーコイン銀河（NGC253）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/NGC253.jpg"
+								alt="シルバーコイン銀河（NGC253）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>シルバーコイン銀河（NGC253）</h3>
+							<p>NGC天体</p>
+						</div>
+
+					</article>
+
+                    <!-- N869/884 -->
+					<article class="work-card" data-category="NGC天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/NGC869-_NGC884.jpg"
+							data-title="h-χ 二重星団（NGC869/NGC884）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/NGC869-_NGC884.jpg"
+								alt="h-χ 二重星団（NGC869/NGC884）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>h-χ 二重星団（NGC869/NGC884）</h3>
+							<p>NGC天体</p>
+						</div>
+
+					</article>
+
+                    <!-- N891 -->
+					<article class="work-card" data-category="NGC天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/NGC891.jpg"
+							data-title="NGC891"
+							aria-label="拡大">
+
+							<img src="images/astrograph/NGC891.jpg"
+								alt="NGC891"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>NGC891</h3>
+							<p>NGC天体</p>
+						</div>
+
+					</article>
+
+                    <!-- N1333 -->
+					<article class="work-card" data-category="NGC天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/NGC1333.JPG"
+							data-title="ファントムティアラ星雲（NGC1333）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/NGC1333.JPG"
+								alt="ファントムティアラ星雲（NGC1333）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>ファントムティアラ星雲（NGC1333）</h3>
+							<p>NGC天体</p>
+						</div>
+
+					</article>
+
+                    <!-- N1499 -->
+					<article class="work-card" data-category="NGC天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/NGC1499.JPG"
+							data-title="カリフォルニア星雲（NGC1499）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/NGC1499.JPG"
+								alt="カリフォルニア星雲（NGC1499）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>カリフォルニア星雲（NGC1499）</h3>
+							<p>NGC天体</p>
+						</div>
+
+					</article>
+
+                    <!-- N1909 -->
+					<article class="work-card" data-category="NGC天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/NGC1909.jpg"
+							data-title="魔女の横顔星雲（NGC1909）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/NGC1909.jpg"
+								alt="魔女の横顔星雲（NGC1909）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>魔女の横顔星雲（NGC1909）</h3>
+							<p>NGC天体</p>
+						</div>
+
+					</article>
+
+                    <!-- N2175 -->
+					<article class="work-card" data-category="NGC天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/NGC2175.jpg"
+							data-title="モンキーヘッド星雲（NGC2175）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/NGC2175.jpg"
+								alt="モンキーヘッド星雲（NGC2175）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>モンキーヘッド星雲（NGC2175）</h3>
+							<p>NGC天体</p>
+						</div>
+
+					</article>
+
+                    <!-- N2237 -->
+					<article class="work-card" data-category="NGC天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/NGC2237.jpg"
+							data-title="ばら星雲（NGC2237）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/NGC2237.jpg"
+								alt="ばら星雲（NGC2237）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>ばら星雲（NGC2237）</h3>
+							<p>NGC天体</p>
+						</div>
+
+					</article>
+
+                    <!-- N2264 -->
+					<article class="work-card" data-category="NGC天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/NGC2264.jpg"
+							data-title="クリスマスツリー星団（NGC2264）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/NGC2264.jpg"
+								alt="クリスマスツリー星団（NGC2264）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>クリスマスツリー星団（NGC2264）</h3>
+							<p>NGC天体</p>
+						</div>
+
+					</article>
+
+                    <!-- N6888 -->
+					<article class="work-card" data-category="NGC天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/NGC6888.jpg"
+							data-title="クレセント星雲（NGC6888）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/NGC6888.jpg"
+								alt="クレセント星雲（NGC6888）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>クレセント星雲（NGC6888）</h3>
+							<p>NGC天体</p>
+						</div>
+
+					</article>
+
+                    <!-- N6960 -->
+					<article class="work-card" data-category="NGC天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/NGC6960.jpg"
+							data-title="網状星雲 西側（NGC6960）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/NGC6960.jpg"
+								alt="網状星雲 西側（NGC6960）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>網状星雲 西側（NGC6960）</h3>
+							<p>NGC天体</p>
+						</div>
+
+					</article>
+
+                    <!-- N6992 -->
+					<article class="work-card" data-category="NGC天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/NGC6992.jpg"
+							data-title="網状星雲 東側（NGC6992）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/NGC6992.jpg"
+								alt="網状星雲 東側（NGC6992）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>網状星雲 東側（NGC6992）</h3>
+							<p>NGC天体</p>
+						</div>
+
+					</article>
+
+                    <!-- N7000 -->
+					<article class="work-card" data-category="NGC天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/NGC7000.JPG"
+							data-title="北アメリカ星雲（NGC7000）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/NGC7000.JPG"
+								alt="北アメリカ星雲（NGC7000）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>北アメリカ星雲（NGC7000）</h3>
+							<p>NGC天体</p>
+						</div>
+
+					</article>
+
+                    <!-- N7023 -->
+					<article class="work-card" data-category="NGC天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/NGC7023.jpg"
+							data-title="アイリス星雲（NGC7023）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/NGC7023.jpg"
+								alt="アイリス星雲（NGC7023）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>アイリス星雲（NGC7023）</h3>
+							<p>NGC天体</p>
+						</div>
+
+					</article>
+
+                    <!-- N7293 -->
+					<article class="work-card" data-category="NGC天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/NGC7293.jpg"
+							data-title="らせん星雲（NGC7293）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/NGC7293.jpg"
+								alt="らせん星雲（NGC7293）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>らせん星雲（NGC7293）</h3>
+							<p>NGC天体</p>
+						</div>
+
+					</article>
+
+                    <!-- I434 -->
+					<article class="work-card" data-category="IC天体">
+
+						<button class="work-image" type="button"
+							data-photo="images/astrograph/IC434.jpg"
+							data-title="馬頭星雲（IC434）"
+							aria-label="拡大">
+
+							<img src="images/astrograph/IC434.jpg"
+								alt="馬頭星雲（IC434）"
+								loading="lazy"
+								data-original-image>
+
+							<span class="image-empty">画像未収録</span>
+
+						</button>
+
+						<div class="work-caption">
+							<h3>馬頭星雲（IC434））</h3>
+							<p>IC天体</p>
+						</div>
+
+					</article>
+
 
 				</div>
-			</div>
-		</div>
-	</nav>
-
-	
-
-
-	<!-- *** 表紙 *** -->
-	<aside id="fh5co-hero-rem">
-		<div class="container-hero-photo animate-box">
-			<h1>天体写真</h1>
-			<h2>趣味で撮影した天体写真を掲載しています</h2>
-		</div>
-	</aside>
-
-	<!-- *** 星景写真 *** -->
-	<div id="fh5-astrophoto">
-		<div class="animate-box">
-			<h1>星景写真</h1>
-		</div>
-	</div>
-
-	<!-- 日出ヶ岳展望台1 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>日出ヶ岳展望台と<br>天の川1</h2>
-				<p>撮影地 : 三重県</p>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 14-24mm F2.8</p>
-				<p>赤道儀 : なし</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/Ohdai_snap.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 日出ヶ岳展望台2 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>日出ヶ岳展望台と<br>天の川2</h2>
-				<p>撮影地 : 三重県</p>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 14-24mm F2.8</p>
-				<p>赤道儀 : なし</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/ohdai.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 大台ケ原の木道と天の川 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>大台ケ原の木道と<br>天の川</h2>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 24-105mm F4</p>
-				<p>赤道儀 : Skymemo S</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/Ohdai_snap_3.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 鬼ヶ城 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>鬼ヶ城の洞窟</h2>
-				<p>撮影地 : 三重県</p>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 14-24mm F2.8</p>
-				<p>赤道儀 : なし</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/onigajoh.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 大斎原の大鳥居と天の川 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>大斎原の大鳥居と<br>天の川</h2>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 14-24mm F2.8</p>
-				<p>赤道儀 : なし</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/Ohyunohara.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 棚田と天の川 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>棚田と天の川</h2>
-				<p>撮影地 : 和歌山県</p>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 14-24mm F2.8</p>
-				<p>赤道儀 : なし</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/aragi.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 生石高原 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>生石高原</h2>
-				<p>撮影地 : 和歌山県</p>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 14-24mm F2.8</p>
-				<p>赤道儀 : なし</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/oishi.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 紫金山atlas -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>大阪難波の夜景と<br>紫金山ATLAS彗星</h2>
-				<p>撮影地 : 大阪府</p>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 100-400mm F5-6.3</p>
-				<p>赤道儀 : なし</p>
-				<p>フィルタ : Kenko スターリーナイト</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/C_2023A3_osaka.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- Time lapse -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>北天の空</h2>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 24-105mm F4</p>
-				<p>赤道儀 : なし</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/timelapse.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- Time lapse -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>東の空</h2>
-				<p>撮影地 : 北海道</p>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200mm F2.8</p>
-				<p>赤道儀 : なし</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/East_TL.jpg">
-			</div>
-		</div>
-	</div>
-
-
-	<!-- 月/木星/金星 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>月&middot;木星&middot;金星</h2>
-				<p>撮影地 : 大阪府</p>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 24-105mm F4</p>
-				<p>赤道儀 : なし</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/Moon_jupiter_venus.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- Poniatowski -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>ポニアトフスキーの牛座</h2>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 100-400mm F5-6.3</p>
-				<p>赤道儀 : Skymemo S</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/poniatowski.jpg">
-			</div>
-		</div>
-	</div>
-
-
-
-	<!-- *** 太陽系 *** -->
-	<div id="fh5-astrophoto">
-		<div class="text-center animate-box">
-			<h1>太陽系</h1>
-		</div>
-	</div>
-
-	<!-- 太陽 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>太陽</h2>
-				<p>撮影地 : 大阪府</p>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 100-400mm F5-6.3</p>
-				<p>赤道儀 : なし</p>
-				<p>フィルタ : BAADER AstroSolar&copy; Safety Film 5.0</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/sun.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 地球照 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>地球照</h2>
-				<p>撮影地 : 大阪府</p>
-				<p>カメラ : Canon EOS 100D</p>
-				<p>レンズ : Canon EF-S 55-250mm f/4-5.6</p>
-				<p>赤道儀 : なし</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/earthshine_.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 月 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>月1</h2>
-				<p>撮影地 : 大阪府</p>
-				<p>カメラ : Nikon D5500</p>
-				<p>レンズ : Vixen SD103S</p>
-				<p>赤道儀 : Vixen SXD2</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/Moon_large.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 月 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>月2</h2>
-				<p>撮影地 : 大阪府</p>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200mm F2.8</p>
-				<p>赤道儀 : なし</p>
-				<p>編集ツール : Adobe Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/moon2.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 月暈 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>月暈</h2>
-				<p>撮影地 : 大阪府</p>
-				<p>カメラ : Nikon D5500</p>
-				<p>レンズ : Nikon 10-20mm f/4.5-5.6</p>
-				<p>赤道儀 : なし</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/Moon_halo.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 皆既月食&天王星掩蔽 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>皆既月食&amp;天王星掩蔽</h2>
-				<p>撮影地 : 滋賀県</p>
-				<p>カメラ : Nikon D5500</p>
-				<p>レンズ : Sigma 100-400mm F5-6.3</p>
-				<p>赤道儀 : Skymemo S</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/MoonEclipse.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 木星 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>木星</h2>
-				<p>撮影地 : 大阪府</p>
-				<p>カメラ : Canon EOS 100D</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/jupiter.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 土星 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>土星</h2>
-				<p>撮影地 : 大阪府</p>
-				<p>カメラ : Canon EOS 100D</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/saturn.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- Lemmon -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>レモン彗星<br>（C/2025 A6）</h2>
-				<p>撮影地 : 大阪府</p>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : SIGMA 150-600mm F5-6.3</p>
-				<p>赤道儀 : Skymemo S</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/C_2025A6_Lemmon.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 10P Tempel -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>テンペル第二彗星<br>（10P/Tempel）</h2>
-				<p>種別 : 彗星</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D7500</p>
-				<p>望遠鏡 : Celestron C8</p>
-				<p>赤道儀 : Skywatcher HEQ5R-PRO</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/10P.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 220P -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>マックノート彗星<br>（220P/McNaught）</h2>
-				<p>種別 : 彗星</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D7500</p>
-				<p>望遠鏡 : Skywatcher BKP200（改造）</p>
-				<p>赤道儀 : Skywatcher HEQ5R-PRO</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/220P.jpg">
-			</div>
-		</div>
-	</div>
-
-
-	<!-- *** 星雲星団銀河 *** -->
-	<div id="fh5-astrophoto">
-		<div class="text-center animate-box">
-			<h1>Deep sky</h1>
-		</div>
-	</div>
-
-	<!-- アンタレス -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>アンタレス周辺</h2>
-				<p>星座 : さそり座</p>
-				<p>種別 : 恒星+散光星雲</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200mm F2.8</p>
-				<p>赤道儀 : Skymemo S</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/antares.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- シュガースプーン -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>シュガースプーン星列周辺</h2>
-				<p>星座 : ぎょしゃ座</p>
-				<p>種別 : 恒星+散光星雲</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200mm F2.8</p>
-				<p>赤道儀 : Skymemo S</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/IC405.JPG">
-			</div>
-		</div>
-	</div>
-
-	<!-- かに -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>かに星雲<br>（M1）</h2>
-				<p>星座 : おうし座</p>
-				<p>種別 : 超新星残骸</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D7500</p>
-				<p>望遠鏡 : Celestron C8</p>
-				<p>赤道儀 : Skywatcher HEQ5R-PRO</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/M1.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- 三裂&干潟 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>干潟星雲&amp;三裂星雲<br>（M8/M20）</h2>
-				<p>星座 : いて座</p>
-				<p>種別 : 星雲</p>
-				<p>撮影地 : 和歌山県</p>
-				<p>カメラ : Nikon D610</p>
-				<p>レンズ : Sigma 100-400mm F5-6.3</p>
-				<p>赤道儀 : Skywatcher EQ5</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/M8andM20.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- M15 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>M15</h2>
-				<p>星座 : ペガスス座</p>
-				<p>種別 : 球状星団</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D5500</p>
-				<p>望遠鏡 : Skywatcher BKP200（改造）</p>
-				<p>赤道儀 : Skywatcher EQ5</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/M15.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- M16 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>M16（中心付近）</h2>
-				<p>星座 : へび座（東側）</p>
-				<p>種別 : 散光星雲</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D7500</p>
-				<p>望遠鏡 : Celestron C8</p>
-				<p>赤道儀 : Skywatcher HEQ5R-PRO</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-				<p>編集ツール3 : RC Astro</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/M16.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- M31 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>アンドロメダ銀河<br>（M31）</h2>
-				<p>星座 : アンドロメダ座</p>
-				<p>種別 : 銀河</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200mm F2.8</p>
-				<p>赤道儀 : Skymemo S</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/M31.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- M33 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>さんかく座銀河<br>（M33）</h2>
-				<p>星座 : さんかく座</p>
-				<p>種別 : 渦巻銀河</p>
-				<p>撮影地 : 和歌山県</p>
-				<p>カメラ : Nikon D5500</p>
-				<p>望遠鏡 : Skywatcher BKP200（改造）</p>
-				<p>赤道儀 : Skywatcher EQ5</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/M33.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- M42 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>オリオン大星雲<br>（M42）</h2>
-				<p>星座 : オリオン座</p>
-				<p>種別 : 星雲/星団</p>
-				<p>撮影地 : 和歌山県</p>
-				<p>カメラ : D610</p>
-				<p>望遠鏡 : Skywatcher BKP200（改造）</p>
-				<p>赤道儀 : Skywatcher EQ5</p>
-				<p>編集ツール1 : Adobe Photoshop/Lightroom</p>
-				<p>編集ツール2 : RC Astro</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/M42_.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- M45 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>すばる<br>（M45）</h2>
-				<p>星座 : おうし座</p>
-				<p>種別 : 星団/星雲</p>
-				<p>撮影地 : 和歌山県</p>
-				<p>カメラ : Nikon D610</p>
-				<p>望遠鏡 : Skywatcher BKP200（改造）</p>
-				<p>赤道儀 : Skywatcher EQ5</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/M45__.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- M51 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>子持ち銀河<br>（M51）</h2>
-				<p>星座 : りょうけん座</p>
-				<p>種別 : 銀河</p>
-				<p>撮影地 : 和歌山県</p>
-				<p>カメラ : Nikon D610</p>
-				<p>望遠鏡 : Skywatcher BKP200（改造）</p>
-				<p>赤道儀 : Skywatcher EQ5</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/M51.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- M57 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>環状星雲<br>（M57）</h2>
-				<p>星座 : こと座</p>
-				<p>種別 : 惑星状星雲</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D7500</p>
-				<p>望遠鏡 : Celestron C8</p>
-				<p>赤道儀 : Skywatcher HEQ5R-PRO</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/M57.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- M76 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>小亜鈴状星雲<br>（M76）</h2>
-				<p>星座 : ペルセウス座</p>
-				<p>種別 : 惑星状星雲</p>
-				<p>撮影地 : 大阪府</p>
-				<p>カメラ : Canon EOS 700D</p>
-				<p>編集ツール : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/M76.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- M78 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>M78 / NGC2071</h2>
-				<p>星座 : オリオン座</p>
-				<p>種別 : 反射星雲</p>
-				<p>撮影地 : 大阪府</p>
-				<p>カメラ : Nikon D7500</p>
-				<p>望遠鏡 : Celestron C8</p>
-				<p>赤道儀 : Skywatcher HEQ5R-PRO</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-				<p>編集ツール3 : RC Astro</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/M78.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- M97 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>ふくろう星雲<br>（M97）</h2>
-				<p>星座 : おおぐま座</p>
-				<p>種別 : 惑星状星雲</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D7500</p>
-				<p>望遠鏡 : Skywatcher BKP200（改造）</p>
-				<p>赤道儀 : Skywatcher EQ5</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/M97.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- M101 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>回転花火銀河<br>（M101）</h2>
-				<p>星座 : おおぐま座</p>
-				<p>種別 : 渦巻銀河</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D7500</p>
-				<p>望遠鏡 : Skywatcher BKP200（改造）</p>
-				<p>赤道儀 : Skywatcher EQ5</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/M101.jpg">
-			</div>
-		</div>
-	</div>
-
-	<!-- M104 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>ソンブレロ銀河<br>（M104）</h2>
-				<p>星座 : おとめ座</p>
-				<p>種別 : 楕円銀河(?)</p>
-				<p>撮影地 : 和歌山県</p>
-				<p>カメラ : Nikon D7500</p>
-				<p>望遠鏡 : Celestron C8</p>
-				<p>赤道儀 : Skywatcher HEQ5R-PRO</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-				<p>編集ツール3 : RC Astro</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/M104.jpg">
-			</div>
-		</div>
-	</div>
+				<!-- End of Photograph Grid -->
 
-	<!-- h-χ -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>シルバーコイン銀河<br>（NGC253）</h2>
-				<p>星座 : ちょうこくしつ座</p>
-				<p>種別 : 渦巻銀河</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D7500</p>
-				<p>望遠鏡 : Celestron C8</p>
-				<p>赤道儀 : Skywatcher HEQ5R-PRO</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-				<p>編集ツール3 : RC Astro</p>
 			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/NGC253.jpg">
-			</div>
-		</div>
-	</div>
+			<!-- End of Wrap -->
 
-	<!-- h-χ -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>h-χ 二重星団<br>（NGC869/NGC884）</h2>
-				<p>星座 : ペルセウス座</p>
-				<p>種別 : 散開星団</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D5500</p>
-				<p>望遠鏡 : Skywatcher BKP200（改造）</p>
-				<p>赤道儀 : Skywatcher EQ5</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/NGC869-_NGC884.jpg">
-			</div>
-		</div>
-	</div>
+		</section>
 
-	<!-- NGC891 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>NGC891</h2>
-				<p>星座 : アンドロメダ座</p>
-				<p>種別 : 銀河</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D7500</p>
-				<p>望遠鏡 : Celestron C8</p>
-				<p>赤道儀 : Skywatcher HEQ5R-PRO</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-				<p>編集ツール3 : RC Astro</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/NGC891.jpg">
-			</div>
-		</div>
-	</div>
 
-	<!-- NGC1333 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>ファントムティアラ星雲<br>（NGC1333）</h2>
-				<p>星座 : ペルセウス座</p>
-				<p>種別 : 恒星+散光星雲</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D5500</p>
-				<p>レンズ : Skywatcher BKP200（改造）</p>
-				<p>赤道儀 : Skywatcher EQ5</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-				<p>編集ツール3 : RC Astro</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/NGC1333.JPG">
-			</div>
-		</div>
-	</div>
+		<!-- Photo Dialog -->
+		<dialog class="photo-dialog" data-dialog>
 
-	<!-- カリフォルニア星雲 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>カリフォルニア星雲<br>（NGC1499）</h2>
-				<p>星座 : ペルセウス座</p>
-				<p>種別 : 散光星雲</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200mm F2.8</p>
-				<p>赤道儀 : Kenko Skymemo S</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-				<p>編集ツール3 : RC Astro</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/NGC1499.JPG">
-			</div>
-		</div>
-	</div>
+			<button type="button" data-close aria-label="閉じる">
+				×
+			</button>
 
-	<!-- 魔女 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>魔女の横顔星雲とリゲル<br>（NGC1909）</h2>
-				<p>星座 : エリダヌス座&middot;オリオン座</p>
-				<p>種別 : 反射星雲</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 150-600mm F5-6.3</p>
-				<p>赤道儀 : Kenko Skymemo S</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-				<p>編集ツール3 : RC Astro</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/NGC1909.jpg">
-			</div>
-		</div>
-	</div>
+			<img alt="" data-dialog-image>
 
-	<!-- モンキーヘッド星雲 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>モンキーヘッド星雲<br>（NGC2175）</h2>
-				<p>星座 : オリオン座</p>
-				<p>種別 : 散光星雲</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D5500</p>
-				<p>望遠鏡 : Skywatcher BKP200（改造）</p>
-				<p>赤道儀 : Skywatcher EQ5</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/NGC2175.jpg">
-			</div>
-		</div>
-	</div>
+			<p data-dialog-title></p>
 
-	<!-- ばら星雲 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>ばら星雲<br>（NGC2237）</h2>
-				<p>星座 : いっかくじゅう座</p>
-				<p>種別 : 散光星雲</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 150-600mm F5-6.3</p>
-				<p>赤道儀 : Kenko Skymemo S</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-				<p>編集ツール3 : RC Astro</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/NGC2237.jpg">
-			</div>
-		</div>
-	</div>
+		</dialog>
 
-	<!-- クリスマスツリー星団 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>クリスマスツリー星団<br>（NGC2264）</h2>
-				<p>星座 : いっかくじゅう座</p>
-				<p>種別 : 散光星雲+散開星団</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D5500</p>
-				<p>望遠鏡 : Skywatcher BKP200（改造）</p>
-				<p>赤道儀 : Skywatcher EQ5</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-				<p>編集ツール3 : RC Astro</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/NGC2264.jpg">
-			</div>
-		</div>
-	</div>
+	</main>
 
-	<!-- 三日月星雲 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>三日月星雲<br>（NGC6888）</h2>
-				<p>星座 : はくちょう座</p>
-				<p>種別 : 散光星雲</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D7500</p>
-				<p>望遠鏡 : Skywatcher BKP200（改造）</p>
-				<p>赤道儀 : Skywatcher EQ5</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-				<p>編集ツール3 : RC Astro</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/NGC6888.JPG">
-			</div>
-		</div>
-	</div>
 
-	<!-- 網状星雲 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>網状星雲（西側）<br>（NGC6960）</h2>
-				<p>星座 : はくちょう座</p>
-				<p>種別 : 超新星残骸</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D7500</p>
-				<p>望遠鏡 : Skywatcher BKP200（改造）</p>
-				<p>赤道儀 : Skywatcher EQ5</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/NGC6960.jpg">
-			</div>
-		</div>
-	</div>
+	<!-- FOOTER -->
+	<footer class="footer">
 
-	<!-- 網状星雲 東側 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>網状星雲（東側）<br>（NGC6992）</h2>
-				<p>星座 : はくちょう座</p>
-				<p>種別 : 超新星残骸</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D7500</p>
-				<p>望遠鏡 : Skywatcher BKP200（改造）</p>
-				<p>赤道儀 : Skywatcher EQ5</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/NGC6992.jpg">
-			</div>
-		</div>
-	</div>
+		<div class="wrap footer-inner">
 
-	<!-- 北アメリカ星雲 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>北アメリカ星雲<br>（NGC7000）</h2>
-				<p>星座 : はくちょう座</p>
-				<p>種別 : 散光星雲</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D780</p>
-				<p>レンズ : Sigma 70-200mm F2.8</p>
-				<p>赤道儀 : Kenko Skymemo S</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-				<p>編集ツール3 : RC Astro</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/NGC7000.JPG">
-			</div>
-		</div>
-	</div>
+			<p>Yuma Aoki's Portfolio</p>
 
-	<!-- アイリス星雲 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>アイリス星雲<br>（NGC7023）</h2>
-				<p>星座 : ケフェウス座</p>
-				<p>種別 : 散光星雲</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D7500</p>
-				<p>望遠鏡 : Celestron C8</p>
-				<p>赤道儀 : Skywatcher HEQ5R-PRO</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-				<p>編集ツール3 : RC Astro</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/NGC7023.jpg">
-			</div>
-		</div>
-	</div>
+			<a href="mailto:messier.aoki@kindai.ac.jp">
+				messier.aoki@kindai.ac.jp
+			</a>
 
-	<!-- らせん星雲 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>らせん星雲<br>（NGC7293）</h2>
-				<p>星座 : みずがめ座</p>
-				<p>種別 : 惑星状星雲</p>
-				<p>撮影地 : 和歌山県</p>
-				<p>カメラ : Nikon D7500</p>
-				<p>望遠鏡 : Celestron C8</p>
-				<p>赤道儀 : Skywatcher HEQ5R-PRO</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/NGC7293.jpg">
-			</div>
-		</div>
-	</div>
+			<p>© 2026 Yuma Aoki</p>
 
-	<!-- 馬頭星雲 -->
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-6 animate-box">
-				<h2>馬頭星雲<br>（IC434）</h2>
-				<p>星座 : オリオン座</p>
-				<p>種別 : 輝線星雲+暗黒星雲</p>
-				<p>撮影地 : 奈良県</p>
-				<p>カメラ : Nikon D5500</p>
-				<p>望遠鏡 : Skywatcher BKP200（改造）</p>
-				<p>赤道儀 : Skywatcher EQ5</p>
-				<p>編集ツール1 : StellaImage 10</p>
-				<p>編集ツール2 : Adobe Photoshop/Lightroom</p>
-			</div>
-			<div class="astroimg col-md-6 animate-box">
-				<img class="astroimg img-responsive" width="90%" src="images/astrograph/IC434.jpg">
-			</div>
-		</div>
-	</div>
-	
-	<!--
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-12 animate-box">
-				<h2>撮りたい天体メモ</h2>
-				<h3>M1 かに星雲 (再チャレンジ)</h3>
-				<h3>M13 ヘルクレス座球状星団</h3>
-				<h3>M27 あれい状星雲 (再チャレンジ)</h3>
-				<h3>M65, M66, NGC3628 しし座トリオ銀河 (再チャレンジ)</h3>
-				<h3>M76 小あれい状星雲 (再チャレンジ)</h3>
-				<h3>M77 くじら座A (再チャレンジ)</h3>
-				<h3>M81/M82 ボーデの銀河/葉巻銀河</h3>
-				<h3>NGC4038, NGC4039 アンテナ銀河 (再チャレンジ)</h3>
-				<h3>NGC6302 バグ星雲</h3>
-				<h3>IC2177 かもめ星雲 (再チャレンジ)</h3>
-			</div>
 		</div>
-	</div>
-	-->
-	
-	<!--
-	<div id="fh5-astrophoto">
-		<div class="container">
-			<div class="col-md-12 animate-box">
-				<h2>欲しい機材リスト</h2>
-				<h3>赤道儀 Skywatcher CQ350 PRO</h3>
-				<h3>望遠鏡 CELESTRON C8</h3>
-				<h3>カメラ Nikon D810A</h3>
-			</div>
-		</div>
-	</div>
-	-->
 
-	<!-- *** フッター *** -->
-	<footer id="fh5co-footer" role="contentinfo" style="background-image: url(images/img_bg_4.jpg);">
-		<div class="overlay"></div>
-		<div class="container">
-			<div class="row copyright">
-				<div class="col-md-12 text-center">
-					<p>
-						&copy; 2025 Yuma Aoki All Rights Reserved.
-					</p>
-				</div>
-			</div>
-		</div>
 	</footer>
 
 
-	
-	</div>
+	<!-- JavaScript -->
+	<script src="assets/script.js"></script>
 
-	<div class="gototop js-top">
-		<a href="#" class="js-gotop"><i class="icon-arrow-up"></i></a>
-	</div>
-	
-	<!-- jQuery -->
-	<script src="js/jquery.min.js"></script>
-	<!-- jQuery Easing -->
-	<script src="js/jquery.easing.1.3.js"></script>
-	<!-- Bootstrap -->
-	<script src="js/bootstrap.min.js"></script>
-	<!-- Waypoints -->
-	<script src="js/jquery.waypoints.min.js"></script>
-	<!-- Stellar Parallax -->
-	<script src="js/jquery.stellar.min.js"></script>
-	<!-- Carousel -->
-	<script src="js/owl.carousel.min.js"></script>
-	<!-- Flexslider -->
-	<script src="js/jquery.flexslider-min.js"></script>
-	<!-- countTo -->
-	<script src="js/jquery.countTo.js"></script>
-	<!-- Magnific Popup -->
-	<script src="js/jquery.magnific-popup.min.js"></script>
-	<script src="js/magnific-popup-options.js"></script>
-	<!-- Count Down -->
-	<script src="js/simplyCountdown.js"></script>
-	<!-- Main -->
-	<script src="js/main.js"></script>
-
-	</body>
+</body>
 
 </html>

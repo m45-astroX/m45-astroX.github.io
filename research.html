@@ -1,479 +1,381 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="ja">
 
-	<!-- *** HEAD *** -->
+	<!-- HEAD -->
 	<head>
-	
 		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<title>Y.Aoki's Portfolio</title>
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta name="description" content="近畿大学で天の川銀河の観測研究をしています"/>
-		<meta name="keywords" content="近畿大学, 近大, 青木悠馬, 青木, 悠馬, Aoki, Yuma, 宇宙, 物理学, 天文, X線, X-ray astronomy, astrophysics, astronomy"/>
-		<meta name="author" content="Yuma Aoki"/>
-		
-		<!-- Icon -->
-		<link rel="shortcut icon" href="images/icon/icon_v1.png">
-
-		<!-- Fonts -->
-		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/css?family=Roboto+Slab:300,400" rel="stylesheet">
-		<link href="https://fonts.googleapis.com/earlyaccess/nicomoji.css" rel="stylesheet">
-		<link href="themify-icons.css" rel="stylesheet">
-
-		<!-- Adobe fonts -->
-		<script>
-			(function(d) {
-			var config = {
-			kitId: 'czu6afb',
-			scriptTimeout: 3000,
-			async: true
-			},
-			h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
-			})
-			(document);
-		</script>
-
-		<!-- Animate.css -->
-		<link rel="stylesheet" href="css/animate.css">
-		<!-- Icomoon Icon Fonts-->
-		<link rel="stylesheet" href="css/icomoon.css">
-		<!-- Bootstrap  -->
-		<link rel="stylesheet" href="css/bootstrap.css">
-		<!-- Magnific Popup -->
-		<link rel="stylesheet" href="css/magnific-popup.css">
-		<!-- Owl Carousel  -->
-		<link rel="stylesheet" href="css/owl.carousel.min.css">
-		<link rel="stylesheet" href="css/owl.theme.default.min.css">
-		<!-- Flexslider  -->
-		<link rel="stylesheet" href="css/flexslider.css">
-		<!-- Pricing -->
-		<link rel="stylesheet" href="css/pricing.css">
-		<!-- Theme style  -->
-		<link rel="stylesheet" href="css/style.css">
-		<!-- Modernizr JS -->
-		<script src="js/modernizr-2.6.2.min.js"></script>
-		<!-- FOR IE9 below -->
-		<!--[if lt IE 9]>
-		<script src="js/respond.min.js"></script>
-		<![endif]-->
-
+		<meta content="width=device-width, initial-scale=1" name="viewport">
+		<meta content="#0b1020" name="theme-color">
+		<meta content="論文・学会発表・受賞歴" name="description">
+		<title>研究成果 | 青木悠馬</title>
+		<link href="assets/style.css" rel="stylesheet">
 	</head>
 
-
-
-	<!-- *** BEGIN OF PAGE *** -->
+	<!-- BODY -->
 	<body>
-	<div id="page">
+		<a class="skip-link" href="#main">本文へ移動</a>
 
+		<!-- HEADER -->
+		<header class="header" data-header="">
+			<a class="site-name" href="index.html">Yuma Aoki</a>
+			<button aria-controls="navigation" aria-expanded="false" class="menu" data-menu="" type="button"><span></span><span></span><span></span><b>メニュー</b></button>
 
+			<!-- Navigation -->
+			<nav aria-label="メインナビゲーション" class="navigation" data-navigation="" id="navigation">
+				<a href="index.html">Home</a>
+				<a aria-current="page" href="research.html">研究成果</a>
+				<a href="profile.html">自己紹介</a>
+				<a href="astrophotography.html">天体写真</a>
+				<a href="gallery.html">画廊</a>
+				<a href="contact.html">Contact</a>
+				<a href="index_en.html">English</a>
+			</nav>
+		</header>
 
-	<!-- *** Waiting *** -->
-	<!-- 
-	<div id="waiting"><h1>Loading...<h1></div>
-	-->
+		<!-- MAIN -->
+		<main id="main">
 
+			<!-- Hero -->
+			<section class="hero inner-hero">
+				<canvas aria-hidden="true" class="nightscape" data-nightscape=""></canvas>
+				<div class="hero-inner wrap">
+					<!--<span class="eyebrow">Research</span>-->
+					<h1>研究成果</h1>
+					<p>論文・学会発表・受賞</p>
+				</div>
+			</section>
 
-	<!-- *** Top *** -->
-	<nav class="fh5co-nav" role="navigation">
-		<div class="top-menu">
-			<div class="container">
-				<div class="row">
+			<!-- Section Navigation -->
+			<div class="jump">
+				<div class="wrap">
+					<a href="#papers">査読論文</a>
+					<a href="#proceedings">査読なし論文</a>
+					<a href="#international">国際学会</a>
+					<a href="#domestic">国内学会</a>
+					<a href="#awards">受賞歴</a>
+				</div>
+			</div>
 
-					<div class="col-xs-6">
-						<h1><a href="index.html">Yuma Aoki's Portfolio</a></h1>
+			<!-- 査読論文 / Peer-reviewed publications -->
+			<section class="section sub-section" id="papers">
+				<div class="wrap editorial">
+					<div class="editorial-heading">
+						<h2>査読論文</h2>
+						<p>Peer-reviewed publications</p>
 					</div>
-					
-					<div class="col-xs-6 text-right menu-1">
-					<ul>
-						<span class="buruburu">
-						<li class="active"><a href="index.html">Home</a></li>
-						<li class="active"><a href="research.html">研究成果</a></li>
-						<li class="active"><a href="profile.html">自己紹介</a></li>
-						<li class="active"><a href="astrophotography.html">天体写真</a></li>
-						<li class="active"><a href="gallery.html">画廊</a></li>
-						<li class="active"><a href="contact.html">Contact</a></li>
-						<li class="active"><a href="research_en.html">English</a></li>
-						</span>
-					</ul>
+					<div class="editorial-body">
+						<div class="entry-list">
+
+							<article class="entry">
+								<h3>The unusual spectrum of the X-ray transient source XRISM J174610.8-290021 near the Galactic Center</h3>
+								<p class="authors">Anje Yoshimoto et al. (including Yuma Aoki)</p>
+								<p class="venue">PASJ, psaf063 (2025)</p>
+								<a class="small-link" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22The%20unusual%20spectrum%20of%20the%20X-ray%20transient%20source%20XRISM%20J174610.8-290021%20near%20the%20Galactic%20Center%22" rel="noopener" target="_blank">ADSで検索 <span aria-hidden="true">↗</span></a>
+							</article>
+
+							<article class="entry">
+								<h3>Initial operations of the Soft Xray Imager onboard XRISM</h3>
+								<p class="authors">Hiromasa Suzuki et al. (including Yuma Aoki)</p>
+								<p class="venue">JATIS 11(4), 042003 (2025)</p>
+								<a class="small-link" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22Initial%20operations%20of%20the%20Soft%20Xray%20Imager%20onboard%20XRISM%22" rel="noopener" target="_blank">ADSで検索 <span aria-hidden="true">↗</span></a>
+							</article>
+
+							<article class="entry">
+								<h3>New CCD Driving Technique to Suppress Anomalous Charge Intrusion from Outside the Imaging Area for Soft X-ray Imager of Xtend onboard XRISM</h3>
+								<p class="authors">Hirofumi Noda et al. (including Yuma Aoki)</p>
+								<p class="venue">JATIS, 24159SS (accepted; 元サイト掲載時)</p>
+								<a class="small-link" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22New%20CCD%20Driving%20Technique%20to%20Suppress%20Anomalous%20Charge%20Intrusion%20from%20Outside%20the%20Imaging%20Area%20for%20Soft%20X-ray%20Imager%20of%20Xtend%20onboard%20XRISM%22" rel="noopener" target="_blank">ADSで検索 <span aria-hidden="true">↗</span></a>
+							</article>
+
+							<article class="entry">
+								<h3>Overionized plasma in the supernova remnant Sagittarius A East anchored by XRISM observations</h3>
+								<p class="authors">XRISM Collaboration (including Yuma Aoki)</p>
+								<p class="venue">PASJ 77(1), L1–L8</p>
+								<a class="small-link" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22Overionized%20plasma%20in%20the%20supernova%20remnant%20Sagittarius%20A%20East%20anchored%20by%20XRISM%20observations%22" rel="noopener" target="_blank">ADSで検索 <span aria-hidden="true">↗</span></a>
+							</article>
+
+							<article class="entry">
+								<h3>Simulation study of pulse height difference between pixel patterns of X-ray CCDs onboard the XRISM satellite</h3>
+								<p class="authors">Y. Aoki et al.</p>
+								<p class="venue">PoS (PIXEL2022), 036 (2023)</p>
+								<a class="small-link" href="https://doi.org/10.22323/1.420.0036" rel="noopener" target="_blank">DOI <span aria-hidden="true">↗</span></a>
+							</article>
+						</div>
 					</div>
-
 				</div>
-			</div>
-		</div>
-	</nav>
+			</section>
 
-	
-	
+			<!-- 査読なし論文 / Conference proceedings -->
+			<section class="section sub-section paper" id="proceedings">
+				<div class="wrap editorial">
+					<div class="editorial-heading">
+						<h2>査読なし論文</h2>
+						<p>Conference proceedings</p>
+					</div>
+					<div class="editorial-body">
+						<div class="entry-list">
 
-	<!-- *** 表紙 *** -->
-	<aside id="fh5co-hero-rem">
-		<div class="container-hero-research animate-box">
-			<h1>研究成果</h1>
-		</div>
-	</aside>
+							<article class="entry">
+								<h3>In-orbit performance of the Xtend-XMA onboard XRISM</h3>
+								<p class="authors">Keisuke Tamura et al. (including Yuma Aoki)</p>
+								<p class="venue">Proc. SPIE 13093, 130931M (2024)</p>
+								<a class="small-link" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22In-orbit%20performance%20of%20the%20Xtend-XMA%20onboard%20XRISM%22" rel="noopener" target="_blank">ADSで検索 <span aria-hidden="true">↗</span></a>
+							</article>
 
+							<article class="entry">
+								<h3>Status of Xtend telescope onboard X-Ray Imaging and Spectroscopy Mission (XRISM)</h3>
+								<p class="authors">Koji Mori et al. (including Yuma Aoki)</p>
+								<p class="venue">Proc. SPIE 13093, 130931I (2024)</p>
+								<a class="small-link" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22Status%20of%20Xtend%20telescope%20onboard%20X-Ray%20Imaging%20and%20Spectroscopy%20Mission%20%28XRISM%29%22" rel="noopener" target="_blank">ADSで検索 <span aria-hidden="true">↗</span></a>
+							</article>
 
+							<article class="entry">
+								<h3>SUIM project: measuring the upper atmosphere from the ISS by observations of the CXB transmitted through the Earth rim</h3>
+								<p class="authors">Kumiko K. Nobukawa et al. (including Yuma Aoki)</p>
+								<p class="venue">Proc. SPIE 13093, 130932G (2024)</p>
+								<a class="small-link" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22SUIM%20project%3A%20measuring%20the%20upper%20atmosphere%20from%20the%20ISS%20by%20observations%20of%20the%20CXB%20transmitted%20through%20the%20Earth%20rim%22" rel="noopener" target="_blank">ADSで検索 <span aria-hidden="true">↗</span></a>
+							</article>
 
-	<!-- *** 査読論文 *** -->
-	<div id="fh5-research">
-		<div class="container">
+							<article class="entry">
+								<h3>Feasibility study of upper atmosphere density measurement on the ISS by observations of the CXB transmitted through the Earth rim</h3>
+								<p class="authors">Takumi Kishimoto et al. (including Yuma Aoki)</p>
+								<p class="venue">Proc. SPIE 13093, 130935J (2024)</p>
+								<a class="small-link" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22Feasibility%20study%20of%20upper%20atmosphere%20density%20measurement%20on%20the%20ISS%20by%20observations%20of%20the%20CXB%20transmitted%20through%20the%20Earth%20rim%22" rel="noopener" target="_blank">ADSで検索 <span aria-hidden="true">↗</span></a>
+							</article>
 
-			<div class="row animate-box">
-				<div class="col-md-6 col-md-offset-3 text-center">
-					<h2>査読論文</h2>
+							<article class="entry">
+								<h3>Xtend, the soft x-ray imaging telescope for the X-Ray Imaging and Spectroscopy Mission (XRISM)</h3>
+								<p class="authors">Koji Mori et al. (including Yuma Aoki)</p>
+								<p class="venue">Proc. SPIE 12181, 121811T (2022)</p>
+								<a class="small-link" href="https://ui.adsabs.harvard.edu/search/q=title%3A%22Xtend%2C%20the%20soft%20x-ray%20imaging%20telescope%20for%20the%20X-Ray%20Imaging%20and%20Spectroscopy%20Mission%20%28XRISM%29%22" rel="noopener" target="_blank">ADSで検索 <span aria-hidden="true">↗</span></a>
+							</article>
+						</div>
+					</div>
 				</div>
-			</div>
-			
-			<div class="row animate-box">
-				
-				<!-- 8 -->
-				<h3>Resolving the Fe Kα Doublet of the Galactic Center Molecular Cloud G0.11-0.11 with XRISM</h3>
-				<h4>Stephen DiKerby et al. (including <b>Yuma Aoki</b>)</h4>
-				<p><a href="https://doi.org/10.3847/2041-8213/ae331c" target="_blank">
-				The Astrophysical Journal Letters, Volume 997, Number 1, L20
-				</a></p>
+			</section>
 
-				<!-- 7 -->
-				<h3>The unusual spectrum of the X-ray transient source XRISM J174610.8-290021 near the Galactic Center</h3>
-				<h4>Anje Yoshimoto et al. (including <b>Yuma Aoki</b>)</h4>
-				<p><a href="https://doi.org/10.1093/pasj/psaf063" target="_blank">
-				Publications of the Astronomical Society of Japan, Volume 77, Issue Supplement_1, September 2025, Pages S96-S106
-				</a></p>
-				
-				<!-- 6 -->
-				<h3>Soft X-ray Imager of the Xtend system on board XRISM</h3>
-				<h4>Hirofumi Noda et al. (including <b>Yuma Aoki</b>)</h4>
-				<p><a href="https://doi.org/10.1093/pasj/psaf011" target="_blank">
-				Publications of the Astronomical Society of Japan, Volume 77, Issue Supplement_1, September 2025, Pages S10-S22
-				</a></p>
+			<!-- 国際学会・研究会 / International conferences -->
+			<section class="section sub-section" id="international">
+				<div class="wrap editorial">
+					<div class="editorial-heading">
+						<h2>国際学会・研究会</h2>
+						<p>International conferences</p>
+					</div>
+					<div class="editorial-body">
+						<div class="entry-list">
 
-				<!-- 5 -->
-				<h3>In-orbit performance of the soft X-ray imaging telescope Xtend aboard XRISM</h3>
-				<h4>Hiroyuki Uchida et al. (including <b>Yuma Aoki</b>)</h4>
-				<p><a href="https://doi.org/10.1093/pasj/psaf030" target="_blank">
-				Publications of the Astronomical Society of Japan, Volume 77, Issue Supplement_1, September 2025, Pages S23-S38
-				</a></p>
+							<article class="entry">
+								<h3>XRISM measurements of K-shell lines of neutral atoms in the Galactic center</h3>
+								<p class="authors">Yuma Aoki et al.</p>
+								<p class="venue">XRISM International Conference 2025, Japan, October 2025</p>
+							</article>
 
-				<!-- 4 -->
-				<h3>Initial operations of the Soft Xray Imager onboard XRISM</h3>
-				<h4>Hiromasa Suzuki et al. (including <b>Yuma Aoki</b>)</h4>
-				<p><a href="https://ui.adsabs.harvard.edu/link_gateway/2024SPIE13093E..5ZS/doi:10.1117/12.3018827" target="_blank">
-				Journal of Astronomical Telescopes, Instruments, and Systems, Vol. 11, Issue 4, 042003 (2025)
-				</a></p>
+							<article class="entry">
+								<h3>Measurements of K-shell lines of neutral atoms from the central region of the Milky Way galaxy by the X-ray astronomy satellite XRISM</h3>
+								<p class="authors">Yuma Aoki et al.</p>
+								<p class="venue">ICPEAC2025, Japan, August 2025</p>
+							</article>
 
-				<!-- 3 -->
-				<h3>CCD driving technique to suppress anomalous charge intrusion from outside the imaging area for soft X-ray imager of Xtend onboard XRISM</h3>
-				<h4>Hirofumi Noda et al. (including <b>Yuma Aoki</b>)</h4>
-				<p><a href="https://doi.org/10.1117/1.JATIS.11.4.042006" target="_blank">
-				Journal of Astronomical Telescopes, Instruments, and Systems, Vol. 11, Issue 4, 042006 (March 2025).
-				</a></p>
+							<article class="entry">
+								<h3>K-shell lines of neutral Iron atoms in the central region of the Milky Way resolved by the X-ray astronomy satellite XRISM</h3>
+								<p class="authors">Yuma Aoki et al.</p>
+								<p class="venue">ISIAC2025, Japan, July 2025</p>
+							</article>
 
-				<!-- 2 -->
-				<h3>Overionized plasma in the supernova remnant Sagittarius A East anchored by XRISM observations</h3>
-				<h4>XRISM Collaboration (including <b>Yuma Aoki</b>)</h4>
-				<p><a href="https://ui.adsabs.harvard.edu/link_gateway/2025PASJ...77L...1X/doi:10.1093/pasj/psae111" target="_blank">
-				Publications of the Astronomical Society of Japan, Volume 77, Issue 1, pp. L1-L8, 8 pp. (2024)
-				</a></p>
+							<article class="entry">
+								<h3>In-orbit calibration of pulse height difference between pixel patterns of X-ray CCDs onboard XRISM</h3>
+								<p class="authors">Yuma Aoki et al.</p>
+								<p class="venue">The 17th IACHEC meeting, Japan, May 2025</p>
+							</article>
 
-				<!-- 1 -->
-				<h3>Simulation study of pulse height difference between pixel patterns of X-ray CCDs onboard the XRISM satellite</h3>
-				<h4><b>Y.Aoki</b> et al.</h4>
-				<p><a href="https://doi.org/10.22323/1.420.0036" target="_blank">
-				Proceedings of 10th International Workshop on Semiconductor Pixel Detectors for Particles and Imaging, id 036 (2023)
-				</a></p>
+							<article class="entry">
+								<h3>Revealing the Mass Cycle in Our Galaxy through Measurements of the Dynamics of Galactic Diffuse Plasmas</h3>
+								<p class="authors">Yuma Aoki</p>
+								<p class="venue">XRISM Core-to-Core Science Workshop for Early Career Researchers 2024, Tokyo Metropolitan Univ., 2024</p>
+							</article>
 
-			</div>
-			
-		</div>
-	</div>
+							<article class="entry">
+								<h3>Revealing the Mass Cycle in Our Galaxy through Measurements of the Dynamics of Galactic Diffuse Plasmas</h3>
+								<p class="authors">Yuma Aoki</p>
+								<p class="venue">XRISM Science Team meeting #6, Tokyo Metropolitan Univ., 2024</p>
+							</article>
 
-
-
-	<!-- *** 査読なし論文 *** -->
-	<div id="fh5-research">
-		<div class="container">
-
-			<div class="row animate-box">
-				<div class="col-md-6 col-md-offset-3 text-center">
-					<h2>査読なし論文</h2>
+							<article class="entry">
+								<h3>Simulation study of pulse height difference between pixel patterns of X-ray CCDs onboard the XRISM satellite</h3>
+								<p class="authors">Yuma Aoki et al.</p>
+								<p class="venue">PIXEL2022, USA, November 2022</p>
+							</article>
+						</div>
+					</div>
 				</div>
-			</div>
-			
-			<div class="row animate-box">
-				
-				<!-- 5 -->
-				<h3>In-orbit performance of the Xtend-XMA onboard XRISM</h3>
-				<h4>Keisuke Tamura et al. (including <b>Yuma Aoki</b>)</h4>
-				<p><a href="https://ui.adsabs.harvard.edu/link_gateway/2024SPIE13093E..1MT/doi:10.1117/12.3020109" target="_blank">
-				Proceedings of the SPIE, Volume 13093, id. 130931M 11 pp. (2024).
-				</a></p>
+			</section>
 
-				<!-- 4 -->
-				<h3>Status of Xtend telescope onboard X-Ray Imaging and Spectroscopy Mission (XRISM)</h3>
-				<h4>Koji Mori et al. (including <b>Yuma Aoki</b>)</h4>
-				<p><a href="https://ui.adsabs.harvard.edu/#abs/2024SPIE13093E..1IM/abstract" target="_blank">
-				Proceedings of the SPIE, Volume 13093, id. 130931I 10 pp. (2024).
-				</a></p>
+			<!-- 国内学会・研究会 / Domestic conferences -->
+			<section class="section sub-section paper" id="domestic">
+				<div class="wrap editorial">
+					<div class="editorial-heading">
+						<h2>国内学会・研究会</h2>
+						<p>Domestic conferences</p>
+					</div>
+					<div class="editorial-body">
+						<div class="entry-list">
 
-				<!-- 3 -->
-				<h3>SUIM project: measuring the upper atmosphere from the ISS by observations of the CXB transmitted through the Earth rim</h3>
-				<h4>Kumiko K. Nobukawa et al. (including <b>Yuma Aoki</b>)</h4>
-				<p><a href="https://ui.adsabs.harvard.edu/link_gateway/2024SPIE13093E..2GN/doi:10.1117/12.3019901" target="_blank">
-				Proceedings of the SPIE, Volume 13093, id. 130932G 5 pp. (2024).
-				</a></p>
+							<article class="entry">
+								<h3>X線天文衛星XRISM搭載CCD検出器におけるGoffsetの軌道上較正</h3>
+								<p class="authors">青木悠馬, 他5人</p>
+								<p class="venue">日本天文学会2025年秋季年会, 海峡メッセ下関, 2025年9月</p>
+							</article>
 
-				<!-- 2 -->
-				<h3>Feasibility study of upper atmosphere density measurement on the ISS by observations of the CXB transmitted through the Earth rim</h3>
-				<h4>Takumi Kishimoto et al. (including <b>Yuma Aoki</b>)</h4>
-				<p><a href="https://ui.adsabs.harvard.edu/link_gateway/2024SPIE13093E..5JK/doi:10.1117/12.3019559" target="_blank">
-				Proceedings of the SPIE, Volume 13093, id. 130935J 5 pp. (2024).
-				</a></p>
+							<article class="entry">
+								<h3>X線天文衛星XRISMによる銀河系中心部からの中性鉄輝線の観測</h3>
+								<p class="authors">青木悠馬, 他15人</p>
+								<p class="venue">銀河系中心研究会2025, 水沢VLBI観測所, 2025年8月</p>
+							</article>
 
-				<!-- 1 -->
-				<h3>Xtend, the soft x-ray imaging telescope for the X-Ray Imaging and Spectroscopy Mission (XRISM)</h3>
-				<h4>Koji Mori et al. (including Yuma Aoki)</h4>
-				<p><a href="https://ui.adsabs.harvard.edu/link_gateway/2022SPIE12181E..1TM/doi:10.1117/12.2626894" target="_blank">
-				Proceedings Volume 12181, Space Telescopes and Instrumentation 2022: Ultraviolet to Gamma Ray; 121811T (2022)
-				</a></p>
+							<article class="entry">
+								<h3>XRISM衛星の超精密分光による天の川銀河の元素分析</h3>
+								<p class="authors">青木悠馬</p>
+								<p class="venue">第13回院生サミット, 近畿大学, 2025年8月</p>
+							</article>
 
-			</div>
+							<article class="entry">
+								<h3>X線分光撮像衛星XRISMによる天の川銀河の中心領域からの中性元素輝線の測定</h3>
+								<p class="authors">青木悠馬, 他12人</p>
+								<p class="venue">日本天文学会2025年春季年会, 水戸市民会館, 2025年3月</p>
+							</article>
 
-		</div>
-	</div>
+							<article class="entry">
+								<h3>X線天文衛星XRISMによるGCXE成分の運動測定</h3>
+								<p class="authors">青木悠馬, 他27人</p>
+								<p class="venue">日本天文学会2024年秋季年会, 関西学院大学, 2024年9月</p>
+							</article>
 
+							<article class="entry">
+								<h3>X線で探る天の川銀河の物質循環</h3>
+								<p class="authors">青木悠馬</p>
+								<p class="venue">第12回院生サミット, 近畿大学, 2024年8月</p>
+							</article>
 
+							<article class="entry">
+								<h3>X線天文衛星XRISMによるGCXE成分の運動測定</h3>
+								<p class="authors">青木悠馬, 他7人</p>
+								<p class="venue">銀河系中心研究会2024, 奈良女子大学, 2024年8月</p>
+							</article>
 
-	<!-- *** 国際学会/研究会 *** -->
-	<div id="fh5-research">
-		<div class="container">
+							<article class="entry">
+								<h3>XRISM搭載CCD検出器におけるイベントパターンの違いによる波高値差の原因究明とその補正</h3>
+								<p class="authors">青木悠馬</p>
+								<p class="venue">2024年度関西極限宇宙物理研究会, 神戸セミナーハウス, 2024年4月</p>
+							</article>
 
-			<div class="row animate-box">
-				<div class="col-md-6 col-md-offset-3 text-center">
-					<h2>国際学会/研究会</h2>
+							<article class="entry">
+								<h3>X線天文衛星XRISM搭載X線CCD検出器SXIにおけるフレームデータとノイズ性能の評価</h3>
+								<p class="authors">青木悠馬, 他28名</p>
+								<p class="venue">日本天文学会2024年春季年会, オンライン, 2024年3月</p>
+							</article>
+
+							<article class="entry">
+								<h3>X線天文衛星XRISM搭載CCD検出器におけるGoffsetのシミュレーション(2)</h3>
+								<p class="authors">青木悠馬, 他17名</p>
+								<p class="venue">日本天文学会2023年秋季年会, 名古屋大学, 2023年9月</p>
+							</article>
+
+							<article class="entry">
+								<h3>X線分光撮像衛星XRISM搭載CCD検出器におけるGoffsetの原因究明</h3>
+								<p class="authors">青木悠馬</p>
+								<p class="venue">第53回天文・天体物理若手夏の学校, 東京大学, 2023年8月</p>
+							</article>
+
+							<article class="entry">
+								<h3>X線天文衛星XRISM搭載CCD検出器におけるエネルギー決定精度の向上に向けて</h3>
+								<p class="authors">青木悠馬</p>
+								<p class="venue">近畿大学 総合理工マスターズ2023, 2023年2月</p>
+							</article>
+
+							<article class="entry">
+								<h3>X線分光撮像衛星XRISMにおけるGoffsetのシミュレーション</h3>
+								<p class="authors">青木悠馬, 他29名</p>
+								<p class="venue">日本天文学会2022年秋季年会, 新潟大学, 2022年9月</p>
+							</article>
+
+							<article class="entry">
+								<h3>X線分光撮像衛星XRISMにおけるGoffsetのシミュレーション</h3>
+								<p class="authors">青木悠馬</p>
+								<p class="venue">第52回天文・天体物理若手夏の学校, オンライン, 2022年8月</p>
+							</article>
+						</div>
+					</div>
 				</div>
-			</div>
-			
-			<div class="row animate-box">
+			</section>
 
-				<!-- 8 -->
-				<h3>Constraining the Cosmic-Ray Contributionto Fe Kα Emission in the Sgr A Complex</h3>
-				<h4><b>Yuma Aoki</b> et al.</h4>
-				<p>
-				XRISM core-to-core workshop 2026, Japan, August 2026
-				</p>
+			<!-- 受賞歴 / Awards -->
+			<section class="section sub-section" id="awards">
+				<div class="wrap editorial">
+					<div class="editorial-heading">
+						<h2>受賞</h2>
+						<p>Awards</p>
+					</div>
+					<div class="editorial-body">
+						<div class="entry-list">
 
-				<!-- 7 (P) -->
-				<h3>XRISM measurements of K-shell lines of neutral atoms in the Galactic center</h3>
-				<h4><b>Yuma Aoki</b> et al.</h4>
-				<p>
-				XRISM International Conference 2025, Japan, October 2025
-				</p>
-				
-				<!-- 6 (P) -->
-				<h3>Measurements of K-shell lines of neutral atoms from the central region of the Milky Way galaxy by the X-ray astronomy satellite XRISM</h3>
-				<h4><b>Yuma Aoki</b> et al.</h4>
-				<p>
-				ICPEAC2025, Japan, August 2025
-				</p>
+							<article class="entry">
+								<h3>Outstanding Research Presentation Award</h3>
+								<p class="venue">JSPS core-to-core program for XRISM, 2026年8月</p>
+							</article>
 
-				<!-- 5 (P) -->
-				<h3>K-shell lines of neutral Iron atoms in the central region of the Milky Way resolved by the X-ray astronomy satellite XRISM</h3>
-				<h4><b>Yuma Aoki</b> et al.</h4>
-				<p>
-				ISIAC2025, Japan, July 2025
-				</p>
+							<article class="entry">
+								<h3>近畿大学大学院サイエンスネットワーク2025 第13回 院生サミット 優秀口頭発表賞</h3>
+								<p class="venue">近畿大学, 2025年8月</p>
+							</article>
 
-				<!-- 4 -->
-				<h3>In-orbit calibration of pulse height difference between pixel patterns of X-ray CCDs onboard XRISM</h3>
-				<h4><b>Yuma Aoki</b> et al.</h4>
-				<p>
-				The 17th IACHEC meeting, Japan, May 2025
-				</p>
+							<article class="entry">
+								<h3>近畿大学大学院部長賞 総代</h3>
+								<p class="venue">近畿大学大学院総合理工学研究科, 2024年3月</p>
+								<a class="small-link" href="https://www.instagram.com/kindaiuniversity/p/C4xNSKTBDIg/?img_index=1" rel="noopener" target="_blank">近畿大学公式Instagram <span aria-hidden="true">↗</span></a>
+							</article>
 
-				<!-- 3 (P) -->
-				<h3>Revealing the Mass Cycle in Our Galaxy through Measurements of the Dynamics of Galactic Diffuse Plasmas</h3>
-				<h4><b>Yuma Aoki</b></h4>
-				<p>
-				XRISM Core-to-Core Science Workshop for Early Career Researchers 2024, Tokyo Metropolitan Univ., 2024
-				</p>
+							<article class="entry">
+								<h3>近畿大学大学院 令和6年度博士後期課程スタートアップ研究会 1位</h3>
+								<p class="venue">近畿大学, 2024年3月</p>
+							</article>
 
-				<!-- 2 (P) -->
-				<h3>Revealing the Mass Cycle in Our Galaxy through Measurements of the Dynamics of Galactic Diffuse Plasmas</h3>
-				<h4><b>Yuma Aoki</b></h4>
-				<p>
-				XRISM Science Team meeting #6, Tokyo Metropolitan Univ., 2024
-				</p>
+							<article class="entry">
+								<h3>OUTSTANDING CONTRIBUTION AWARD for students</h3>
+								<p class="venue">JAXA/XRISMチーム, 2023年6月</p>
+								<a class="small-link" href="https://www.phys.kindai.ac.jp/news/2024_01_31_5782.html" rel="noopener" target="_blank">近畿大学理工学部のお知らせ <span aria-hidden="true">↗</span></a>
+							</article>
 
-				<!-- 1 -->
-				<h3>Simulation study of pulse height difference between pixel patterns of X-ray CCDs onboard the XRISM satellite</h3>
-				<h4><b>Yuma Aoki</b> et al.</h4>
-				<p>
-				The 10th International Workshop on Semiconductor Pixel Detectors for Particles and Imaging (PIXEL2022), USA, November 2022
-				</p>
-				
-			</div>
-			
-		</div>
-	</div>
+							<article class="entry">
+								<h3>近畿大学大学院 総合理工マスターズ 2023 優秀ポスター賞</h3>
+								<p class="venue">近畿大学, 2023年2月</p>
+							</article>
 
+							<article class="entry">
+								<h3>OUTSTANDING CONTRIBUTION AWARD for groups</h3>
+								<p class="venue">JAXA/XRISMチーム, 2022年10月</p>
+							</article>
 
-
-	<!-- *** 国内学会/研究会 *** -->
-	<div id="fh5-research">
-		<div class="container">
-
-			<div class="row animate-box">
-				<div class="col-md-6 col-md-offset-3 text-center">
-					<h2>国内学会/研究会</h2>
+							<article class="entry">
+								<h3>2022年度第52回天文・天体物理若手夏の学校 観測機器分科会 オーラルアワード 3位</h3>
+								<p class="venue">2022年度天文・天体物理若手夏の学校事務局, 2022年8月</p>
+							</article>
+						</div>
+					</div>
 				</div>
+			</section>
+
+		</main>
+
+		<!-- FOOTER -->
+		<footer class="footer">
+			<div class="wrap footer-inner">
+				<p>Yuma Aoki's Portfolio</p>
+				<a href="mailto:messier.aoki@kindai.ac.jp">messier.aoki@kindai.ac.jp</a>
+				<p>© 2026 Yuma Aoki</p>
 			</div>
-			
-			<div class="row animate-box">
+		</footer>
 
-				<!-- 18 -->
-				<h3>X線天⽂衛星XRISMによる銀河系中⼼分⼦雲の重元素組成比測定</h3>
-				<h4>青木悠馬</h4>
-				<p>天文学会2026年秋季年会, 岡山理科大学, 2026年9月</p>
-
-				<!-- 17 (P) -->
-				<h3>X線で明らかにする銀河系の化学進化</h3>
-				<h4>青木悠馬</h4>
-				<p>近畿大学院生サミット2026, 近畿大学, 2026年8月</p>
-				
-				<!-- 16 -->
-				<h3>X線天文衛星XRISMによる銀河系中心分子雲の重元素組成比測定</h3>
-				<h4>青木悠馬, 他10人</h4>
-				<p>銀河系中心研究会, 九州産業大学, 2026年8月</p>
-
-				<!-- 15 -->
-				<h3>XRISM衛星の超精密分光による天の川銀河の元素分析</h3>
-				<h4>青木悠馬</h4>
-				<p>近畿大学総合理工マスターズ, 近畿大学, 2026年2月</p>
-
-				<!-- 14 -->
-				<h3>X線天文衛星XRISM搭載CCD検出器におけるGoﬀsetの軌道上較正</h3>
-				<h4>青木悠馬, 他5人</h4>
-				<p>日本天文学会2025年秋季年会, 海峡メッセ下関, 2025年9月</p>
-
-				<!-- 13 -->
-				<h3>X線天文衛星XRISMによる銀河系中心部からの中性鉄輝線の観測</h3>
-				<h4>青木悠馬, 他15人</h4>
-				<p>銀河系中心研究会2025, 水沢VLBI観測所, 2025年8月</p>
-
-				<!-- 12 -->
-				<h3>XRISM衛星の超精密分光による天の川銀河の元素分析</h3>
-				<h4>青木悠馬</h4>
-				<p>近畿大学大学院サイエンスネットワーク2025 第13回院生サミット, 近畿大学, 2025年8月</p>
-
-				<!-- 11 -->
-				<h3>X線分光撮像衛星XRISMによる天の川銀河の中心領域からの中性元素輝線の測定</h3>
-				<h4>青木悠馬, 他12人</h4>
-				<p>日本天文学会2025年春季年会, 水戸市民会館, 2025年3月</p>
-
-				<!-- 10 -->
-				<h3>X線天文衛星XRISMによるGCXE成分の運動測定</h3>
-				<h4>青木悠馬, 他27人</h4>
-				<p>日本天文学会2024年秋季年会, 関西学院大学, 2024年9月</p>
-
-				<!-- 9 -->
-				<h3>X線で探る天の川銀河の物質循環</h3>
-				<h4>青木悠馬</h4>
-				<p>近畿大学大学院サイエンスネットワーク2024 第12回院生サミット, 近畿大学, 2024年8月</p>
-
-				<!-- 8 -->
-				<h3>X線天文衛星XRISMによるGCXE成分の運動測定</h3>
-				<h4>青木悠馬, 他7人</h4>
-				<p>銀河系中心研究会2024, 奈良女子大学, 2024年8月</p>
-
-				<!-- 7 -->
-				<h3>XRISM搭載CCD検出器におけるイベントパターンの違いによる波高値差の原因究明とその補正</h3>
-				<h4>青木悠馬</h4>
-				<p>2024年度関西極限宇宙物理研究会, 口頭発表, 神戸セミナーハウス, 2024年4月</p>
-				
-				<!-- 6 -->
-				<h3>X線天文衛星XRISM搭載X線CCD検出器SXIにおけるフレームデータとノイズ性能の評価</h3>
-				<h4>青木悠馬, 他28名</h4>
-				<p>日本天文学会2024年春季年会, 口頭発表, オンライン, 2024年3月</p>
-
-				<!-- 5 (P) -->
-				<h3>X線天文衛星XRISM搭載CCD検出器におけるGoffsetのシミュレーション(2)</h3>
-				<h4>青木悠馬, 他17名</h4>
-				<p>日本天文学会2023年秋季年会, ポスター発表, 名古屋大学, 2023年9月</p>
-				
-				<!-- 4 (P) -->
-				<h3>X線分光撮像衛星XRISM搭載CCD検出器におけるGoffsetの原因究明</h3>
-				<h4>青木悠馬</h4>
-				<p>2023年度 第53回天文・天体物理若手夏の学校, ポスター発表, 東京大学, 2023年8月</p>
-
-				<!-- 3 (P) -->
-				<h3>X線天文衛星XRISM搭載CCD検出器におけるエネルギー決定精度の向上に向けて</h3>
-				<h4>青木悠馬</h4>
-				<p>近畿大学 総合理工マスターズ 2023 (近畿大学総合理工学研究科全体の研究発表会), ポスター発表, 近畿大学, 2023年2月</p>
-
-				<!-- 2 -->
-				<h3>X線分光撮像衛星XRISMにおけるGoffsetのシミュレーション</h3>
-				<h4>青木悠馬, 他29名</h4>
-				<p>日本天文学会2022年秋季年会, 口頭発表, 新潟大学, 2022年9月</p>
-
-				<!-- 1 -->
-				<h3>X線分光撮像衛星XRISMにおけるGoffsetのシミュレーション</h3>
-				<h4>青木悠馬</h4>
-				<p>2022年度 第52回天文・天体物理若手夏の学校, 口頭発表, オンライン開催, 2022年8月</p>
-
-			</div>
-
-		</div>
-	</div>
-
-
-
-	<!-- *** フッター *** -->
-	<footer id="fh5co-footer" role="contentinfo" style="background-image: url(images/img_bg_4.jpg);">
-		<div class="overlay"></div>
-		<div class="container">
-			<div class="row copyright">
-				<div class="col-md-12 text-center">
-					<p>
-						&copy; 2025 Yuma Aoki All Rights Reserved.
-					</p>
-				</div>
-			</div>
-		</div>
-	</footer>
-	
-
-
-	</div>
-
-	<div class="gototop js-top">
-		<a href="#" class="js-gotop"><i class="icon-arrow-up"></i></a>
-	</div>
-	
-	<!-- jQuery -->
-	<script src="js/jquery.min.js"></script>
-	<!-- jQuery Easing -->
-	<script src="js/jquery.easing.1.3.js"></script>
-	<!-- Bootstrap -->
-	<script src="js/bootstrap.min.js"></script>
-	<!-- Waypoints -->
-	<script src="js/jquery.waypoints.min.js"></script>
-	<!-- Stellar Parallax -->
-	<script src="js/jquery.stellar.min.js"></script>
-	<!-- Carousel -->
-	<script src="js/owl.carousel.min.js"></script>
-	<!-- Flexslider -->
-	<script src="js/jquery.flexslider-min.js"></script>
-	<!-- countTo -->
-	<script src="js/jquery.countTo.js"></script>
-	<!-- Magnific Popup -->
-	<script src="js/jquery.magnific-popup.min.js"></script>
-	<script src="js/magnific-popup-options.js"></script>
-	<!-- Count Down -->
-	<script src="js/simplyCountdown.js"></script>
-	<!-- Main -->
-	<script src="js/main.js"></script>
-
+		<!-- JavaScript -->
+		<script src="assets/script.js"></script>
 	</body>
-
 </html>
