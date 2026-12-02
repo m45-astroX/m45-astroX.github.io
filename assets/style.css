@@ -274,3 +274,70 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-
         display: none;
     }
 }
+/* ============================== */
+/* Photo Dialog / 撮影情報         */
+/* ============================== */
+
+.photo-dialog {
+	overflow-y: auto;
+}
+
+.photo-dialog img {
+	max-height: 65vh;
+	object-fit: contain;
+}
+
+/* 作品タイトル */
+.photo-dialog h3 {
+	margin: 20px 0;
+	font-size: 1.2rem;
+	font-weight: 600;
+	text-align: center;
+	color: #ffffff;
+}
+
+/* 撮影情報 */
+.photo-details {
+	display: grid;
+	grid-template-columns: 130px minmax(0, 1fr);
+	gap: 8px 24px;
+	max-width: 600px;
+	margin: 20px auto;
+	padding: 20px 0 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.18);
+	font-size: 0.85rem;
+	text-align: left;
+}
+
+/* 項目名 */
+.photo-details dt {
+	color: #9ca9bd;
+	font-weight: 400;
+}
+
+/* 撮影データ */
+.photo-details dd {
+	margin: 0;
+	color: #ffffff;
+	overflow-wrap: anywhere;
+}
+
+/* 撮影情報がない場合 */
+.photo-details:empty {
+	display: none;
+}
+
+/* Smartphone */
+@media (max-width: 600px) {
+
+	.photo-dialog img {
+		max-height: 55vh;
+	}
+
+	.photo-details {
+		grid-template-columns: 100px minmax(0, 1fr);
+		gap: 8px 12px;
+		font-size: 0.75rem;
+	}
+
+}
