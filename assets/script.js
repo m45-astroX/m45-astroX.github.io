@@ -291,13 +291,13 @@
 
 							['望遠鏡', button.dataset.telescope],
 
-              ['レンズ', button.dataset.lens],
+              				['レンズ', button.dataset.lens],
 
 							['赤道儀', button.dataset.mount],
 
 							['露光時間', button.dataset.exposure],
 
-              ['F値', button.dataset.f],
+              				['F値', button.dataset.f],
 
 							['ISO', button.dataset.iso],
 
@@ -309,7 +309,7 @@
 
 							['撮影日', button.dataset.date],
 
-              ['編集ツール', button.dataset.editor]
+              				['編集ツール', button.dataset.editor]
 
 						];
 
