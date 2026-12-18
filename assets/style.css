@@ -1453,3 +1453,54 @@ button:focus-visible {
 	}
 
 }
+
+
+/* ================================================== */
+/* Tweet / Notes                                      */
+/* ================================================== */
+
+/* Keep the added navigation item on a single line. */
+@media (min-width: 901px) {
+	.navigation { gap: clamp(14px, 1.8vw, 26px); }
+	.navigation a, .site-name { white-space: nowrap; }
+}
+
+/* Compact tweet index and individual articles */
+.tweet-body { min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); }
+.tweet-body .header { background: var(--night); color: white; }
+.tweet-body .header.scrolled { background: rgba(255,255,255,.97); color: var(--ink); }
+.tweet-body .navigation a[aria-current] { opacity: 1; font-weight: 600; }
+.tweet-main { flex: 1; padding-top: 68px; }
+.tweet-index { padding-block: clamp(32px,5vw,64px) 80px; }
+.tweet-heading { margin-bottom: 27px; }
+.tweet-heading h1 { margin: 0; font-size: 1.85rem; font-weight: 500; letter-spacing: -.025em; line-height: 1.4; }
+.tweet-heading p { margin: 7px 0 0; color: var(--muted); font-size: .86rem; }
+.tweet-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; align-items: stretch; }
+.tweet-card { min-width: 0; padding: 20px 22px 18px; border: 1px solid var(--line); border-radius: 7px; background: var(--white); display: flex; flex-direction: column; }
+.tweet-date { color: var(--muted); font-size: .76rem; letter-spacing: .045em; font-variant-numeric: tabular-nums; }
+.tweet-card h2 { font-size: 1rem; line-height: 1.55; font-weight: 600; margin: 8px 0 10px; overflow-wrap: anywhere; }
+.tweet-card h2 a:hover, .tweet-card h2 a:focus-visible { color: var(--blue); }
+.tweet-excerpt { color: var(--text); font-size: .86rem; line-height: 1.85; margin: 0 0 15px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; overflow-wrap: anywhere; }
+.tweet-more { align-self: flex-start; margin-top: auto; color: #4e6099; font-size: .78rem; }
+.tweet-more:hover, .tweet-more:focus-visible, .tweet-back:hover, .tweet-back:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+.tweet-more span { margin-left: 3px; }
+.tweet-article { max-width: 760px; padding-block: 40px 72px; }
+.tweet-back { display: inline-block; font-size: .83rem; color: #4e6099; }
+.tweet-article-heading { margin: 24px 0 30px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.tweet-article-heading h1 { margin: 9px 0 0; font-size: clamp(1.5rem,3.2vw,2.2rem); line-height: 1.5; font-weight: 500; }
+.tweet-markdown { color: var(--text); font-size: .98rem; line-height: 2; overflow-wrap: anywhere; }
+.tweet-markdown p { margin: 0 0 1.3em; }
+.tweet-markdown h2, .tweet-markdown h3, .tweet-markdown h4 { color: var(--ink); line-height: 1.5; margin-top: 1.6em; }
+.tweet-markdown h2 { font-size: 1.25rem; }
+.tweet-markdown h3, .tweet-markdown h4 { font-size: 1.08rem; }
+.tweet-markdown ol, .tweet-markdown ul { padding-left: 1.6em; margin: 0 0 1.3em; }
+.tweet-markdown li + li { margin-top: .35em; }
+.tweet-markdown img { max-width: 100%; height: auto; }
+.tweet-markdown a { color: #4e6099; text-decoration: underline; }
+.tweet-markdown blockquote { margin-left: 0; padding-left: 1em; border-left: 2px solid var(--line); }
+.tweet-markdown pre { overflow: auto; padding: 1em; background: white; border: 1px solid var(--line); }
+.tweet-markdown table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.tweet-markdown td, .tweet-markdown th { padding: 6px 10px; border: 1px solid var(--line); }
+.tweet-back-bottom { margin-top: 20px; }
+@media (max-width: 1050px) { .tweet-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 620px) { .tweet-grid { grid-template-columns: 1fr; gap: 12px; } .tweet-card { padding: 16px 18px; } .tweet-index { padding-block: 28px 56px; } .tweet-heading { margin-bottom: 20px; } .tweet-article { padding-block: 28px 56px; } .tweet-markdown { font-size: .95rem; } }
