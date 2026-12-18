@@ -36,6 +36,7 @@ def page(title, main, prefix='', description='天体写真や天体観測につ�
     header = re.sub(r'\s+aria-current="[^"]*"', '', header)
     header = header.replace('href="tweet.html"', 'href="tweet.html" aria-current="'+('true' if prefix else 'page')+'"')
     header = re.sub(r'href="(?!https?:|mailto:|#|/)([^"]+)"', lambda m: 'href="'+prefix+m[1]+'"', header)
+    body_class = "tweet-body" if prefix else "tweet-body tweet-index-body"
     return f'''<!doctype html>
 <html lang="ja">
 <head>
@@ -46,7 +47,7 @@ def page(title, main, prefix='', description='天体写真や天体観測につ�
   <title>{escape(title)} | 青木悠馬</title>
   <link rel="stylesheet" href="{prefix}assets/style.css">
 </head>
-<body class="tweet-body">
+<body class="{body_class}">
   <a class="skip-link" href="#main">本文へ移動</a>
   {header}
   {main}
@@ -93,9 +94,13 @@ def build():
       </article>
     </main>'''
         p['path'].with_suffix('.html').write_text(page(p['title'],article,'../',p['summary']),encoding='utf-8')
-    listing = f'''<main id="main" class="tweet-main">
+    listing = f'''<main id="main" class="tweet-main tweet-list-main">
+      <section class="hero inner-hero" aria-labelledby="tweet-title">
+        <canvas class="nightscape" data-nightscape aria-hidden="true"></canvas>
+        <div class="hero-inner wrap"><h1 id="tweet-title">ツイート</h1></div>
+      </section>
       <section class="wrap tweet-index" aria-labelledby="tweet-title">
-        <div class="tweet-heading"><h1 id="tweet-title">ツイート</h1><p>天体写真や天体観測についての雑記。</p></div>
+        <div class="tweet-heading"><p>天体写真や天体観測についての雑記。</p></div>
         <div class="tweet-grid">{''.join(cards)}</div>
       </section>
     </main>'''

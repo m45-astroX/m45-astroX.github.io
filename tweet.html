@@ -8,12 +8,16 @@
   <title>ツイート | 青木悠馬</title>
   <link rel="stylesheet" href="assets/style.css">
 </head>
-<body class="tweet-body">
+<body class="tweet-body tweet-index-body">
   <a class="skip-link" href="#main">本文へ移動</a>
   <header class="header" data-header><a class="site-name" href="index.html">Yuma Aoki</a><button class="menu" type="button" aria-expanded="false" aria-controls="navigation" data-menu><span></span><span></span><span></span><b>メニュー</b></button><nav id="navigation" class="navigation" aria-label="メインナビゲーション" data-navigation><a href="index.html">Home</a><a href="research.html">研究成果</a><a href="profile.html">自己紹介</a><a href="astrophotography.html">天体写真</a><a href="gallery.html">画廊</a><a href="tweet.html" aria-current="page">ツイート</a><a href="contact.html">Contact</a><a href="index_en.html">English</a></nav></header>
-  <main id="main" class="tweet-main">
+  <main id="main" class="tweet-main tweet-list-main">
+      <section class="hero inner-hero" aria-labelledby="tweet-title">
+        <canvas class="nightscape" data-nightscape aria-hidden="true"></canvas>
+        <div class="hero-inner wrap"><h1 id="tweet-title">ツイート</h1></div>
+      </section>
       <section class="wrap tweet-index" aria-labelledby="tweet-title">
-        <div class="tweet-heading"><h1 id="tweet-title">ツイート</h1><p>天体写真や天体観測についての雑記。</p></div>
+        <div class="tweet-heading"><p>天体写真や天体観測についての雑記。</p></div>
         <div class="tweet-grid"><article class="tweet-card">
           <time class="tweet-date" datetime="2026-12-18">2026.12.18</time>
           <h2><a href="tweet/first-camera.html">天体写真を始めたい人へ</a></h2>
