@@ -11,7 +11,7 @@ import mistune
 ROOT = Path(__file__).resolve().parent
 DIR = ROOT / 'tweet'
 SITE = 'https://m45-astrox.github.io/'
-md = mistune.create_markdown(escape=True, plugins=['table', 'strikethrough'])
+md = mistune.create_markdown(escape=False, plugins=['table', 'strikethrough'])
 
 class PlainText(HTMLParser):
     def __init__(self):
@@ -29,7 +29,7 @@ def excerpt(rendered):
     text = ' '.join(''.join(parser.parts).split())
     return text[:180] + ('…' if len(text) > 180 else '')
 
-def page(title, main, prefix='', description='天体写真や天体観測についての雑記。'):
+def page(title, main, prefix='', description='天体写真や天体観測についてのツイート。'):
     home = (ROOT / 'index.html').read_text(encoding='utf-8')
     header = re.search(r'<header\b.*?</header>', home, re.S).group()
     footer = re.search(r'<footer\b.*?</footer>', home, re.S).group()
@@ -100,7 +100,7 @@ def build():
         <div class="hero-inner wrap"><h1 id="tweet-title">ツイート</h1></div>
       </section>
       <section class="wrap tweet-index" aria-labelledby="tweet-title">
-        <div class="tweet-heading"><p>天体写真や天体観測についての雑記。</p></div>
+        <div class="tweet-heading"><p>天体写真や天体観測についてのツイート。</p></div>
         <div class="tweet-grid">{''.join(cards)}</div>
       </section>
     </main>'''
