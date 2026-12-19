@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="彗星の新しい画像処理法を実践してみた。 綺麗な彗星写真を見ていると、背景の星と彗星が流れていないことに気がついた。背景にカリフォルニア星雲が写っているものまであった。彗星基準でコンポジットすると星が流れる。一方、恒星基準でコンポジットすれば彗星が流れるはず。どちらも流れないのは謎すぎる。 最近、SXT による星消しを習得した。星を消すと、背景の星雲などに対し…">
+  <title>彗星と恒星を止める | 青木悠馬</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="tweet-body">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="header" data-header><a class="site-name" href="../index.html">Yuma Aoki</a><button class="menu" type="button" aria-expanded="false" aria-controls="navigation" data-menu><span></span><span></span><span></span><b>メニュー</b></button><nav id="navigation" class="navigation" aria-label="メインナビゲーション" data-navigation><a href="../index.html">Home</a><a href="../research.html">研究成果</a><a href="../profile.html">自己紹介</a><a href="../astrophotography.html">天体写真</a><a href="../gallery.html">画廊</a><a href="../tweet.html" aria-current="true">ツイート</a><a href="../contact.html">Contact</a><a href="../index_en.html">English</a></nav></header>
+  <main id="main" class="tweet-main">
+      <article class="tweet-article wrap">
+        <a class="tweet-back" href="../tweet.html">← ツイート一覧</a>
+        <header class="tweet-article-heading"><time class="tweet-date" datetime="2026-12-20">2026.12.20</time><h1>彗星と恒星を止める</h1></header>
+        <div class="tweet-markdown"><p>彗星の新しい画像処理法を実践してみた。</p>
+<p>綺麗な彗星写真を見ていると、背景の星と彗星が流れていないことに気がついた。背景にカリフォルニア星雲が写っているものまであった。彗星基準でコンポジットすると星が流れる。一方、恒星基準でコンポジットすれば彗星が流れるはず。どちらも流れないのは謎すぎる。</p>
+<p>最近、SXT による星消しを習得した。星を消すと、背景の星雲などに対し強いトーンカーブを適用させることができる。SXT で星消しした彗星画像をコンポジットすれば、星が流れないことに気づいた。恒星については、通常どおりコンポジットする。コンポジット後、星だけ抽出すれば、彗星なし画像の完成。あとは Photoshoop でスクリーン合成すれば、星、彗星の両方が流れていない画像が完成する。</p>
+<p>問題となるのはコンピュータの計算能力。BXT は 1 枚処理するだけでも相当な時間かかる。幸いにも、僕の PC にはぼちぼちの性能のグラフィックボードを載せているので、1 枚あたり30 秒で処理してくれる。170 枚バッチ処理しても 1.5 時間で終わる。実際そのくらいの時間で処理が完了しました。</p>
+<p>完成品がこれ。2026 年 8 月くらいに増光したマックノート彗星を再処理してみた。</p>
+<img src="../images/tweet/220P_after.webp" alt="画像" style="width:50%; height:auto; display:block; margin:0 auto;">
+<p><br></p>
+
+<p>いつもどおり彗星基準コンポジットしたものは以下のとおり。これは BXT をかけていないです。</p>
+<img src="../images/tweet/220P_before.webp" alt="画像" style="width:50%; height:auto; display:block; margin:0 auto;">
+<p><br></p>
+
+<p>どっちがいいかは人によると思うなぁ。けど、星雲や星団が同じ画角に入ったときには、今回試した彗星・恒星停止コンポジットが役に立ちそう。大彗星こいこい。</p>
+</div>
+        <a class="tweet-back tweet-back-bottom" href="../tweet.html">← ツイート一覧に戻る</a>
+      </article>
+    </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>Yuma Aoki's Portfolio</p>
+      <a href="mailto:messier.aoki@kindai.ac.jp">messier.aoki@kindai.ac.jp</a>
+      <p>© 2026 Yuma Aoki</p>
+    </div>
+  </footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
