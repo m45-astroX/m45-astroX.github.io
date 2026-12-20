@@ -8,4 +8,4 @@ date: 2026-08-15
 1時間の講演 + 1時間のカメラ講座を楽しんでもらったようでよかったです。来年も呼んでほしい。
 
 <img src="../images/tweet/sakaihigashi-summer-2026.webp" alt="画像" style="width:50%; height:auto; display:block; margin:0 auto;">
-</p>
+
