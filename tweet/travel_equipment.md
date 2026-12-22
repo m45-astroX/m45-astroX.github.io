@@ -59,21 +59,14 @@ Bar Emperor。
 <img src="../images/tweet/em1.webp" alt="画像" style="width:50%; height:auto; display:block; margin:0 auto;">
 <p><br></p>
 
-<img src="../images/tweet/em2.webp" alt="画像" style="width:50%; height:auto; display:block; margin:0 auto;">
-<p><br></p>
-
 <img src="../images/tweet/em3.webp" alt="画像" style="width:50%; height:auto; display:block; margin:0 auto;">
-<p><br></p>
-
-<img src="../images/tweet/em4.webp" alt="画像" style="width:50%; height:auto; display:block; margin:0 auto;">
 <p><br></p>
 
 星夜 Starry night Bar。
 
 <img src="../images/tweet/sn1.webp" alt="画像" style="width:50%; height:auto; display:block; margin:0 auto;">
 <p><br></p>
-<img src="../images/tweet/sn2.webp" alt="画像" style="width:50%; height:auto; display:block; margin:0 auto;">
-<p><br></p>
+
 <img src="../images/tweet/sn3.webp" alt="画像" style="width:50%; height:auto; display:block; margin:0 auto;">
 <p><br></p>
 
