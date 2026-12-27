@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ja">
+
+<!-- HEAD -->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#0b1020">
+	<meta name="description" content="モクテルメニュー">
+
+	<title>モクテルメニュー | 青木悠馬</title>
+
+	<link rel="shortcut icon" href="images/icon/icon_v1.png">
+	<link rel="stylesheet" href="assets/style.css">
+
+	<!-- Drink Menu: このページ専用のCSS -->
+	<style>
+		.drink-section { padding-top: clamp(32px, 5vw, 68px); }
+		.drink-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+		.drink-tabs a, .drink-jump a {
+			display: inline-block; padding: 7px 14px; border: 1px solid var(--line);
+			font-size: .85rem; line-height: 1.6; background: var(--white);
+		}
+		.drink-tabs a[aria-current="page"], .drink-tabs a:hover, .drink-jump a:hover {
+			background: var(--night-soft); border-color: var(--night-soft); color: white;
+		}
+		.drink-order { margin: 28px 0 42px; background: var(--paper); border: 1px solid var(--line); padding: clamp(16px, 3vw, 28px); scroll-margin-top: 84px; }
+		.drink-order h2 { margin: 0 0 14px; font-size: 1.22rem; font-weight: 600; }
+		.drink-form { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; gap: 14px; align-items: end; }
+		.drink-field { min-width: 0; }
+		.drink-field label { display: block; font-size: .83rem; margin-bottom: 4px; }
+		.drink-field select, .drink-field input {
+			width: 100%; min-width: 0; height: 44px; border: 1px solid var(--line);
+			border-radius: 0; padding: 8px 10px; font: inherit; font-size: .9rem; background: white; color: var(--ink);
+		}
+		.drink-field select {
+			-webkit-appearance: none; appearance: none;
+			padding-right: 38px;
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23172033' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+			background-repeat: no-repeat; background-position: right 14px center; background-size: 16px 16px;
+		}
+		@media (forced-colors: active) {
+			.drink-field select { -webkit-appearance: auto; appearance: auto; background-image: none; }
+		}
+		.drink-form button { min-height: 44px; border: 1px solid var(--night-soft); background: var(--night-soft); color: white; font: inherit; font-size: .9rem; padding: 7px 28px; cursor: pointer; }
+		.drink-form button:hover { background: var(--blue); border-color: var(--blue); }
+		.drink-form button:disabled { opacity: .6; cursor: wait; }
+		.drink-count { margin: 0 0 12px; color: var(--muted); font-size: .85rem; }
+		.drink-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 38px; }
+		.drink-category { scroll-margin-top: 92px; margin-top: 48px; }
+		.drink-category:first-of-type { margin-top: 0; }
+		.drink-category h2 { font-size: clamp(1.25rem, 2.5vw, 1.7rem); font-weight: 600; line-height: 1.5; margin: 0; border-bottom: 1px solid var(--ink); padding: 0 0 12px; }
+		.drink-category h2 small { font-size: .72em; color: var(--muted); font-weight: 400; margin-left: .75em; }
+		.drink-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+		.drink-card { min-width: 0; display: flex; gap: 18px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid var(--line); }
+		.drink-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+		.drink-copy h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.5; margin: 0 0 5px; }
+		.drink-color { color: var(--muted); font-size: .76rem; font-weight: 400; }
+		.drink-ingredients { font-size: .85rem; color: var(--ink); margin: 0; line-height: 1.7; }
+		.drink-description { color: var(--text); font-size: .85rem; line-height: 1.75; margin: 7px 0 0; }
+		.drink-photo.work-image { flex: 0 0 132px; width: 132px; aspect-ratio: 3 / 4; background: var(--paper); color: var(--muted); }
+		.drink-photo.work-image img { object-fit: contain; }
+		.drink-photo.work-image.missing { display: none; }
+		.drink-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 28px; }
+		.drink-links .plain-link { margin-top: 0; }
+		.header.menu-open, .header.scrolled.menu-open, .navigation.open { background: var(--night); backdrop-filter: none; }
+		@media (max-width: 760px) {
+			.drink-grid { grid-template-columns: 1fr; }
+			.drink-form { grid-template-columns: 1fr; gap: 12px; }
+			.drink-form button { justify-self: start; }
+			.drink-photo.work-image { flex-basis: 114px; width: 114px; }
+		}
+		@media (max-width: 420px) {
+			.drink-card { gap: 12px; }
+			.drink-photo.work-image { flex-basis: 92px; width: 92px; }
+			.drink-copy h3 { font-size: .98rem; }
+		}
+	</style>
+</head>
+
+<!-- BODY -->
+<body>
+
+	<a class="skip-link" href="#main">本文へ移動</a>
+
+	<!-- HEADER -->
+	<header class="header" data-header>
+
+		<a class="site-name" href="index.html">Yuma Aoki</a>
+
+		<!-- Hamburger Menu -->
+		<button class="menu" type="button"
+			aria-expanded="false"
+			aria-controls="navigation"
+			data-menu>
+			<span></span>
+			<span></span>
+			<span></span>
+			<b>メニュー</b>
+		</button>
+
+		<!-- Navigation -->
+		<nav id="navigation" class="navigation"
+			aria-label="メインナビゲーション"
+			data-navigation>
+
+			<a href="index.html">Home</a>
+			<a href="research.html">研究成果</a>
+			<a href="profile.html">自己紹介</a>
+			<a href="astrophotography.html">天体写真</a>
+			<a href="gallery.html">画廊</a>
+			<a href="tweet.html">ツイート</a>
+			<a href="contact.html">Contact</a>
+			<a href="index_en.html">English</a>
+
+		</nav>
+
+	</header>
+
+	<!-- MAIN -->
+	<main id="main">
+
+		<!-- Hero -->
+		<section class="hero inner-hero">
+
+			<canvas class="nightscape"
+				data-nightscape
+				aria-hidden="true">
+			</canvas>
+
+			<div class="hero-inner wrap">
+				<h1>モクテルメニュー</h1>
+			</div>
+
+		</section>
+
+
+		<!-- Drink Menu -->
+		<section class="section sub-section drink-section">
+			<div class="wrap">
+				<nav class="drink-tabs" aria-label="ドリンクメニュー">
+					<a href="menu_cocktail.html">カクテルメニュー</a>
+					<a href="menu_mocktail.html" aria-current="page">モクテルメニュー</a>
+					<a href="cocktail_tier.html">カクテルTier表</a>
+				</nav>
+
+				<!-- Order Form: 旧メニューの送信先・項目名を継承 -->
+				<section class="drink-order" id="order" aria-labelledby="order-title">
+					<h2 id="order-title">モクテル注文フォーム</h2>
+					<form id="orderForm" class="drink-form" action="https://script.google.com/macros/s/AKfycbx70agV78oYVBsjMtTm4_A5BD9r_1wOBHGDLleOgwvDrXOGyj3SEIXrc4NiV-a_vTQQ/exec" method="POST">
+						<div class="drink-field">
+							<label for="mocktail">モクテル</label>
+							<select id="mocktail" name="mocktail" required="">
+							 <option value="">
+							  選択してください
+							 </option>
+							 <optgroup label="星カフェメニュー">
+							  <option value="アンドロメダハロー">
+							   アンドロメダハロー
+							  </option>
+							  <option value="コメット">
+							   コメット
+							  </option>
+							  <option value="スピキュール">
+							   スピキュール
+							  </option>
+							  <option value="ヘスティア">
+							   ヘスティア
+							  </option>
+							 </optgroup>
+							 <optgroup label="クラシック">
+							  <option value="チャイナブルー">
+							   チャイナブルー
+							  </option>
+							  <option value="ディタモーニ">
+							   ディタモーニ
+							  </option>
+							  <option value="サンライズ">
+							   サンライズ
+							  </option>
+							 </optgroup>
+							 <optgroup label="ピーチ系">
+							  <option value="ピーチソーダ">
+							   ピーチソーダ
+							  </option>
+							  <option value="レゲエパンチ">
+							   レゲエパンチ
+							  </option>
+							  <option value="ファジーネーブル">
+							   ファジーネーブル
+							  </option>
+							 </optgroup>
+							 <optgroup label="カシス系">
+							  <option value="カシスソーダ">
+							   カシスソーダ
+							  </option>
+							  <option value="カシスウーロン">
+							   カシスウーロン
+							  </option>
+							  <option value="カシスオレンジ">
+							   カシスオレンジ
+							  </option>
+							  <option value="カシス&amp;ピーチトニック">
+							   カシス&amp;ピーチトニック
+							  </option>
+							 </optgroup>
+							 <option value="その他">
+							  その他
+							 </option>
+							</select>
+						</div>
+						<div class="drink-field">
+							<label for="name">名前</label>
+							<input type="text" id="name" name="name" autocomplete="name" required>
+						</div>
+						<button type="submit">送信</button>
+					</form>
+					<!-- 送信すると Google Apps Script の注文受付ページに移動します。 -->
+				</section>
+
+				<p class="drink-count">全 14 種類</p>
+
+				<section class="drink-category" id="category-1" aria-labelledby="category-title-1">
+					<h2 id="category-title-1">モクテル一覧</h2>
+					<div class="drink-grid">
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>アンドロメダハロー <span class="drink-color">（青色）</span></h3>
+								<p class="drink-ingredients">オレンジ+グレープフルーツ+トニック</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/mocktail/andromeda_halo.webp" data-title="アンドロメダハロー" aria-label="アンドロメダハローの写真を拡大">
+								<img src="images/mocktail/andromeda_halo.webp" alt="アンドロメダハロー" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>コメット <span class="drink-color">（緑色）</span></h3>
+								<p class="drink-ingredients">青リンゴ+りんごジュース+ライム</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/mocktail/comet.webp" data-title="コメット" aria-label="コメットの写真を拡大">
+								<img src="images/mocktail/comet.webp" alt="コメット" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>スピキュール <span class="drink-color">（オレンジ色）</span></h3>
+								<p class="drink-ingredients">ピンクグレープフルーツ+グレープフルーツ+ジンジャーエール</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/mocktail/spicule.webp" data-title="スピキュール" aria-label="スピキュールの写真を拡大">
+								<img src="images/mocktail/spicule.webp" alt="スピキュール" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ヘスティア <span class="drink-color">（赤色）</span></h3>
+								<p class="drink-ingredients">いちご+クランベリー+トニック</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/mocktail/hestia.webp" data-title="ヘスティア" aria-label="ヘスティアの写真を拡大">
+								<img src="images/mocktail/hestia.webp" alt="ヘスティア" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>チャイナブルー <span class="drink-color">（青色+黄色+透明）</span></h3>
+								<p class="drink-ingredients">ライチ+オレンジ+グレープフルーツ+トニック</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/mocktail/china_blue.webp" data-title="チャイナブルー" aria-label="チャイナブルーの写真を拡大">
+								<img src="images/mocktail/china_blue.webp" alt="チャイナブルー" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ディタモーニ <span class="drink-color">（薄黄色）</span></h3>
+								<p class="drink-ingredients">ライチ+グレープフルーツ+トニック</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ピーチソーダ <span class="drink-color">（黄色）</span></h3>
+								<p class="drink-ingredients">ピーチ+ソーダ</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/mocktail/peach_soda.webp" data-title="ピーチソーダ" aria-label="ピーチソーダの写真を拡大">
+								<img src="images/mocktail/peach_soda.webp" alt="ピーチソーダ" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ピーチウーロン <span class="drink-color">（お茶色）</span></h3>
+								<p class="drink-ingredients">ピーチ+ウーロン茶</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/mocktail/peach_oolong.webp" data-title="ピーチウーロン" aria-label="ピーチウーロンの写真を拡大">
+								<img src="images/mocktail/peach_oolong.webp" alt="ピーチウーロン" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ファジーネーブル <span class="drink-color">（オレンジ色）</span></h3>
+								<p class="drink-ingredients">ピーチ+オレンジ</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>カシスソーダ <span class="drink-color">（紫色）</span></h3>
+								<p class="drink-ingredients">カシス+ソーダ</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/mocktail/cassis_soda.webp" data-title="カシスソーダ" aria-label="カシスソーダの写真を拡大">
+								<img src="images/mocktail/cassis_soda.webp" alt="カシスソーダ" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>カシスウーロン <span class="drink-color">（お茶色）</span></h3>
+								<p class="drink-ingredients">カシス+ウーロン茶</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/mocktail/cassis_oolong.webp" data-title="カシスウーロン" aria-label="カシスウーロンの写真を拡大">
+								<img src="images/mocktail/cassis_oolong.webp" alt="カシスウーロン" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>カシスオレンジ <span class="drink-color">（オレンジ色）</span></h3>
+								<p class="drink-ingredients">カシス+オレンジ</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/mocktail/cassis_orange.webp" data-title="カシスオレンジ" aria-label="カシスオレンジの写真を拡大">
+								<img src="images/mocktail/cassis_orange.webp" alt="カシスオレンジ" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>カシス&amp;ピーチトニック <span class="drink-color">（紫色）</span></h3>
+								<p class="drink-ingredients">カシス+ピーチ+トニック</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>サンライズ <span class="drink-color">（オレンジ色+赤色）</span></h3>
+								<p class="drink-ingredients">オレンジ+グレナデン</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/mocktail/sunrise.webp" data-title="サンライズ" aria-label="サンライズの写真を拡大">
+								<img src="images/mocktail/sunrise.webp" alt="サンライズ" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+					</div>
+				</section>
+
+				<div class="drink-links">
+					<a class="plain-link" href="#order">注文フォームへ戻る</a>
+					<a class="plain-link" href="menu_cocktail.html">カクテルメニュー</a>
+					<a class="plain-link" href="cocktail_tier.html">カクテルTier表</a>
+					<a class="plain-link" href="profile.html">自己紹介へ戻る</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Photo Dialog: 既存の assets/script.js を利用 -->
+		<dialog class="photo-dialog" data-dialog>
+			<button type="button" data-close aria-label="閉じる">×</button>
+			<img alt="" data-dialog-image>
+			<p data-dialog-title></p>
+		</dialog>
+
+	</main>
+
+	<!-- FOOTER -->
+	<footer class="footer">
+
+		<div class="wrap footer-inner">
+			<p>Yuma Aoki's Portfolio</p>
+			<a href="mailto:messier.aoki@kindai.ac.jp">messier.aoki@kindai.ac.jp</a>
+			<p>© 2026 Yuma Aoki</p>
+		</div>
+
+	</footer>
+
+	<!-- JavaScript -->
+	<script src="assets/script.js"></script>
+
+	<script>
+		(() => {
+			const form = document.getElementById('orderForm');
+			const button = form.querySelector('button[type="submit"]');
+			let submitting = false;
+
+			form.addEventListener('submit', (event) => {
+				event.preventDefault();
+				if (submitting) return;
+				submitting = true;
+				button.disabled = true;
+				button.textContent = '送信中...';
+
+				// Google Apps Script の応答は非表示 iframe で受け取る。
+				const frame = document.createElement('iframe');
+				frame.name = 'orderResponse';
+				frame.hidden = true;
+				frame.title = '注文送信結果';
+				frame.src = 'about:blank';
+				form.target = frame.name;
+
+				// 初期読み込みと注文送信後の読み込みを区別する。
+				frame.addEventListener('load', () => {
+					frame.addEventListener('load', () => {
+						frame.remove();
+						form.removeAttribute('target');
+						form.reset();
+						button.disabled = false;
+						button.textContent = '送信';
+						submitting = false;
+						window.alert('送信完了！');
+					}, { once: true });
+					HTMLFormElement.prototype.submit.call(form);
+				}, { once: true });
+				document.body.appendChild(frame);
+			});
+		})();
+	</script>
+
+
+</body>
+
+</html>

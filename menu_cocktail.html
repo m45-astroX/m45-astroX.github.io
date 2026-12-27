@@ -1,0 +1,1132 @@
+<!doctype html>
+<html lang="ja">
+
+<!-- HEAD -->
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#0b1020">
+	<meta name="description" content="カクテルメニュー">
+
+	<title>カクテルメニュー | 青木悠馬</title>
+
+	<link rel="shortcut icon" href="images/icon/icon_v1.png">
+	<link rel="stylesheet" href="assets/style.css">
+
+	<!-- Drink Menu: このページ専用のCSS -->
+	<style>
+		.drink-section { padding-top: clamp(32px, 5vw, 68px); }
+		.drink-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+		.drink-tabs a, .drink-jump a {
+			display: inline-block; padding: 7px 14px; border: 1px solid var(--line);
+			font-size: .85rem; line-height: 1.6; background: var(--white);
+		}
+		.drink-tabs a[aria-current="page"], .drink-tabs a:hover, .drink-jump a:hover {
+			background: var(--night-soft); border-color: var(--night-soft); color: white;
+		}
+		.drink-order { margin: 28px 0 42px; background: var(--paper); border: 1px solid var(--line); padding: clamp(16px, 3vw, 28px); scroll-margin-top: 84px; }
+		.drink-order h2 { margin: 0 0 14px; font-size: 1.22rem; font-weight: 600; }
+		.drink-form { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto; gap: 14px; align-items: end; }
+		.drink-field { min-width: 0; }
+		.drink-field label { display: block; font-size: .83rem; margin-bottom: 4px; }
+		.drink-field select, .drink-field input {
+			width: 100%; min-width: 0; height: 44px; border: 1px solid var(--line);
+			border-radius: 0; padding: 8px 10px; font: inherit; font-size: .9rem; background: white; color: var(--ink);
+		}
+		.drink-field select {
+			-webkit-appearance: none; appearance: none;
+			padding-right: 38px;
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23172033' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+			background-repeat: no-repeat; background-position: right 14px center; background-size: 16px 16px;
+		}
+		@media (forced-colors: active) {
+			.drink-field select { -webkit-appearance: auto; appearance: auto; background-image: none; }
+		}
+		.drink-form button { min-height: 44px; border: 1px solid var(--night-soft); background: var(--night-soft); color: white; font: inherit; font-size: .9rem; padding: 7px 28px; cursor: pointer; }
+		.drink-form button:hover { background: var(--blue); border-color: var(--blue); }
+		.drink-form button:disabled { opacity: .6; cursor: wait; }
+		.drink-count { margin: 0 0 12px; color: var(--muted); font-size: .85rem; }
+		.drink-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 38px; }
+		.drink-category { scroll-margin-top: 92px; margin-top: 48px; }
+		.drink-category:first-of-type { margin-top: 0; }
+		.drink-category h2 { font-size: clamp(1.25rem, 2.5vw, 1.7rem); font-weight: 600; line-height: 1.5; margin: 0; border-bottom: 1px solid var(--ink); padding: 0 0 12px; }
+		.drink-category h2 small { font-size: .72em; color: var(--muted); font-weight: 400; margin-left: .75em; }
+		.drink-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+		.drink-card { min-width: 0; display: flex; gap: 18px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid var(--line); }
+		.drink-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+		.drink-copy h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.5; margin: 0 0 5px; }
+		.drink-color { color: var(--muted); font-size: .76rem; font-weight: 400; }
+		.drink-ingredients { font-size: .85rem; color: var(--ink); margin: 0; line-height: 1.7; }
+		.drink-description { color: var(--text); font-size: .85rem; line-height: 1.75; margin: 7px 0 0; }
+		.drink-photo.work-image { flex: 0 0 132px; width: 132px; aspect-ratio: 3 / 4; background: var(--paper); color: var(--muted); }
+		.drink-photo.work-image img { object-fit: contain; }
+		.drink-photo.work-image.missing { display: none; }
+		.drink-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 28px; }
+		.drink-links .plain-link { margin-top: 0; }
+		.header.menu-open, .header.scrolled.menu-open, .navigation.open { background: var(--night); backdrop-filter: none; }
+		@media (max-width: 760px) {
+			.drink-grid { grid-template-columns: 1fr; }
+			.drink-form { grid-template-columns: 1fr; gap: 12px; }
+			.drink-form button { justify-self: start; }
+			.drink-photo.work-image { flex-basis: 114px; width: 114px; }
+		}
+		@media (max-width: 420px) {
+			.drink-card { gap: 12px; }
+			.drink-photo.work-image { flex-basis: 92px; width: 92px; }
+			.drink-copy h3 { font-size: .98rem; }
+		}
+	</style>
+</head>
+
+<!-- BODY -->
+<body>
+
+	<a class="skip-link" href="#main">本文へ移動</a>
+
+	<!-- HEADER -->
+	<header class="header" data-header>
+
+		<a class="site-name" href="index.html">Yuma Aoki</a>
+
+		<!-- Hamburger Menu -->
+		<button class="menu" type="button"
+			aria-expanded="false"
+			aria-controls="navigation"
+			data-menu>
+			<span></span>
+			<span></span>
+			<span></span>
+			<b>メニュー</b>
+		</button>
+
+		<!-- Navigation -->
+		<nav id="navigation" class="navigation"
+			aria-label="メインナビゲーション"
+			data-navigation>
+
+			<a href="index.html">Home</a>
+			<a href="research.html">研究成果</a>
+			<a href="profile.html">自己紹介</a>
+			<a href="astrophotography.html">天体写真</a>
+			<a href="gallery.html">画廊</a>
+			<a href="tweet.html">ツイート</a>
+			<a href="contact.html">Contact</a>
+			<a href="index_en.html">English</a>
+
+		</nav>
+
+	</header>
+
+	<!-- MAIN -->
+	<main id="main">
+
+		<!-- Hero -->
+		<section class="hero inner-hero">
+
+			<canvas class="nightscape"
+				data-nightscape
+				aria-hidden="true">
+			</canvas>
+
+			<div class="hero-inner wrap">
+				<h1>カクテルメニュー</h1>
+			</div>
+
+		</section>
+
+
+		<!-- Drink Menu -->
+		<section class="section sub-section drink-section">
+			<div class="wrap">
+				<nav class="drink-tabs" aria-label="ドリンクメニュー">
+					<a href="menu_cocktail.html" aria-current="page">カクテルメニュー</a>
+					<a href="menu_mocktail.html">モクテルメニュー</a>
+					<a href="cocktail_tier.html">カクテルTier表</a>
+				</nav>
+
+				<!-- Order Form: 旧メニューの送信先・項目名を継承 -->
+				<section class="drink-order" id="order" aria-labelledby="order-title">
+					<h2 id="order-title">カクテル注文フォーム</h2>
+					<form id="orderForm" class="drink-form" action="https://script.google.com/macros/s/AKfycbx70agV78oYVBsjMtTm4_A5BD9r_1wOBHGDLleOgwvDrXOGyj3SEIXrc4NiV-a_vTQQ/exec" method="POST">
+						<div class="drink-field">
+							<label for="cocktail">カクテル</label>
+							<select id="cocktail" name="cocktail" required="">
+							 <option value="">
+							  選択してください
+							 </option>
+							 <optgroup label="フルーティー（アルコール弱め）">
+							  <option value="シャインマスカットのジントニック">
+							   シャインマスカットのジントニック
+							  </option>
+							  <option value="キウイのジントニック">
+							   キウイのジントニック
+							  </option>
+							  <option value="いちごのジントニック">
+							   いちごのジントニック
+							  </option>
+							  <option value="オレンジブロッサム">
+							   オレンジブロッサム
+							  </option>
+							  <option value="ゴールデンスクリュー">
+							   ゴールデンスクリュー
+							  </option>
+							  <option value="スクリュードライバー">
+							   スクリュードライバー
+							  </option>
+							  <option value="オーガスタセブン">
+							   オーガスタセブン
+							  </option>
+							  <option value="パッシモニ">
+							   パッシモニ
+							  </option>
+							  <option value="ディタモーニ">
+							   ディタモーニ
+							  </option>
+							  <option value="カンパリオレンジ">
+							   カンパリオレンジ
+							  </option>
+							  <option value="ファジーネーブル">
+							   ファジーネーブル
+							  </option>
+							  <option value="ディタオレンジ">
+							   ディタオレンジ
+							  </option>
+							  <option value="ぶどうトニック">
+							   ぶどうトニック
+							  </option>
+							  <option value="ピーチソーダ">
+							   ピーチソーダ
+							  </option>
+							  <option value="ぶどう&amp;ピーチトニック">
+							   ぶどう&amp;ピーチトニック
+							  </option>
+							  <option value="カシスオレンジ">
+							   カシスオレンジ
+							  </option>
+							  <option value="カシスソーダ">
+							   カシスソーダ
+							  </option>
+							  <option value="マリブパイン">
+							   マリブパイン
+							  </option>
+							 </optgroup>
+							 <optgroup label="さっぱり（アルコール弱め）">
+							  <option value="ハイボール">
+							   ハイボール
+							  </option>
+							  <option value="ジンジャーハイボール">
+							   ジンジャーハイボール
+							  </option>
+							  <option value="ジントニック">
+							   ジントニック
+							  </option>
+							  <option value="ジンバック">
+							   ジンバック
+							  </option>
+							  <option value="ジンリッキー">
+							   ジンリッキー
+							  </option>
+							  <option value="ジンソーダ">
+							   ジンソーダ
+							  </option>
+							  <option value="ジンコーク">
+							   ジンコーク
+							  </option>
+							  <option value="カシスバック">
+							   カシスバック
+							  </option>
+							  <option value="カシスウーロン">
+							   カシスウーロン
+							  </option>
+							  <option value="レゲエパンチ">
+							   レゲエパンチ
+							  </option>
+							  <option value="スプモーニ">
+							   スプモーニ
+							  </option>
+							  <option value="モスコミュール">
+							   モスコミュール
+							  </option>
+							  <option value="チャイナブルー">
+							   チャイナブルー
+							  </option>
+							  <option value="桜トニック">
+							   桜トニック
+							  </option>
+							  <option value="桜スプモーニ">
+							   桜スプモーニ
+							  </option>
+							  <option value="水星">
+							   水星
+							  </option>
+							 </optgroup>
+							 <optgroup label="こってり（アルコール弱め）">
+							  <option value="キューバリブレ">
+							   キューバリブレ
+							  </option>
+							  <option value="マリブコーク">
+							   マリブコーク
+							  </option>
+							  <option value="マリブサーフ">
+							   マリブサーフ
+							  </option>
+							  <option value="カルアミルク">
+							   カルアミルク
+							  </option>
+							  <option value="ジュピター">
+							   ジュピター
+							  </option>
+							  <option value="照葉樹林">
+							   照葉樹林
+							  </option>
+							 </optgroup>
+							 <optgroup label="甘い系（アルコール強め）">
+							  <option value="キャラメルプラネット">
+							   キャラメルプラネット
+							  </option>
+							  <option value="グラスホッパー">
+							   グラスホッパー
+							  </option>
+							  <option value="フランジェリコホワイトルシアン">
+							   フランジェリコホワイトルシアン
+							  </option>
+							  <option value="ゴールデンキャデラック">
+							   ゴールデンキャデラック
+							  </option>
+							 </optgroup>
+							 <optgroup label="フルーティー（アルコール強め）">
+							  <option value="ぶどうのホワイトレディ">
+							   ぶどうのホワイトレディ
+							  </option>
+							  <option value="ピーチのホワイトレディ">
+							   ピーチのホワイトレディ
+							  </option>
+							  <option value="キウイのギムレット">
+							   キウイのギムレット
+							  </option>
+							  <option value="いちごのギムレット">
+							   いちごのギムレット
+							  </option>
+							  <option value="シャインマスカットのギムレット">
+							   シャインマスカットのギムレット
+							  </option>
+							 </optgroup>
+							 <optgroup label="さっぱり（アルコール強め）">
+							  <option value="ギムレット">
+							   ギムレット
+							  </option>
+							  <option value="ホワイトレディ">
+							   ホワイトレディ
+							  </option>
+							  <option value="ブルームーン">
+							   ブルームーン
+							  </option>
+							  <option value="コスモバルク">
+							   コスモバルク
+							  </option>
+							  <option value="楊貴妃">
+							   楊貴妃
+							  </option>
+							  <option value="パッショネートコスモ">
+							   パッショネートコスモ
+							  </option>
+							 </optgroup>
+							 <optgroup label="こってり（アルコール強め）">
+							  <option value="ブラックルシアン">
+							   ブラックルシアン
+							  </option>
+							  <option value="ホワイトルシアン">
+							   ホワイトルシアン
+							  </option>
+							  <option value="ゴッドファザー">
+							   ゴッドファザー
+							  </option>
+							  <option value="オールドファッションド">
+							   オールドファッションド
+							  </option>
+							 </optgroup>
+							 <option value="その他">
+							  その他
+							 </option>
+							</select>
+						</div>
+						<div class="drink-field">
+							<label for="name">名前</label>
+							<input type="text" id="name" name="name" autocomplete="name" required>
+						</div>
+						<button type="submit">送信</button>
+					</form>
+					<!-- 送信すると Google Apps Script の注文受付ページに移動します。 -->
+				</section>
+
+				<p class="drink-count">全 59 種類</p>
+				<nav class="drink-jump" aria-label="メニュー分類">
+					<a href="#category-1">フルーティー（アルコール弱め）</a>
+					<a href="#category-2">さっぱり（アルコール弱め）</a>
+					<a href="#category-3">こってり（アルコール弱め）</a>
+					<a href="#category-4">甘い系（アルコール強め）</a>
+					<a href="#category-5">フルーティー（アルコール強め）</a>
+					<a href="#category-6">さっぱり（アルコール強め）</a>
+					<a href="#category-7">こってり（アルコール強め）</a>
+				</nav>
+
+				<section class="drink-category" id="category-1" aria-labelledby="category-title-1">
+					<h2 id="category-title-1">フルーティー（アルコール弱め）</h2>
+					<div class="drink-grid">
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>シャインマスカットのジントニック <span class="drink-color">（青緑色）</span></h3>
+								<p class="drink-ingredients">シャインマスカット+ジン+トニック</p>
+								<p class="drink-description">シャインマスカットとトニックの甘み、苦味がマッチして非常に美味しいカクテル。果肉が入っていて美味しい。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/mascat_gin_tonic.webp" data-title="シャインマスカットのジントニック" aria-label="シャインマスカットのジントニックの写真を拡大">
+								<img src="images/cocktail/mascat_gin_tonic.webp" alt="シャインマスカットのジントニック" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>キウイのジントニック <span class="drink-color">（青緑色）</span></h3>
+								<p class="drink-ingredients">キウイ+ジン+トニック</p>
+								<p class="drink-description">キウイの酸味とトニックの甘み、苦味がマッチして非常に美味しいカクテル。果肉が入っていて美味しい。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/kiwi_gin_tonic.webp" data-title="キウイのジントニック" aria-label="キウイのジントニックの写真を拡大">
+								<img src="images/cocktail/kiwi_gin_tonic.webp" alt="キウイのジントニック" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>いちごのジントニック <span class="drink-color">（赤色）</span></h3>
+								<p class="drink-ingredients">いちご+ジン+トニック</p>
+								<p class="drink-description">いちごの酸味とトニックの甘み、苦味がマッチして非常に美味しいカクテル。果肉が入っていて美味しい。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/strawberry_gin_tonic.webp" data-title="いちごのジントニック" aria-label="いちごのジントニックの写真を拡大">
+								<img src="images/cocktail/strawberry_gin_tonic.webp" alt="いちごのジントニック" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>オレンジブロッサム <span class="drink-color">（橙色）</span></h3>
+								<p class="drink-ingredients">ジン+オレンジ</p>
+								<p class="drink-description">ジンのボタニカル（植物）とオレンジの酸味のバランスが絶妙。オレンジの酸味のおかげでさっぱりしている。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ゴールデンスクリュー <span class="drink-color">（橙色）</span></h3>
+								<p class="drink-ingredients">ジン+オレンジ+ビターズ</p>
+								<p class="drink-description">ジンのボタニカル、オレンジの酸味、ビターズの苦味のバランスがちょうどいい。通なカクテル。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>スクリュードライバー <span class="drink-color">（橙色）</span></h3>
+								<p class="drink-ingredients">ウォッカ+オレンジ</p>
+								<p class="drink-description">ただのオレンジジュースを飲んでいるような感覚でスルッと飲める。飲み過ぎ注意。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>オーガスタセブン <span class="drink-color">（橙色）</span></h3>
+								<p class="drink-ingredients">パッションフルーツ+パイン+レモン</p>
+								<p class="drink-description">梅田の老舗バー「オーガスタ」のマスター品野氏が7番目に考案したカクテル。Sランク級のおいしさで、他店のバーテンダーが嫉妬するレベル。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/augasta_seven.webp" data-title="オーガスタセブン" aria-label="オーガスタセブンの写真を拡大">
+								<img src="images/cocktail/augasta_seven.webp" alt="オーガスタセブン" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>パッシモニ <span class="drink-color">（橙色）</span></h3>
+								<p class="drink-ingredients">パッションフルーツ+グレープフルーツ+トニック</p>
+								<p class="drink-description">バッションフルーツがほのかに香る王道カクテル。通ぶれるくらいに知名度はないが、かなり飲みやすい。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/passimoni.webp" data-title="パッシモニ" aria-label="パッシモニの写真を拡大">
+								<img src="images/cocktail/passimoni.webp" alt="パッシモニ" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ディタモーニ <span class="drink-color">（黄色）</span></h3>
+								<p class="drink-ingredients">ライチ+グレープフルーツ+トニック</p>
+								<p class="drink-description">ライチがほのかに香る王道カクテル。ライチ好きなら飲んでおくべき定番カクテル。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/lychee_moni.webp" data-title="ディタモーニ" aria-label="ディタモーニの写真を拡大">
+								<img src="images/cocktail/lychee_moni.webp" alt="ディタモーニ" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>カンパリオレンジ <span class="drink-color">（橙色）</span></h3>
+								<p class="drink-ingredients">薬草系+オレンジ</p>
+								<p class="drink-description">苦味と酸味、甘みのバランスの取り方が非常に上手な薬草系カクテル。薬草系カクテルの入門におすすめ。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/campali_orange.webp" data-title="カンパリオレンジ" aria-label="カンパリオレンジの写真を拡大">
+								<img src="images/cocktail/campali_orange.webp" alt="カンパリオレンジ" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ファジーネーブル <span class="drink-color">（橙色）</span></h3>
+								<p class="drink-ingredients">ピーチ+オレンジ</p>
+								<p class="drink-description">ピーチの甘みとオレンジの酸味が調和したカクテル。飲みやすいので初心者におすすめの一杯。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ディタオレンジ <span class="drink-color">（橙色）</span></h3>
+								<p class="drink-ingredients">ライチ+オレンジ</p>
+								<p class="drink-description">ファジーネーブルのピーチの部分をライチに変えたカクテル。非常にスルッと飲める。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ぶどうトニック <span class="drink-color">（紫色）</span></h3>
+								<p class="drink-ingredients">ぶどう+トニック</p>
+								<p class="drink-description">ぶどうとトニックの甘みを楽しめる女性人気の高いカクテル。飲み過ぎ注意。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/grape_tonic.webp" data-title="ぶどうトニック" aria-label="ぶどうトニックの写真を拡大">
+								<img src="images/cocktail/grape_tonic.webp" alt="ぶどうトニック" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ピーチソーダ <span class="drink-color">（透明）</span></h3>
+								<p class="drink-ingredients">ピーチ+ソーダ</p>
+								<p class="drink-description">ピーチの甘みをソーダでうまく中和したカクテル。脂っこいものを食べた後におすすめしたい一杯。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ぶどう&amp;ピーチトニック <span class="drink-color">（薄紫色）</span></h3>
+								<p class="drink-ingredients">ぶどう+ピーチ+トニック</p>
+								<p class="drink-description">青木の天体観測会で爆誕した神カクテル。これはうまい。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/grape_peach_tonic.webp" data-title="ぶどう&amp;ピーチトニック" aria-label="ぶどう&amp;ピーチトニックの写真を拡大">
+								<img src="images/cocktail/grape_peach_tonic.webp" alt="ぶどう&amp;ピーチトニック" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>カシスオレンジ <span class="drink-color">（紫色/橙色）</span></h3>
+								<p class="drink-ingredients">カシス+オレンジ</p>
+								<p class="drink-description">ド定番カクテル。カシスとオレンジのグラデーションを楽しむカクテル。しっかり混ぜて飲もう。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>カシスソーダ <span class="drink-color">（紫色）</span></h3>
+								<p class="drink-ingredients">カシス+ソーダ</p>
+								<p class="drink-description">カシスの甘みをソーダでうまく中和したカクテル。定番カクテルなのでいつか必ず飲みましょう。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>マリブパイン <span class="drink-color">（黄色）</span></h3>
+								<p class="drink-ingredients">ココナッツ+パイン</p>
+								<p class="drink-description">ココナッツのこってりした甘味を、パインのさっぱりした風味で整えたカクテル。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/malibu_pine.webp" data-title="マリブパイン" aria-label="マリブパインの写真を拡大">
+								<img src="images/cocktail/malibu_pine.webp" alt="マリブパイン" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+					</div>
+				</section>
+
+				<section class="drink-category" id="category-2" aria-labelledby="category-title-2">
+					<h2 id="category-title-2">さっぱり（アルコール弱め）</h2>
+					<div class="drink-grid">
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ハイボール <span class="drink-color">（金色）</span></h3>
+								<p class="drink-ingredients">ウイスキー+ソーダ</p>
+								<p class="drink-description">居酒屋の定番カクテル。好きなウイスキーでオーダーするとかっこいい。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/Whisky_soda.webp" data-title="ハイボール" aria-label="ハイボールの写真を拡大">
+								<img src="images/cocktail/Whisky_soda.webp" alt="ハイボール" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ジンジャーハイボール <span class="drink-color">（金色）</span></h3>
+								<p class="drink-ingredients">ウイスキー+ジンジャーエール</p>
+								<p class="drink-description">居酒屋の定番カクテル。食前、食間におすすめ。ちょっとだけ通な感じがする。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ジントニック <span class="drink-color">（透明）</span></h3>
+								<p class="drink-ingredients">ジン+トニック+ライム</p>
+								<p class="drink-description">バーの顔とも言われるカクテル。好きなジンで注文できるとかっこいい。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/gin_tonic.webp" data-title="ジントニック" aria-label="ジントニックの写真を拡大">
+								<img src="images/cocktail/gin_tonic.webp" alt="ジントニック" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ジンバック <span class="drink-color">（金色）</span></h3>
+								<p class="drink-ingredients">ジン+ジンジャーエール+レモン</p>
+								<p class="drink-description">バーの定番カクテル。ジンジャーエールとレモンの組み合わせは、オスの鹿に蹴り上げられたような衝撃があるということから&quot;Buck Style&quot;と呼ばれる。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/gin_buck.webp" data-title="ジンバック" aria-label="ジンバックの写真を拡大">
+								<img src="images/cocktail/gin_buck.webp" alt="ジンバック" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ジンリッキー <span class="drink-color">（透明）</span></h3>
+								<p class="drink-ingredients">ジン+ライム+ソーダ</p>
+								<p class="drink-description">バーで通ぶれるカクテル。マドラーでライムを潰しながら飲むさっぱりカクテル。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ジンソーダ <span class="drink-color">（透明）</span></h3>
+								<p class="drink-ingredients">ジン+ソーダ</p>
+								<p class="drink-description">ジンの風味を最大限感じることができるカクテル。好きなジンでオーダーできたら完璧。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ジンコーク <span class="drink-color">（黒色）</span></h3>
+								<p class="drink-ingredients">ジン+コーラ</p>
+								<p class="drink-description">ジンのボタニカルとコーラの味が見事に調和したカクテル。バーではあまり注文されないが、居酒屋とかでよく飲まれる。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>カシスバック <span class="drink-color">（紫色）</span></h3>
+								<p class="drink-ingredients">カシス+ジンジャーエール+レモン</p>
+								<p class="drink-description">カシスの甘みをレモンで抑えた王道カクテル。食前、食間、食後いつでもいける。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/cassis_buck.webp" data-title="カシスバック" aria-label="カシスバックの写真を拡大">
+								<img src="images/cocktail/cassis_buck.webp" alt="カシスバック" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>カシスウーロン <span class="drink-color">（茶色）</span></h3>
+								<p class="drink-ingredients">カシス+烏龍茶</p>
+								<p class="drink-description">意外と合うのでびっくりする。ウーロン茶で割っているので食間に最適。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/cassis_oolong.webp" data-title="カシスウーロン" aria-label="カシスウーロンの写真を拡大">
+								<img src="images/cocktail/cassis_oolong.webp" alt="カシスウーロン" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>レゲエパンチ <span class="drink-color">（茶色）</span></h3>
+								<p class="drink-ingredients">ピーチ+烏龍茶</p>
+								<p class="drink-description">意外と合うのでびっくりする。ウーロン茶で割っているので食間に最適。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/peach_woolong.webp" data-title="レゲエパンチ" aria-label="レゲエパンチの写真を拡大">
+								<img src="images/cocktail/peach_woolong.webp" alt="レゲエパンチ" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>スプモーニ <span class="drink-color">（赤色）</span></h3>
+								<p class="drink-ingredients">薬草系+グレープフルーツ+トニック</p>
+								<p class="drink-description">薬草系カクテルの代表格といえばこれ。薬草系初心者はまずこれを注文してみるといい。薬草系にハマること間違いなし。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/spumoni.webp" data-title="スプモーニ" aria-label="スプモーニの写真を拡大">
+								<img src="images/cocktail/spumoni.webp" alt="スプモーニ" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>モスコミュール <span class="drink-color">（金色）</span></h3>
+								<p class="drink-ingredients">ウォッカ+ジンジャーエール+ライム</p>
+								<p class="drink-description">ジンジャーエールが好きな人、お酒の匂いが苦手な人におすすめ。暑い日に飲むと最高。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>チャイナブルー <span class="drink-color">（透明/黄色/青色）</span></h3>
+								<p class="drink-ingredients">ライチ+グレープフルーツ+オレンジ皮+トニック</p>
+								<p class="drink-description">色のグラデーションが綺麗なカクテル。これを夏のビーチで飲んでる人はおしゃれ。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/china_blue.webp" data-title="チャイナブルー" aria-label="チャイナブルーの写真を拡大">
+								<img src="images/cocktail/china_blue.webp" alt="チャイナブルー" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>桜トニック <span class="drink-color">（桜色）</span></h3>
+								<p class="drink-ingredients">桜+トニック</p>
+								<p class="drink-description">日本における春のカクテルといえばこれ。桜餅を食べているような感覚。知名度こそないが、一度飲めば桜リキュールにハマるはず。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>桜スプモーニ <span class="drink-color">（桜色）</span></h3>
+								<p class="drink-ingredients">桜+グレープフルーツ+トニック</p>
+								<p class="drink-description">桜リキュールを神レシピ（モーニスタイル）に落とし込んだカクテル。桜と酸味が意外と合う。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/sakura_supumoni.webp" data-title="桜スプモーニ" aria-label="桜スプモーニの写真を拡大">
+								<img src="images/cocktail/sakura_supumoni.webp" alt="桜スプモーニ" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>水星 <span class="drink-color">（青色/透明）</span></h3>
+								<p class="drink-ingredients">日本酒+トニック+オレンジ皮+ベリー</p>
+								<p class="drink-description">名古屋のバー「金山ほしあかり」のメニューを青木がアレンジした一杯。ベリーが美味しい。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/mercury.webp" data-title="水星" aria-label="水星の写真を拡大">
+								<img src="images/cocktail/mercury.webp" alt="水星" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+					</div>
+				</section>
+
+				<section class="drink-category" id="category-3" aria-labelledby="category-title-3">
+					<h2 id="category-title-3">こってり（アルコール弱め）</h2>
+					<div class="drink-grid">
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>キューバリブレ <span class="drink-color">（黒色）</span></h3>
+								<p class="drink-ingredients">ラム+コーラ+ライム</p>
+								<p class="drink-description">カリブ海に浮かぶ国キューバで爆誕した神カクテル。ラムの甘みとコーラの甘みが調和している。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>マリブコーク <span class="drink-color">（黒色）</span></h3>
+								<p class="drink-ingredients">ココナッツ+コーラ+レモン</p>
+								<p class="drink-description">夏のビーチで飲みたいカクテル。ココナッツのこってり感がコーラの香りに包まれている感覚。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>マリブサーフ <span class="drink-color">（青色）</span></h3>
+								<p class="drink-ingredients">ココナッツ+オレンジ皮+トニック+レモン</p>
+								<p class="drink-description">夏のビーチで飲みたいカクテル。青色で清涼感があって非常に飲みやすい。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/malibu_surf.webp" data-title="マリブサーフ" aria-label="マリブサーフの写真を拡大">
+								<img src="images/cocktail/malibu_surf.webp" alt="マリブサーフ" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>カルアミルク <span class="drink-color">（茶色）</span></h3>
+								<p class="drink-ingredients">コーヒー+ミルク</p>
+								<p class="drink-description">ド定番カクテル。女の子が好きなカクテルNo.1。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ジュピター <span class="drink-color">（茶色）</span></h3>
+								<p class="drink-ingredients">カルア+アマレット+コーヒー+ミルク</p>
+								<p class="drink-description">大阪のカフェバー「星カフェSpica」のオリジナルカクテル。カルアミルクよりうまい。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/jupiter.webp" data-title="ジュピター" aria-label="ジュピターの写真を拡大">
+								<img src="images/cocktail/jupiter.webp" alt="ジュピター" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>照葉樹林 <span class="drink-color">（深緑色）</span></h3>
+								<p class="drink-ingredients">抹茶+烏龍茶</p>
+								<p class="drink-description">抹茶とウーロン茶、意外と合う。樹海に迷い込んだような深い緑色をした美しいカクテル。</p>
+							</div>
+						</article>
+					</div>
+				</section>
+
+				<section class="drink-category" id="category-4" aria-labelledby="category-title-4">
+					<h2 id="category-title-4">甘い系（アルコール強め）</h2>
+					<div class="drink-grid">
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>キャラメルプラネット <span class="drink-color">（薄茶色）</span></h3>
+								<p class="drink-ingredients">キャラメル+コーヒー+生クリーム</p>
+								<p class="drink-description">大阪のカフェバー「星カフェSpica」のオリジナルカクテル。カルアミルクが好きな人は絶対ハマる。非常に完成度が高いカクテル。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/caramel_planet.webp" data-title="キャラメルプラネット" aria-label="キャラメルプラネットの写真を拡大">
+								<img src="images/cocktail/caramel_planet.webp" alt="キャラメルプラネット" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>グラスホッパー <span class="drink-color">（薄緑色）</span></h3>
+								<p class="drink-ingredients">ミント+カカオ+生クリーム</p>
+								<p class="drink-description">清涼感あふれるデザート系カクテル。バーで女の子がよく注文するショートカクテルといえばこれ。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/grasshopper.webp" data-title="グラスホッパー" aria-label="グラスホッパーの写真を拡大">
+								<img src="images/cocktail/grasshopper.webp" alt="グラスホッパー" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>フランジェリコホワイトルシアン <span class="drink-color">（薄茶色）</span></h3>
+								<p class="drink-ingredients">ヘーゼルナッツ+コーヒー+生クリーム</p>
+								<p class="drink-description">青木のオリジナルカクテル。ナッツ好きなら絶対ハマる。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/frangelico_white_russian.webp" data-title="フランジェリコホワイトルシアン" aria-label="フランジェリコホワイトルシアンの写真を拡大">
+								<img src="images/cocktail/frangelico_white_russian.webp" alt="フランジェリコホワイトルシアン" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ゴールデンキャデラック <span class="drink-color">（薄黄色）</span></h3>
+								<p class="drink-ingredients">バニラ+カカオ+生クリーム</p>
+								<p class="drink-description">青木が推しているカクテル。アニス系のリキュール「ガリアーノ」が香りを司る。ちょっと癖はあるがハマれば最高。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/golden_cadillac.webp" data-title="ゴールデンキャデラック" aria-label="ゴールデンキャデラックの写真を拡大">
+								<img src="images/cocktail/golden_cadillac.webp" alt="ゴールデンキャデラック" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+					</div>
+				</section>
+
+				<section class="drink-category" id="category-5" aria-labelledby="category-title-5">
+					<h2 id="category-title-5">フルーティー（アルコール強め）</h2>
+					<div class="drink-grid">
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ぶどうのホワイトレディ <span class="drink-color">（紫色）</span></h3>
+								<p class="drink-ingredients">ぶどう+オレンジ皮+レモン</p>
+								<p class="drink-description">ワインを極限まで飲みやすくアレンジした感じ。アルコール度数が高いので気をつけること。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ピーチのホワイトレディ <span class="drink-color">（透明）</span></h3>
+								<p class="drink-ingredients">ピーチ+オレンジ皮+レモン</p>
+								<p class="drink-description">ピーチにエタノールを大量注入したようにガツンとくるカクテル。甘くてさっぱり、うまい。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>キウイのギムレット <span class="drink-color">（青緑色）</span></h3>
+								<p class="drink-ingredients">ジン+キウイ</p>
+								<p class="drink-description">キウイとジンが直接脳に語りかけてくるようなカクテル。キウイが好きでアルコール強い人はチャレンジしてみて。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/kiwi_gimlet.webp" data-title="キウイのギムレット" aria-label="キウイのギムレットの写真を拡大">
+								<img src="images/cocktail/kiwi_gimlet.webp" alt="キウイのギムレット" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>いちごのギムレット <span class="drink-color">（赤色）</span></h3>
+								<p class="drink-ingredients">ジン+いちご</p>
+								<p class="drink-description">いちごとエタノールを脳まで届けます。いちごが好きでアルコール強い人はチャレンジしてみて。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>シャインマスカットのギムレット <span class="drink-color">（緑色）</span></h3>
+								<p class="drink-ingredients">ジン+シャインマスカット</p>
+								<p class="drink-description">シャインマスカットの香りとジンの香りがマッチしたカクテル。</p>
+							</div>
+						</article>
+					</div>
+				</section>
+
+				<section class="drink-category" id="category-6" aria-labelledby="category-title-6">
+					<h2 id="category-title-6">さっぱり（アルコール強め）</h2>
+					<div class="drink-grid">
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ギムレット <span class="drink-color">（透明）</span></h3>
+								<p class="drink-ingredients">ジン+ライム</p>
+								<p class="drink-description">ただただ強いカクテル。ジンのクセをライムの爽やかさがカバーしていて、比較的飲みやすい。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/gimlet.webp" data-title="ギムレット" aria-label="ギムレットの写真を拡大">
+								<img src="images/cocktail/gimlet.webp" alt="ギムレット" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ホワイトレディ <span class="drink-color">（透明）</span></h3>
+								<p class="drink-ingredients">ジン+オレンジ皮+レモン</p>
+								<p class="drink-description">ジンの香りを柑橘系の香りで包んだカクテル。強いかつキツい。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ブルームーン <span class="drink-color">（紫）</span></h3>
+								<p class="drink-ingredients">ジン+すみれ+レモン</p>
+								<p class="drink-description">すみれの香りとジンのボタニカルな香りが心地よい。好き嫌いが分かれる。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/blue_moon.webp" data-title="ブルームーン" aria-label="ブルームーンの写真を拡大">
+								<img src="images/cocktail/blue_moon.webp" alt="ブルームーン" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>コスモバルク <span class="drink-color">（桜色）</span></h3>
+								<p class="drink-ingredients">ウイスキー+桜+レモン</p>
+								<p class="drink-description">桜の木をイメージしたようなカクテル。ウイスキー由来の木の香りと、桜の花の香りが調和したカクテル。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/cosmo_bulk.webp" data-title="コスモバルク" aria-label="コスモバルクの写真を拡大">
+								<img src="images/cocktail/cosmo_bulk.webp" alt="コスモバルク" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>楊貴妃 <span class="drink-color">（青緑色）</span></h3>
+								<p class="drink-ingredients">金木犀+ライチ+グレープフルーツ+オレンジ皮</p>
+								<p class="drink-description">楊貴妃が愛したライチを使った一杯。金木犀がほのかに香るおしゃれなカクテル。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/yang_guifei.webp" data-title="楊貴妃" aria-label="楊貴妃の写真を拡大">
+								<img src="images/cocktail/yang_guifei.webp" alt="楊貴妃" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>パッショネートコスモ <span class="drink-color">（桃色）</span></h3>
+								<p class="drink-ingredients">ウォッカ+パッションフルーツ+オレンジ皮+ライム</p>
+								<p class="drink-description">パッションフルーツの香りにアルコールのキックを乗せた、力強いカクテル。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/passionate_cosmo.webp" data-title="パッショネートコスモ" aria-label="パッショネートコスモの写真を拡大">
+								<img src="images/cocktail/passionate_cosmo.webp" alt="パッショネートコスモ" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+					</div>
+				</section>
+
+				<section class="drink-category" id="category-7" aria-labelledby="category-title-7">
+					<h2 id="category-title-7">こってり（アルコール強め）</h2>
+					<div class="drink-grid">
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ブラックルシアン <span class="drink-color">（黒色）</span></h3>
+								<p class="drink-ingredients">ウォッカ+コーヒー</p>
+								<p class="drink-description">コーヒー好きなら飲んでおきたい一杯。夜寝れないかも。</p>
+							</div>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ホワイトルシアン <span class="drink-color">（黒色/白色）</span></h3>
+								<p class="drink-ingredients">ウォッカ+コーヒー+生クリーム</p>
+								<p class="drink-description">ブラックルシアンをまろやかにしたカクテル。バーで注文するとかっこいい。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/white_russian.webp" data-title="ホワイトルシアン" aria-label="ホワイトルシアンの写真を拡大">
+								<img src="images/cocktail/white_russian.webp" alt="ホワイトルシアン" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>ゴッドファザー <span class="drink-color">（焦茶色）</span></h3>
+								<p class="drink-ingredients">ウイスキー+杏</p>
+								<p class="drink-description">木の香りと杏の香りが調和した一杯。かなり通なカクテル。これをバーで注文する男はイケてる。</p>
+							</div>
+							<button class="work-image drink-photo" type="button"
+								data-photo="images/cocktail/godfather.webp" data-title="ゴッドファザー" aria-label="ゴッドファザーの写真を拡大">
+								<img src="images/cocktail/godfather.webp" alt="ゴッドファザー" loading="lazy" data-original-image>
+								<span class="image-empty">画像なし</span>
+							</button>
+						</article>
+
+						<article class="drink-card">
+							<div class="drink-copy">
+								<h3>オールドファッションド <span class="drink-color">（焦茶色）</span></h3>
+								<p class="drink-ingredients">ウイスキー+ビターズ</p>
+								<p class="drink-description">バー好きなら飲んでおきたいカクテル。バーテンダーによってかなり配合が変わる。</p>
+							</div>
+						</article>
+					</div>
+				</section>
+
+				<div class="drink-links">
+					<a class="plain-link" href="#order">注文フォームへ戻る</a>
+					<a class="plain-link" href="menu_mocktail.html">モクテルメニュー</a>
+					<a class="plain-link" href="cocktail_tier.html">カクテルTier表</a>
+					<a class="plain-link" href="https://www.asahibeer.co.jp/cocktailguide/">カクテルガイド</a>
+					<a class="plain-link" href="profile.html">自己紹介へ戻る</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Photo Dialog: 既存の assets/script.js を利用 -->
+		<dialog class="photo-dialog" data-dialog>
+			<button type="button" data-close aria-label="閉じる">×</button>
+			<img alt="" data-dialog-image>
+			<p data-dialog-title></p>
+		</dialog>
+
+	</main>
+
+	<!-- FOOTER -->
+	<footer class="footer">
+
+		<div class="wrap footer-inner">
+			<p>Yuma Aoki's Portfolio</p>
+			<a href="mailto:messier.aoki@kindai.ac.jp">messier.aoki@kindai.ac.jp</a>
+			<p>© 2026 Yuma Aoki</p>
+		</div>
+
+	</footer>
+
+	<!-- JavaScript -->
+	<script src="assets/script.js"></script>
+
+	<script>
+		(() => {
+			const form = document.getElementById('orderForm');
+			const button = form.querySelector('button[type="submit"]');
+			let submitting = false;
+
+			form.addEventListener('submit', (event) => {
+				event.preventDefault();
+				if (submitting) return;
+				submitting = true;
+				button.disabled = true;
+				button.textContent = '送信中...';
+
+				// Google Apps Script の応答は非表示 iframe で受け取る。
+				const frame = document.createElement('iframe');
+				frame.name = 'orderResponse';
+				frame.hidden = true;
+				frame.title = '注文送信結果';
+				frame.src = 'about:blank';
+				form.target = frame.name;
+
+				// 初期読み込みと注文送信後の読み込みを区別する。
+				frame.addEventListener('load', () => {
+					frame.addEventListener('load', () => {
+						frame.remove();
+						form.removeAttribute('target');
+						form.reset();
+						button.disabled = false;
+						button.textContent = '送信';
+						submitting = false;
+						window.alert('送信完了！');
+					}, { once: true });
+					HTMLFormElement.prototype.submit.call(form);
+				}, { once: true });
+				document.body.appendChild(frame);
+			});
+		})();
+	</script>
+
+
+</body>
+
+</html>

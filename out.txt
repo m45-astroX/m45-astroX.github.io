@@ -1,0 +1,295 @@
+.
+├── assets
+│   ├── script.js
+│   └── style.css
+├── astrophotography.html
+├── build_tweets.py
+├── cocktail_tier.html
+├── contact.html
+├── gallery.html
+├── googlec59fe902df324c03.html
+├── images
+│   ├── astrograph
+│   │   ├── 10P.webp
+│   │   ├── 220P.webp
+│   │   ├── antares.webp
+│   │   ├── aragi.webp
+│   │   ├── C_2023A3_osaka.webp
+│   │   ├── C_2025A6_Lemmon.webp
+│   │   ├── earthshine_.webp
+│   │   ├── East_TL.webp
+│   │   ├── IC405_2.webp
+│   │   ├── IC405.webp
+│   │   ├── IC434.webp
+│   │   ├── jupiter.webp
+│   │   ├── M1.webp
+│   │   ├── M101.webp
+│   │   ├── M104.webp
+│   │   ├── M15.webp
+│   │   ├── M16.webp
+│   │   ├── M31.webp
+│   │   ├── M33.webp
+│   │   ├── M42_.webp
+│   │   ├── M45__.webp
+│   │   ├── M51.webp
+│   │   ├── M57.webp
+│   │   ├── M76.webp
+│   │   ├── M78.webp
+│   │   ├── M81.webp
+│   │   ├── M8andM20.webp
+│   │   ├── M97.webp
+│   │   ├── Moon_halo.webp
+│   │   ├── Moon_jupiter_venus.webp
+│   │   ├── Moon_large.webp
+│   │   ├── moon2.webp
+│   │   ├── MoonEclipse.webp
+│   │   ├── NGC1333.webp
+│   │   ├── NGC1499.webp
+│   │   ├── NGC1909.webp
+│   │   ├── NGC2175.webp
+│   │   ├── NGC2237_SHO.webp
+│   │   ├── NGC2237.webp
+│   │   ├── NGC2264.webp
+│   │   ├── NGC253.webp
+│   │   ├── NGC6888_.webp
+│   │   ├── NGC6960.webp
+│   │   ├── NGC6992.webp
+│   │   ├── NGC7000.webp
+│   │   ├── NGC7023.webp
+│   │   ├── NGC7293.webp
+│   │   ├── NGC7380.webp
+│   │   ├── NGC869-_NGC884.webp
+│   │   ├── NGC891.webp
+│   │   ├── Ohdai_snap_2.webp
+│   │   ├── Ohdai_snap_3.webp
+│   │   ├── Ohdai_snap.webp
+│   │   ├── ohdai.webp
+│   │   ├── Ohyunohara.webp
+│   │   ├── oishi.webp
+│   │   ├── onigajoh.webp
+│   │   ├── poniatowski.webp
+│   │   ├── saturn.webp
+│   │   ├── Sh2-308.webp
+│   │   ├── shikinzan-atlas.webp
+│   │   ├── sun.webp
+│   │   └── timelapse.webp
+│   ├── bg
+│   │   ├── bg_sunset.JPG
+│   │   ├── cat.jpg
+│   │   ├── cocktail_bg.JPG
+│   │   ├── cosmos.jpg
+│   │   ├── moon_cloud.jpg
+│   │   ├── moon.jpg
+│   │   ├── mw_and_iPhone.jpg
+│   │   ├── ohdai.jpg
+│   │   ├── pixel2022_gaus.jpg
+│   │   ├── sakura_gaus.jpg
+│   │   ├── shiryokan_gaus.jpg
+│   │   ├── smartphone.jpg
+│   │   └── tsukuba_gaus.png
+│   ├── cocktail
+│   │   ├── andromeda_halo.webp
+│   │   ├── augasta_seven.webp
+│   │   ├── blue_moon.webp
+│   │   ├── campali_orange.webp
+│   │   ├── caramel_planet.webp
+│   │   ├── cassis_buck.webp
+│   │   ├── cassis_oolong.webp
+│   │   ├── china_blue.webp
+│   │   ├── cosmo_bulk.webp
+│   │   ├── frangelico_white_russian.webp
+│   │   ├── gimlet.webp
+│   │   ├── gin_buck.webp
+│   │   ├── gin_tonic.webp
+│   │   ├── godfather.webp
+│   │   ├── golden_cadillac.webp
+│   │   ├── grape_peach_tonic.webp
+│   │   ├── grape_tonic.webp
+│   │   ├── grasshopper.webp
+│   │   ├── jupiter.webp
+│   │   ├── kiwi_gimlet.webp
+│   │   ├── kiwi_gin_tonic.webp
+│   │   ├── lychee_moni.webp
+│   │   ├── malibu_pine.webp
+│   │   ├── malibu_surf.webp
+│   │   ├── mascat_gin_tonic.webp
+│   │   ├── mercury.webp
+│   │   ├── passimoni.webp
+│   │   ├── passionate_cosmo.webp
+│   │   ├── peach_woolong.webp
+│   │   ├── sakura_supumoni.webp
+│   │   ├── spumoni.webp
+│   │   ├── strawberry_gin_tonic.webp
+│   │   ├── Whisky_soda.webp
+│   │   ├── white_russian.webp
+│   │   └── yang_guifei.webp
+│   ├── fg
+│   │   ├── test1.ai
+│   │   └── test1.svg
+│   ├── icon
+│   │   ├── build.svg
+│   │   ├── galaxy.svg
+│   │   ├── icon_v1.png
+│   │   ├── myfig.jpg
+│   │   ├── mypic_.jpg
+│   │   ├── mypic.jpg
+│   │   └── satellite.svg
+│   ├── mocktail
+│   │   ├── andromeda_halo.webp
+│   │   ├── cassis_oolong.webp
+│   │   ├── cassis_orange.webp
+│   │   ├── cassis_soda.webp
+│   │   ├── china_blue.webp
+│   │   ├── comet.webp
+│   │   ├── hestia.webp
+│   │   ├── peach_oolong.webp
+│   │   ├── peach_soda.webp
+│   │   ├── spicule.webp
+│   │   └── sunrise.webp
+│   ├── snaps
+│   │   ├── ajisai-2.webp
+│   │   ├── ajisai-3.webp
+│   │   ├── ajisai-4.webp
+│   │   ├── ajisai.webp
+│   │   ├── biei_1.webp
+│   │   ├── blueimpulse.webp
+│   │   ├── blueimpulse2.webp
+│   │   ├── blueimpulse3.webp
+│   │   ├── blueimpulse4.webp
+│   │   ├── cat_1.webp
+│   │   ├── cat_2.webp
+│   │   ├── cat_3.webp
+│   │   ├── cat_4.webp
+│   │   ├── cat_5.webp
+│   │   ├── cosmos.webp
+│   │   ├── cosmos2.webp
+│   │   ├── fireworks.webp
+│   │   ├── himawari_1.webp
+│   │   ├── himawari.webp
+│   │   ├── itami_2.webp
+│   │   ├── itami.webp
+│   │   ├── kiyosu.webp
+│   │   ├── nanohana.webp
+│   │   ├── nemophila.webp
+│   │   ├── sakura_1.webp
+│   │   ├── sakura_2.webp
+│   │   ├── sakura_4.webp
+│   │   ├── silhouette.webp
+│   │   ├── suika.webp
+│   │   ├── suisen.webp
+│   │   ├── sunset.webp
+│   │   ├── taiwan1.webp
+│   │   ├── taiwan2.webp
+│   │   ├── taiwan3.webp
+│   │   ├── tokyo_skytree.webp
+│   │   ├── tokyo_tower.webp
+│   │   ├── tokyotower_1.webp
+│   │   ├── tokyotower_2.webp
+│   │   └── ume.webp
+│   └── tweet
+│       ├── 10P.webp
+│       ├── 20261212.webp
+│       ├── 21P.webp
+│       ├── 220P_after.webp
+│       ├── 220P_before.webp
+│       ├── 220P.webp
+│       ├── ajisai.webp
+│       ├── asiair_window.webp
+│       ├── axis_adjust_1.webp
+│       ├── axis_adjust_2.webp
+│       ├── collimator_1.webp
+│       ├── collimator_2.webp
+│       ├── duncan_1.jpg
+│       ├── duncan_2.webp
+│       ├── em1.webp
+│       ├── em2.webp
+│       ├── em3.webp
+│       ├── em4.webp
+│       ├── IC434.webp
+│       ├── itami1.webp
+│       ├── jiufen1.webp
+│       ├── jiufen2.webp
+│       ├── kohzen1.webp
+│       ├── Lemmon.webp
+│       ├── M16_before.webp
+│       ├── M16.webp
+│       ├── M31.webp
+│       ├── moon2.webp
+│       ├── neowise.webp
+│       ├── NGC7000_before.webp
+│       ├── NGC7000.webp
+│       ├── ohdai1.webp
+│       ├── ohdai2.webp
+│       ├── point-source_1.webp
+│       ├── point-source_2.webp
+│       ├── sakai1.webp
+│       ├── sakaihigashi-summer-2026.webp
+│       ├── shikinzan-atlas.webp
+│       ├── sn1.webp
+│       ├── sn2.webp
+│       ├── sn3.webp
+│       ├── star1.webp
+│       ├── star2.webp
+│       ├── taipei101.webp
+│       ├── telescope_and_asiair.webp
+│       ├── tokyotower1.webp
+│       ├── tokyotower2.webp
+│       └── water-drop.webp
+├── index_en.html
+├── index.html
+├── news.html
+├── out.txt
+├── profile.html
+├── README-tweet.md
+├── requirements-tweet.txt
+├── research.html
+├── robots.txt
+├── sitemap.xml
+├── tweet
+│   ├── 2026-last-obs.html
+│   ├── 2026-last-obs.md
+│   ├── asiair.html
+│   ├── asiair.md
+│   ├── C8_axis.html
+│   ├── C8_axis.md
+│   ├── cnn.html
+│   ├── cnn.md
+│   ├── comet-2.html
+│   ├── comet-2.md
+│   ├── comet.html
+│   ├── comet.md
+│   ├── dir
+│   │   ├── 4equipments.md
+│   │   ├── almach.md
+│   │   ├── back-focas.md
+│   │   ├── bahtinov_mask.md
+│   │   ├── bar.md
+│   │   ├── bartools.md
+│   │   ├── edit_photo_beginner.md
+│   │   ├── entry.md
+│   │   ├── exposure.md
+│   │   ├── flower.md
+│   │   ├── fuji.md
+│   │   ├── gain0_vs_gain100.md
+│   │   ├── kanto_obs_where.md
+│   │   ├── noise.md
+│   │   ├── observation.md
+│   │   ├── preparation.md
+│   │   ├── sagamihara.md
+│   │   ├── tokyo.md
+│   │   └── varifocal-lens.md
+│   ├── first-camera.html
+│   ├── first-camera.md
+│   ├── nikon-tou.html
+│   ├── nikon-tou.md
+│   ├── sakaihigashi.html
+│   ├── sakaihigashi.md
+│   ├── skymemo.html
+│   ├── skymemo.md
+│   ├── software.html
+│   ├── software.md
+│   ├── travel_equipment.html
+│   └── travel_equipment.md
+└── tweet.html
+
+13 directories, 280 files
