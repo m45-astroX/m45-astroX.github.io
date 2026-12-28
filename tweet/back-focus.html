@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="最近、バックフォーカスという概念を知りました。 バックフォーカスとは、光学系の所定の基準面から焦点面までの距離のことをいいます。反射式望遠鏡に入れるコマコレクターの場合、基準面がレンズ面なのか筐体の端面なのかは製品によって異なるので要注意。 焦点距離 800mm 付近の撮影には Skywatcher の BKP200 で撮影しています。BKP200 と笠井の…">
+  <title>バックフォーカス | 青木悠馬</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="tweet-body">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="header" data-header><a class="site-name" href="../index.html">Yuma Aoki</a><button class="menu" type="button" aria-expanded="false" aria-controls="navigation" data-menu><span></span><span></span><span></span><b>メニュー</b></button><nav id="navigation" class="navigation" aria-label="メインナビゲーション" data-navigation><a href="../index.html">Home</a><a href="../research.html">研究成果</a><a href="../profile.html">自己紹介</a><a href="../astrophotography.html">天体写真</a><a href="../gallery.html">画廊</a><a href="../tweet.html" aria-current="true">ツイート</a><a href="../contact.html">Contact</a><a href="../index_en.html">English</a></nav></header>
+  <main id="main" class="tweet-main">
+      <article class="tweet-article wrap">
+        <a class="tweet-back" href="../tweet.html">← ツイート一覧</a>
+        <header class="tweet-article-heading"><time class="tweet-date" datetime="2026-12-28">2026.12.28</time><h1>バックフォーカス</h1></header>
+        <div class="tweet-markdown"><p>最近、バックフォーカスという概念を知りました。</p>
+<p>バックフォーカスとは、光学系の所定の基準面から焦点面までの距離のことをいいます。反射式望遠鏡に入れるコマコレクターの場合、基準面がレンズ面なのか筐体の端面なのかは製品によって異なるので要注意。</p>
+<p>焦点距離 800mm 付近の撮影には Skywatcher の BKP200 で撮影しています。BKP200 と笠井の F4 ニュートン鏡用コマコレクターを同時に購入し、Nikon の一眼レフ（D610）を取り付けて撮影していました。初めての望遠鏡ということもあり最初は F4 という明るさに満足していましたが、やはり途中から星像に対して不満が出てくる。SVBONY のレーザコリメータを購入して、主鏡および斜鏡の光軸合わせをしたりする。光軸付近は多少改善されたものの、周辺はやはり流れる。セールで 5 万円になっていたもんやし、このくらいが性能の限界なんかなと思っておりました。</p>
+<p>最近気になるツイートを見かけた。その方は Celestron C8 を使っておられるとのことで、ツイートに目が止まった。作例の星像を見ると、僕が持っている C8 の 1/2 くらいのサイズ。ツイートを追っかけてみると、サードパーティーのコマコレクターを使用されておられる。BKP200 の件もありコマコレクターにあまりいい印象がなく、およそ 2 倍も星像が改善するとは思えなかったので、もう少しツイートを追ってみた。すると、「バックフォーカスを調整せよ」とのことでした。</p>
+<p>ピントを合わせることと、コマコレクターのバックフォーカスを合わせることは別の話。コマコレクターとセンサー面との距離が設計値からずれていても、接眼部を繰り出すことでピント自体は合ってしまう。ただし、周辺像は十分に補正されない。これは落とし穴。BKP200を購入してから 7 年、このことに気づかんかった。</p>
+<p>現在のセッティングにおけるバックフォーカスがメーカ推奨値とどれだけずれているかを測ってみることにした。メーカ推奨値は 70 mm。一方、僕のセッティングは 66.5 mm。星像が悪かったのは、多分これが原因。バックフォーカスを合わせる前後で、2 km 先の鉄塔の像がどのように変わるか比較してみることにした。BKP200 に コマコレクターおよび Nikon D5500 を取り付け、中央で合焦させた上で画面端に鉄塔を追いやった。修正前はこんな感じ。</p>
+<img src="../images/tweet/BKP200_MTF_before.webp" alt="画像" style="width:50%; height:auto; display:block; margin:0 auto;">
+<p><br></p>
+
+<p>修正後はこんな感じ。</p>
+<img src="../images/tweet/BKP200_MTF_after.webp" alt="画像" style="width:50%; height:auto; display:block; margin:0 auto;">
+<p><br></p>
+
+<p>点光源じゃないので、あんまり違いがよくわからない。といいつつ、よく見てみると画像のコントラストが向上してる。定量的に評価してみようと思い、ChatGPT に比較方法を聞いてみたところ、MTF を描けばいいとのこと。MTF ってあの MTF か。自分で作る時間はないので、ChatGPT に作ってもらった。MTF はこんな感じになった。</p>
+<img src="../images/tweet/BKP200_mtf.webp" alt="画像" style="width:50%; height:auto; display:block; margin:0 auto;">
+<p><br></p>
+
+<p>コントラストが倍近く改善されてることがわかる。コマコレクターへの信頼も上がったので、C8 にもいつかコマコレクターを入れたいと思います。バックフォーカスを合わせた上で。</p>
+</div>
+        <a class="tweet-back tweet-back-bottom" href="../tweet.html">← ツイート一覧に戻る</a>
+      </article>
+    </main>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>Yuma Aoki's Portfolio</p>
+      <a href="mailto:messier.aoki@kindai.ac.jp">messier.aoki@kindai.ac.jp</a>
+      <p>© 2026 Yuma Aoki</p>
+    </div>
+  </footer>
+  <script src="../assets/script.js"></script>
+</body>
+</html>
